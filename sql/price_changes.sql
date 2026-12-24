@@ -1,26 +1,29 @@
--- How much did each item's price change between two years, over the same months?
+-- How much did each item's price change between two periods, such as the same months in two years?
 --
 -- The trap: the shops being recorded change over time (about 500 were added in July 2025).
 -- If cheaper shops join, the overall median falls even when no shop cut its price.
 -- So we work out the change twice:
---   all_shops_change  : the simple comparison, using every shop in each year
---   same_shop_change  : only shops recorded in BOTH years, each compared with itself
+--   all_shops_change  : the simple comparison, using every shop in each period
+--   same_shop_change  : only shops recorded in BOTH periods, each compared with itself
 
-WITH shop_year AS (
-    SELECT item_code, premise_code, year(date) AS year, median(price) AS price
+WITH shop_period AS (
+    SELECT
+        item_code, premise_code,
+        CASE WHEN date >= CAST($after_first AS DATE) THEN 'after' ELSE 'before' END AS period,
+        median(price) AS price
     FROM prices
-    WHERE year(date) IN ($year_before, $year_after)
-      AND month(date) BETWEEN $first_month AND $last_month
-    GROUP BY item_code, premise_code, year(date)
+    WHERE date BETWEEN CAST($before_first AS DATE) AND CAST($before_last AS DATE)
+       OR date BETWEEN CAST($after_first AS DATE) AND CAST($after_last AS DATE)
+    GROUP BY item_code, premise_code, period
 ),
 all_shops AS (
     SELECT
         item_code,
-        median(price) FILTER (WHERE year = $year_before) AS price_before,
-        median(price) FILTER (WHERE year = $year_after)  AS price_after,
-        count(*) FILTER (WHERE year = $year_before)      AS shops_before,
-        count(*) FILTER (WHERE year = $year_after)       AS shops_after
-    FROM shop_year
+        median(price) FILTER (WHERE period = 'before') AS price_before,
+        median(price) FILTER (WHERE period = 'after')  AS price_after,
+        count(*) FILTER (WHERE period = 'before')      AS shops_before,
+        count(*) FILTER (WHERE period = 'after')       AS shops_after
+    FROM shop_period
     GROUP BY item_code
 ),
 same_shops AS (
@@ -29,9 +32,9 @@ same_shops AS (
         count(*)                           AS matched_shops,
         median(after.price / before.price) AS ratio,
         list(after.price / before.price)   AS ratios    -- used for the confidence interval
-    FROM shop_year AS before
-    JOIN shop_year AS after USING (item_code, premise_code)
-    WHERE before.year = $year_before AND after.year = $year_after
+    FROM shop_period AS before
+    JOIN shop_period AS after USING (item_code, premise_code)
+    WHERE before.period = 'before' AND after.period = 'after'
     GROUP BY item_code
 )
 SELECT

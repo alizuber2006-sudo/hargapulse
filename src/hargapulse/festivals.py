@@ -77,7 +77,9 @@ def main() -> None:
     with connect() as con:
         shop_week = con.sql("SELECT * FROM shop_week").df()
     weeks = pd.date_range(shop_week.week.min(), shop_week.week.max(), freq="7D")
-    festivals["position"] = weeks.get_indexer(festivals.week)
+    # The file also lists festivals after our data ends (the forecasts need them). Skip those here.
+    festivals["position"] = (festivals.week - weeks[0]).dt.days // 7
+    festivals = festivals[festivals.position < len(weeks)]
     # A week counts as festive if it is in any festival window, or is the week just after
     busy = {p + offset for p in festivals.position for offset in (-1, 0, 1)}
     ordinary = [w for w in range(7, len(weeks) - 7) if w not in busy and w - 1 not in busy]

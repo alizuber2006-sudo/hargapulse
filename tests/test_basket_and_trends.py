@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hargapulse.basket import compare, gap
+from hargapulse.basket import compare, gap, how_often
 from hargapulse.database import query
 from hargapulse.stats import median_down
 
@@ -21,7 +21,7 @@ def shops(state, prices, first_code, items=ITEMS):
 @pytest.fixture
 def prices():
     return pd.DataFrame(
-        shops("Cheap", [5, 10], 100) + shops("Dear", [6, 12], 200)
+        shops("Cheap", [5, 10], 100) + shops("Costly", [6, 12], 200)
         + shops("Half empty", [1], 300, items=[1])  # very cheap, but item 2 is missing
     )  # fmt: skip
 
@@ -29,9 +29,15 @@ def prices():
 def test_totals_and_gap(prices):
     table, draws = compare(prices, ["state"], 10, ITEMS, times=50)
     costs = table.set_index("state").cost
-    assert costs["Cheap"] == 15 and costs["Dear"] == 18
+    assert costs["Cheap"] == 15 and costs["Costly"] == 18
     result = gap(table, draws, ["state"])
-    assert (result["cheapest"], result["dearest"], result["gap_rm"]) == ("Cheap", "Dear", 3)
+    assert (result["cheapest"], result["most_expensive"], result["gap_rm"]) == ("Cheap", "Costly", 3)
+
+
+def test_how_often_each_state_comes_first():
+    draws = {("A",): np.array([1, 1, 1, 9]), ("B",): np.array([2, 2, 2, 2])}
+    assert how_often(draws, "cheapest") == {"A": 75, "B": 25}
+    assert how_often(draws, "most expensive") == {"B": 75, "A": 25}
 
 
 def test_missing_items_never_look_cheap(prices):
@@ -78,11 +84,22 @@ def test_new_cheap_shops_do_not_look_like_a_price_fall():
     """No shop changes its price. Cheap shops join later. The honest answer is 'no change'."""
     rows = [(f"{year}-10-05", shop, 1, 10.0) for year in (2025, 2026) for shop in range(1, 11)]
     rows += [("2026-10-05", shop, 1, 5.0) for shop in range(11, 31)]
-    result = query(price_table(rows), "price_changes", year_before=2025, year_after=2026,
-                   first_month=9, last_month=11, min_matched=5).iloc[0]  # fmt: skip
+    result = query(price_table(rows), "price_changes", before_first="2025-09-01", before_last="2025-11-30",
+                   after_first="2026-09-01", after_last="2026-11-30", min_matched=5).iloc[0]  # fmt: skip
     assert result.all_shops_change == -50  # the simple comparison is fooled
     assert result.same_shop_change == 0  # ours is not
     assert result.matched_shops == 10
+
+
+def test_periods_can_cross_a_new_year():
+    """November to January has to work too, because the monthly update will get there."""
+    rows = [(day, shop, 1, price) for shop in range(1, 11) for day, price in
+            [("2025-11-05", 10.0), ("2026-01-05", 10.0), ("2026-06-01", 99.0),
+             ("2026-11-05", 12.0), ("2027-01-05", 12.0)]]  # fmt: skip
+    result = query(price_table(rows), "price_changes", before_first="2025-11-01",
+                   before_last="2026-01-31", after_first="2026-11-01", after_last="2027-01-31",
+                   min_matched=5).iloc[0]  # fmt: skip
+    assert result.same_shop_change == pytest.approx(20) and result.matched_shops == 10
 
 
 def test_one_visit_spike_is_found():

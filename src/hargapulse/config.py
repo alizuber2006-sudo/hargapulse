@@ -1,6 +1,8 @@
 """Every setting and folder in one place, so nothing is hidden inside the other files."""
 
 import os
+from calendar import monthrange
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,9 +22,32 @@ REPORTS = ROOT / "reports" / "small" if SMALL else ROOT / "reports"
 BASE_URL = "https://storage.data.gov.my/pricecatcher"
 LOOKUPS = ["lookup_item", "lookup_premise"]
 
-# Complete months only. December 2026 was still being collected when this was built.
-FIRST_MONTH = "2026-06" if SMALL else "2022-01"
-LAST_MONTH = "2026-11"
+
+def shift_month(month: str, by: int) -> str:
+    """Move a month such as '2026-11' forwards or backwards."""
+    count = int(month[:4]) * 12 + int(month[5:]) - 1 + by
+    return f"{count // 12}-{count % 12 + 1:02d}"
+
+
+def month_days(first: str, last: str) -> tuple[str, str]:
+    """The first day of one month and the last day of another."""
+    return f"{first}-01", f"{last}-{monthrange(int(last[:4]), int(last[5:]))[1]}"
+
+
+# The newest complete month. The monthly update moves this file on, and every period below
+# follows it. Nothing else has to be changed by hand.
+LAST_MONTH = (REFERENCE / "last_month.txt").read_text(encoding="utf-8").strip()
+FIRST_MONTH = shift_month(LAST_MONTH, -5) if SMALL else "2022-01"
+
+
+def months(first: str = FIRST_MONTH, last: str = LAST_MONTH) -> list[str]:
+    """List every month from first to last, such as ['2026-10', '2026-11']."""
+    result = []
+    while first <= last:
+        result.append(first)
+        first = shift_month(first, 1)
+    return result
+
 
 # State borders from the Department of Statistics Malaysia, fixed to one exact version.
 MAP_URL = ("https://raw.githubusercontent.com/dosm-malaysia/data-open/"
@@ -31,27 +56,34 @@ MAP_URL = ("https://raw.githubusercontent.com/dosm-malaysia/data-open/"
 SEED = 42  # makes every random step repeatable
 
 
-def months(first: str = FIRST_MONTH, last: str = LAST_MONTH) -> list[str]:
-    """List every month from first to last, such as ['2026-10', '2026-11']."""
-    year, month = map(int, first.split("-"))
-    result = []
-    while f"{year}-{month:02d}" <= last:
-        result.append(f"{year}-{month:02d}")
-        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-    return result
+def last_full_week_end(last_day: str) -> str:
+    """The Monday after the last full week. Weeks run from Monday to Sunday."""
+    after = date.fromisoformat(last_day) + timedelta(days=1)
+    return str(after - timedelta(days=after.weekday()))
 
-# Basket comparison
-BASKET_FIRST_DAY, BASKET_LAST_DAY = "2026-06-01", "2026-11-30"  # the last 6 complete months
+
+# Basket comparison: the last 6 complete months
+BASKET_FIRST_DAY, BASKET_LAST_DAY = month_days(shift_month(LAST_MONTH, -5), LAST_MONTH)
 MIN_SHOPS_STATE = 10  # shops needed for EVERY basket item before an area gets a total
 MIN_SHOPS_DISTRICT = 5
 BOOTSTRAPS = 1000
 
-# Price changes: the same three months are compared, so seasons do not mislead us
-TREND_MONTHS = (9, 11)  # September to November
-TREND_YEARS = {"1 year": (2025, 2026), "4 years": (2022, 2026)}
+# Weekly prices: full weeks only
+FIRST_WEEK = "2022-01-03"
+WEEKS_BEFORE = last_full_week_end(BASKET_LAST_DAY)
+
+# Price changes: the last 3 months against the same months earlier, so seasons do not mislead us
+TREND_PERIODS = {
+    label: tuple(month_days(shift_month(LAST_MONTH, -2 - ago), shift_month(LAST_MONTH, -ago))
+                 for ago in (months_ago, 0))
+    for label, months_ago in {"1 year": 12, "4 years": 48}.items()
+}  # fmt: skip
 MIN_MATCHED_SHOPS = 100
+UNUSUAL_FROM = month_days(shift_month(LAST_MONTH, -11), LAST_MONTH)[0]  # the last 12 months
 
 # Forecasts
 HORIZON = 4  # weeks ahead
 FIRST_BACKTEST_WEEK = "2024-01-01"  # first week we forecast in the backtest
-FINAL_TEST_WEEK = "2026-06-01"  # from here on is only used once, for the final test
+# The final test was run once, on these weeks. It is frozen: see forecast.py.
+FINAL_TEST_WEEK = "2026-06-01"
+FINAL_TEST_LAST_WEEK = "2026-11-23"

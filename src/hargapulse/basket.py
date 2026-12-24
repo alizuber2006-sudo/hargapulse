@@ -18,7 +18,7 @@ import pandas as pd
 from hargapulse.config import (BASKET_FIRST_DAY, BASKET_LAST_DAY, BOOTSTRAPS, MIN_SHOPS_DISTRICT,
                                MIN_SHOPS_STATE, REFERENCE, REPORTS, SEED)  # fmt: skip
 from hargapulse.database import connect, query, save_summary, save_table
-from hargapulse.stats import median_down
+from hargapulse.stats import median_down, to_sen
 
 BIG_SHOPS = ["Hypermarket", "Pasar Raya / Supermarket"]
 
@@ -60,27 +60,28 @@ def compare(shop_prices: pd.DataFrame, by: list[str], min_shops: int, items: lis
 
 
 def gap(table: pd.DataFrame, draws: dict, by: list[str]) -> dict:
-    """Cheapest against dearest area, with a 95% interval for the difference in RM."""
+    """Cheapest against most expensive area, with a 95% interval for the difference in RM."""
     ranked = table.dropna(subset="cost")
     first, last = ranked.iloc[0], ranked.iloc[-1]
-    cheap, dear = draws[tuple(first[by])], draws[tuple(last[by])]
-    size = min(len(cheap), len(dear))
-    low, high = np.quantile(dear[:size] - cheap[:size], [0.025, 0.975])
+    cheap, costly = draws[tuple(first[by])], draws[tuple(last[by])]
+    size = min(len(cheap), len(costly))
+    low, high = np.quantile(costly[:size] - cheap[:size], [0.025, 0.975])
     return {
-        "cheapest": ", ".join(first[by]), "cheapest_cost": round(first.cost, 2),
-        "dearest": ", ".join(last[by]), "dearest_cost": round(last.cost, 2),
-        "gap_rm": round(last.cost - first.cost, 2),
+        "cheapest": ", ".join(first[by]), "cheapest_cost": to_sen(first.cost),
+        "most_expensive": ", ".join(last[by]), "most_expensive_cost": to_sen(last.cost),
+        "gap_rm": to_sen(last.cost - first.cost),
         "gap_rm_95_interval": [round(low, 2), round(high, 2)],
         "gap_percent": round(100 * (last.cost / first.cost - 1), 1),
         "areas_ranked": len(ranked), "areas_without_enough_data": len(table) - len(ranked),
     }  # fmt: skip
 
 
-def chance_of_being_cheapest(draws: dict) -> dict:
-    """How often each area came out cheapest across the bootstrap samples, in percent."""
+def how_often(draws: dict, place: str) -> dict:
+    """How often each area came out 'cheapest' or 'most expensive' in the bootstrap, in percent."""
     size = min(map(len, draws.values()))
     totals = pd.DataFrame({", ".join(area): values[:size] for area, values in draws.items()})
-    share = totals.idxmin(axis=1).value_counts(normalize=True) * 100
+    winners = totals.idxmin(axis=1) if place == "cheapest" else totals.idxmax(axis=1)
+    share = winners.value_counts(normalize=True) * 100
     return share.round(1).to_dict()
 
 
@@ -108,14 +109,15 @@ def main() -> None:
         table, draws = compare(rows, by, min_shops, items)
         save_table(table.round(4), f"basket_by_{name}")
         summary[name] = gap(table, draws, by)
-        summary[name]["chance_of_being_cheapest_percent"] = chance_of_being_cheapest(draws)
+        summary[name]["chance_of_being_cheapest_percent"] = how_often(draws, "cheapest")
+        summary[name]["chance_of_being_most_expensive_percent"] = how_often(draws, "most expensive")
 
     # A check: does leaving out the flagged extreme prices change anything?
     all_costs = pd.read_csv(REPORTS / "basket_by_state.csv").set_index("state").cost
     calm_costs = calm.groupby(["state", "item_code"]).price.median().groupby("state").sum()
     summary["largest_state_change_without_extreme_prices_rm"] = round((calm_costs - all_costs).abs().max(), 2)
 
-    # Which items make up the gap between the cheapest and dearest state?
+    # Which items make up the gap between two states?
     by_item = prices.groupby(["state", "item_code"]).price.agg(["median", "count"]).reset_index()
     by_item = by_item.rename(columns={"median": "price", "count": "shops"})
     by_item["enough_shops"] = by_item.shops >= MIN_SHOPS_STATE

@@ -41,6 +41,7 @@ def test_reference_files_agree():
     controls = pd.read_csv(REFERENCE / "price_controls.csv", parse_dates=["start", "end"])
     festivals["year"] = festivals.date.dt.year
     joined = festivals.merge(controls, on=["festival", "year"], suffixes=("", "_control"))
-    assert len(joined) == len(festivals) == len(controls) == 15
+    # Price controls were looked up for 2022 to 2026. Later festivals only need a date and a source.
+    assert len(joined) == len(controls) == (festivals.year <= 2026).sum() == 15
     assert joined.date.between(joined.start, joined.end).all()
     assert festivals.source.str.startswith("https://").all()

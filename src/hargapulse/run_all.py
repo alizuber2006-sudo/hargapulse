@@ -1,6 +1,6 @@
 """Run every step in order.
 
-    python -m hargapulse.run_all            all 59 complete months
+    python -m hargapulse.run_all            every complete month
     python -m hargapulse.run_all --small    a quick test on the last 6 complete months
 
 The small run stops after the basket, because the later steps need years of data.
@@ -12,7 +12,7 @@ import os
 import time
 
 STEPS = ["download", "clean", "weekly", "basket", "trends", "festivals", "forecast", "export",
-         "report"]  # fmt: skip
+         "report", "documents"]  # fmt: skip
 SMALL_STEPS = STEPS[:4]
 
 

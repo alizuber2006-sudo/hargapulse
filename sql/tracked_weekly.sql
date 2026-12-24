@@ -11,5 +11,5 @@ SELECT
 FROM prices
 JOIN tracked USING (item_code)
 -- Only full weeks: the first Monday in the data, to the last Sunday
-WHERE date >= DATE '2022-01-03' AND date < DATE '2026-11-30'
+WHERE date >= DATE '{first_week}' AND date < DATE '{weeks_before}'
 GROUP BY item_code, premise_code, week;

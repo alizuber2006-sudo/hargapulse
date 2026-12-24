@@ -9,8 +9,8 @@
   "state": {
     "cheapest": "Perak",
     "cheapest_cost": 130.58,
-    "dearest": "Sarawak",
-    "dearest_cost": 148.04,
+    "most_expensive": "Sarawak",
+    "most_expensive_cost": 148.04,
     "gap_rm": 17.47,
     "gap_rm_95_interval": [
       14.5,
@@ -24,13 +24,18 @@
       "Kedah": 44.1,
       "Perlis": 6.8,
       "Melaka": 2.4
+    },
+    "chance_of_being_most_expensive_percent": {
+      "Sarawak": 67.5,
+      "W.P. Putrajaya": 26.8,
+      "Sabah": 5.7
     }
   },
   "district": {
     "cheapest": "Kedah, Kuala Muda",
     "cheapest_cost": 125.7,
-    "dearest": "Sarawak, Miri",
-    "dearest_cost": 153.99,
+    "most_expensive": "Sarawak, Miri",
+    "most_expensive_cost": 153.99,
     "gap_rm": 28.29,
     "gap_rm_95_interval": [
       19.58,
@@ -69,13 +74,32 @@
       "Kelantan, Gua Musang": 0.1,
       "Selangor, Hulu Selangor": 0.1,
       "Negeri Sembilan, Port Dickson": 0.1
+    },
+    "chance_of_being_most_expensive_percent": {
+      "W.P. Kuala Lumpur, Segambut": 26.9,
+      "W.P. Kuala Lumpur, Lembah Pantai": 26.4,
+      "W.P. Kuala Lumpur, Seputeh": 22.5,
+      "W.P. Putrajaya, Cyberjaya": 11.0,
+      "Sarawak, Miri": 5.3,
+      "W.P. Kuala Lumpur, Titiwangsa": 5.0,
+      "Negeri Sembilan, Port Dickson": 0.5,
+      "W.P. Putrajaya, Wp Putrajaya": 0.4,
+      "W.P. Kuala Lumpur, Bukit Bintang": 0.4,
+      "Johor, Pontian": 0.4,
+      "Perak, Batang Padang": 0.3,
+      "Sarawak, Serian": 0.3,
+      "Selangor, Sepang": 0.2,
+      "Negeri Sembilan, Kuala Pilah": 0.1,
+      "Selangor, Hulu Langat": 0.1,
+      "Selangor, Hulu Selangor": 0.1,
+      "Perlis, Padang Besar": 0.1
     }
   },
   "shop_type": {
     "cheapest": "Hypermarket",
     "cheapest_cost": 125.46,
-    "dearest": "Kedai Runcit",
-    "dearest_cost": 148.64,
+    "most_expensive": "Kedai Runcit",
+    "most_expensive_cost": 148.65,
     "gap_rm": 23.19,
     "gap_rm_95_interval": [
       21.06,
@@ -86,13 +110,17 @@
     "areas_without_enough_data": 0,
     "chance_of_being_cheapest_percent": {
       "Hypermarket": 100.0
+    },
+    "chance_of_being_most_expensive_percent": {
+      "Kedai Runcit": 99.5,
+      "Pasar Basah": 0.5
     }
   },
   "state_big_shops_only": {
     "cheapest": "Kedah",
     "cheapest_cost": 123.25,
-    "dearest": "Sarawak",
-    "dearest_cost": 145.1,
+    "most_expensive": "Sarawak",
+    "most_expensive_cost": 145.1,
     "gap_rm": 21.85,
     "gap_rm_95_interval": [
       18.91,
@@ -110,6 +138,12 @@
       "Johor": 0.2,
       "W.P. Putrajaya": 0.1,
       "Selangor": 0.1
+    },
+    "chance_of_being_most_expensive_percent": {
+      "Sarawak": 91.6,
+      "W.P. Putrajaya": 4.3,
+      "W.P. Kuala Lumpur": 3.2,
+      "Sabah": 0.9
     }
   },
   "largest_state_change_without_extreme_prices_rm": 0.15,

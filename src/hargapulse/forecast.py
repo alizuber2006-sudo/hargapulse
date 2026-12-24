@@ -10,8 +10,14 @@ How we avoid cheating (data leakage):
   - every input is known at the end of the week the forecast is made
   - a model making a forecast in week t only learns from weeks whose answer was known by week t
   - the method is chosen using the backtest, BEFORE looking at the final test weeks
+
+The backtest and the final test (June to November 2026) were run once and are now FROZEN. Their
+saved results are only read, never worked out again, and a test checks that they have not changed.
+The monthly update only makes a new forecast with the method that was already chosen. That method
+learns from the newest prices, but nothing about it is chosen or tuned again.
 """
 
+import json
 import warnings
 
 import numpy as np
@@ -21,8 +27,8 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from hargapulse.config import (BOOTSTRAPS, FINAL_TEST_WEEK, FIRST_BACKTEST_WEEK, HORIZON,
-                               REFERENCE, SEED)  # fmt: skip
+from hargapulse.config import (BOOTSTRAPS, FINAL_TEST_LAST_WEEK, FINAL_TEST_WEEK,
+                               FIRST_BACKTEST_WEEK, HORIZON, REFERENCE, REPORTS, SEED)  # fmt: skip
 from hargapulse.database import connect, save_summary, save_table
 from hargapulse.festivals import festival_week
 
@@ -170,11 +176,17 @@ def usual_error(backtest: pd.DataFrame, method: str) -> pd.DataFrame:
     )
 
 
-def main() -> None:
-    warnings.filterwarnings("ignore", category=UserWarning)
-    names = pd.read_csv(REFERENCE / "tracked_items.csv").set_index("item_code")[["name", "pack"]]
-    prices = load_prices()
-    examples = make_examples(prices)
+def check_festival_dates(target: pd.Timestamp) -> None:
+    """Stop if the festival list is out of date, because the forecast uses those dates."""
+    dates = pd.read_csv(REFERENCE / "festivals.csv", parse_dates=["date"])
+    year = (target + 2 * WEEK).year
+    missing = set(dates.festival) - set(dates[dates.date.dt.year == year].festival)
+    if missing:
+        raise SystemExit(f"Add the official {year} dates to data/reference/festivals.csv: {sorted(missing)}")
+
+
+def evaluate(examples: pd.DataFrame, names: pd.DataFrame) -> None:
+    """Choose a method in the backtest, then test it once. Only runs if there is no saved result."""
     answered = examples.dropna(subset="actual")
 
     # Backtest: weeks whose answer falls before the final test period
@@ -185,30 +197,21 @@ def main() -> None:
     chosen = min(METHODS, key=lambda method: averages[method]["error_percent"])
 
     # Final test: used once, after the method was chosen
-    final_weeks = sorted(answered[answered.target_week >= FINAL_TEST_WEEK].week.unique())
-    final = forecast_weeks(examples, final_weeks)
+    in_test = answered.target_week.between(FINAL_TEST_WEEK, FINAL_TEST_LAST_WEEK)
+    final = forecast_weeks(examples, sorted(answered[in_test].week.unique()))
     final_scores = score(final)
     ranges = usual_error(backtest, chosen)
     limits = final.item_code.map(ranges.low), final.item_code.map(ranges.high)
     inside = final.actual.between(final[chosen] * limits[0], final[chosen] * limits[1])
 
-    # The live forecast: made from the last full week of data
-    latest = forecast_weeks(examples, [prices.index[-1]])
-    latest["forecast"] = latest[chosen]
-    latest["low"] = latest.forecast * latest.item_code.map(ranges.low)
-    latest["high"] = latest.forecast * latest.item_code.map(ranges.high)
-
-    for table, name in [(backtest, "forecast_backtest"), (final, "forecast_final_test")]:
-        save_table(table.join(names, on="item_code").round(4), name)
-    for table, name in [(backtest_scores, "forecast_backtest_scores"),
+    for table, name in [(backtest, "forecast_backtest"), (final, "forecast_final_test"),
+                        (backtest_scores, "forecast_backtest_scores"),
                         (final_scores, "forecast_final_scores")]:  # fmt: skip
         save_table(table.join(names, on="item_code").round(4), name)
-    save_table(latest.drop(columns="actual").join(names, on="item_code").round(4), "forecast_next")
-
     best = final_scores.loc[final_scores.groupby("item_code").error_percent.idxmin()]
     save_summary(
         {
-            "items": len(prices.columns), "weeks_ahead": HORIZON,
+            "items": int(examples.item_code.nunique()), "weeks_ahead": HORIZON,
             "chosen_in_backtest": chosen,
             "backtest": {"target_weeks": [backtest.target_week.min(), backtest.target_week.max()],
                          "forecasts": len(backtest), "scores": averages,
@@ -220,11 +223,30 @@ def main() -> None:
                                                   for m in METHODS[1:]],
                            "items_best_by_method": best.method.value_counts().to_dict(),
                            "inside_80_percent_range": round(100 * inside.mean(), 1)},
-            "next_forecast": {"made_from_week": prices.index[-1],
-                              "for_week": latest.target_week.iloc[0]},
         },
-        "forecast_summary",
+        "forecast_evaluation",
     )  # fmt: skip
+
+
+def main() -> None:
+    warnings.filterwarnings("ignore", category=UserWarning)
+    names = pd.read_csv(REFERENCE / "tracked_items.csv").set_index("item_code")[["name", "pack"]]
+    prices = load_prices()
+    check_festival_dates(prices.index[-1] + HORIZON * WEEK)
+    examples = make_examples(prices)
+
+    saved = REPORTS / "forecast_evaluation.json"
+    if not saved.exists():
+        evaluate(examples, names)
+    chosen = json.loads(saved.read_text(encoding="utf-8"))["chosen_in_backtest"]
+    ranges = usual_error(pd.read_csv(REPORTS / "forecast_backtest.csv"), chosen)
+
+    # The live forecast: made from the last full week of data
+    latest = forecast_weeks(examples, [prices.index[-1]])
+    latest["forecast"] = latest[chosen]
+    latest["low"] = latest.forecast * latest.item_code.map(ranges.low)
+    latest["high"] = latest.forecast * latest.item_code.map(ranges.high)
+    save_table(latest.drop(columns="actual").join(names, on="item_code").round(4), "forecast_next")
 
 
 if __name__ == "__main__":

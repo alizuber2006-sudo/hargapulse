@@ -122,9 +122,5 @@
       "regression": 2
     },
     "inside_80_percent_range": 83.5
-  },
-  "next_forecast": {
-    "made_from_week": "2026-11-23",
-    "for_week": "2026-12-21"
   }
 }

@@ -1,17 +1,15 @@
 """Step 4. Which items changed most in price, and which records look unusual?
 
-The change is worked out from shops recorded in BOTH years, each compared with itself. That way
+The change is worked out from shops recorded in BOTH periods, each compared with itself. That way
 it cannot be caused by different shops being recorded. See sql/price_changes.sql.
 """
 
 import numpy as np
 import pandas as pd
 
-from hargapulse.config import (BOOTSTRAPS, MIN_MATCHED_SHOPS, SEED, TREND_MONTHS,
-                               TREND_YEARS)  # fmt: skip
+from hargapulse.config import (BOOTSTRAPS, MIN_MATCHED_SHOPS, SEED, TREND_PERIODS,
+                               UNUSUAL_FROM)  # fmt: skip
 from hargapulse.database import connect, query, save_summary, save_table
-
-UNUSUAL_FROM = "2025-12-01"  # the last 12 months
 
 
 def interval(ratios, rng: np.random.Generator) -> tuple[float, float]:
@@ -24,11 +22,11 @@ def interval(ratios, rng: np.random.Generator) -> tuple[float, float]:
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    summary = {"months_compared": "September to November", "changes": {}}
+    summary = {"changes": {}}
     with connect() as con:
-        for label, (before, after) in TREND_YEARS.items():
-            table = query(con, "price_changes", year_before=before, year_after=after,
-                          first_month=TREND_MONTHS[0], last_month=TREND_MONTHS[1],
+        for label, (before, after) in TREND_PERIODS.items():
+            table = query(con, "price_changes", before_first=before[0], before_last=before[1],
+                          after_first=after[0], after_last=after[1],
                           min_matched=MIN_MATCHED_SHOPS)  # fmt: skip
             bounds = [interval(ratios, rng) for ratios in table.pop("ratios")]
             table["low"], table["high"] = zip(*bounds)
@@ -39,7 +37,7 @@ def main() -> None:
             columns = ["item", "unit", "price_before", "price_after", "same_shop_change", "low",
                        "high", "all_shops_change", "matched_shops"]  # fmt: skip
             summary["changes"][label] = {
-                "years": [before, after],
+                "before": before, "after": after,
                 "items_compared": len(table),
                 "items_up": int((table.low > 0).sum()),
                 "items_down": int((table.high < 0).sum()),

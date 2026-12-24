@@ -16,9 +16,34 @@ The choices I made while building this, and why. Numbers here are from the first
 - **10 shops per item for a state, 5 for a district.** Lower limits would rank more areas but make the results less trustworthy.
 - **A second check with large shops only**, because states have different mixes of shops. The order stayed similar (rank agreement 0.855), but the cheapest state changed from Perak to Kedah.
 
-- **Lead with the most expensive state, not the cheapest.** Sarawak costs the most whether I compare all shops or only big ones. The cheapest state changes with the shops compared, and it is close to a tie.
+- **Lead with the gap in ringgit and its likely range.** The gap between Sarawak and Perak is clearly above zero (RM14.50 to RM20.47). Sarawak being first is less sure (68% of tries), so the page says "probably, not certainly". It no longer shows Sarawak in two boxes.
 - **The headline says how sure it is.** I count how often each state comes first in the 1,000 bootstrap samples. These are the same samples as before, so no estimate changed.
 - **Wording comes from the results.** `story.py` writes the main sentences for the dashboard, README and report. If new data stops supporting a claim, the sentence changes too.
+
+- **The gap is worked out before rounding**, so it can differ by one sen from the two rounded totals.
+
+## Price Map
+- **Quarters, not months**, so that more states have enough shops.
+- **Start from today's basket and work backwards.** For each item I take the middle price change among shops recorded both then and now, and apply it to today's price. So the newest quarter is close to the main basket, and shops joining or leaving cannot create a change.
+- **The weak point:** only shops still recorded today count. Shops that closed are not in the map.
+- **At least 10 such shops for every item**, or the state is grey. Labuan is always grey. Sabah is grey until 2025 Q3 and Putrajaya until 2025 Q1. Sarawak is grey in 2023 Q1 and Q3.
+- **One colour scale for all quarters**, so a colour always means the same price.
+- **The sentence compares the same quarter in two years**, so seasons do not mislead.
+
+## Ask HargaPulse
+- **The AI writes a query, never an answer.** Its sentence has blanks, which the app fills from the result. If it types a number itself, the answer is refused.
+- **An allowlist, not a blocklist.** DuckDB turns the query into a tree, and every part, table and function in it must be on my list. A blocklist would miss tricks I have not thought of. The database itself also has files and internet switched off, as a second lock.
+- **Numbers cannot be slipped in through the SQL either.** A quantity from the question, such as "3 kg", may only multiply a price.
+- **Claude Opus 5.6**, through the official library, at low effort because the queries are short. It needs an account with 30-day data retention.
+- **10 questions per visit and 100 a day.** Both counts are kept in memory, so reloading the page or restarting the app resets one of them. The real protection is a spending limit in the Anthropic Console.
+- **No key means 8 saved questions**, which run through the same checks.
+- **The score is only ever a real one.** The 50-question test costs money, so it runs only with `--paid`. Until then the file says "not measured". The checked answers were worked out separately with pandas.
+
+## Rain and tomatoes
+- **The plan came first.** [docs/rain_plan.md](docs/rain_plan.md) and the code were committed before the study was run on real prices.
+- **ERA5 is the main record.** I first tried the finer ERA5-Land, but it returned no data. MERRA-2 is only a check.
+- **No clear link, and I left it there.** ERA5 showed nothing that stands out. MERRA-2 did at 1 to 2 weeks, so the two disagree. Switching to the record with the better story would break my own rule.
+- **A one-off study.** It is not repeated each month, because testing until something shows up would be cheating. It is never used in the forecast.
 
 ## My Basket
 - **Same typical prices as the main basket**, so the two always agree.
@@ -51,6 +76,9 @@ The choices I made while building this, and why. Numbers here are from the first
 - **Festival dates are added by hand** from the official holiday list each year. The update stops if they are missing, because the forecast uses them.
 
 ## Dashboard
+- **One look:** pandan green, chilli orange and warm paper, with a price-tag logo. The two main colours were checked for colour-blind readers.
+- **One extra font, for headings only.** It is 22 KB and stored here, so the page contacts no other website for it.
+- **A dot on every quarter**, so a quarter between two gaps can still be seen.
 - **Plain shapes for the map.** Plotly's own map type first downloads a world map from another website, so the page would depend on it.
 - **Page links at the top of every page**, because Streamlit hides its menu behind a small arrow on phones.
 - **Exact library versions**, so a new release cannot break the website.

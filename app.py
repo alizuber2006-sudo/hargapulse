@@ -1,9 +1,10 @@
 """The HargaPulse dashboard. Run it with:  streamlit run app.py
 
-It only reads small ready-made files from reports/ and data/, so it opens fast and needs no
-database. Every number shown was produced by the pipeline in src/hargapulse/.
+It only reads small ready-made files from reports/ and data/, so it opens fast. Every number shown
+was produced by the pipeline in src/hargapulse/.
 """
 
+import html
 import json
 import sys
 from datetime import timedelta
@@ -15,16 +16,44 @@ import streamlit as st
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))  # so the app works without installing the project
 
-from hargapulse import charts, my_basket, story  # noqa: E402
+from hargapulse import ask, charts, my_basket, story  # noqa: E402
+from hargapulse.ask_data import open_tables  # noqa: E402
 from hargapulse.dates import (day_text, malaysia_today, period_text, week_has_passed)  # noqa: E402
 from hargapulse.stats import to_sen  # noqa: E402
 
 CREDIT = (
     "Data: PriceCatcher, by KPDN and the Department of Statistics Malaysia (DOSM), "
-    "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: DOSM. "
+    "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: DOSM. Rain: ERA5 (contains modified "
+    "Copernicus Climate Change Service information) through [Open-Meteo](https://open-meteo.com/), and "
+    "[NASA POWER](https://power.larc.nasa.gov/), both CC BY 4.0. "
     "This is an independent portfolio project, not an official one. It does not measure inflation: "
     "for that, use DOSM's Consumer Price Index."
 )
+
+QUESTIONS_PER_VISIT = 10
+QUESTIONS_PER_DAY = 100  # all visitors together. Can be changed in Streamlit's secrets
+
+# The look: a price tag with a pulse line, warm paper, pandan green and chilli orange.
+# The colours and font are in .streamlit/config.toml, and the logo and font files in static/.
+STYLE = """
+<style>
+.hp-brand { display: flex; align-items: center; gap: .6rem; line-height: 1.15 }
+.hp-brand b { font: 700 1.45rem Bricolage, sans-serif; letter-spacing: -.01em }
+.hp-brand span { color: #5d6663; font-size: .9rem }
+[data-testid="stButton"] button p { white-space: normal; overflow: visible }
+@media (max-width: 640px) { h1 { font-size: 2.1rem !important } }
+.hp-gap { margin: .25rem 0 .5rem }
+.hp-track { position: relative; height: 1.1rem; border-radius: .55rem; background: #ece7d8; margin: 2.5rem 0 .4rem }
+.hp-likely { position: absolute; top: 0; bottom: 0; border-radius: .55rem; background: #93cdbf }
+.hp-best { position: absolute; top: -.35rem; bottom: -.35rem; width: .3rem; margin-left: -.15rem;
+           border-radius: .15rem; background: #008573 }
+.hp-best i { position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+             font: 700 1.15rem Bricolage, sans-serif; color: #00705f }
+.hp-ends { position: relative; height: 1.4rem; font-size: .9rem; color: #5d6663 }
+.hp-ends span { position: absolute; transform: translateX(-50%); white-space: nowrap }
+.hp-ends span:first-child { transform: none; left: 0 }
+</style>"""
+
 
 @st.cache_data
 def report(name: str):
@@ -72,37 +101,205 @@ def named_changes(years: str) -> pd.DataFrame:
     return table
 
 
+def gap_picture(gap: float, low: float, high: float) -> str:
+    """A small ruler from RM0, showing the gap and the range it is likely to be in."""
+    end = high * 1.18
+    place = {name: f"{100 * value / end:.1f}%" for name, value in [("gap", gap), ("low", low), ("high", high)]}
+    words = f"The gap is RM{gap:.2f}, and is likely to be between RM{low:.2f} and RM{high:.2f}."
+    return f"""<div class="hp-gap" role="img" aria-label="{html.escape(words)}">
+      <div class="hp-track">
+        <div class="hp-likely" style="left:{place['low']};width:calc({place['high']} - {place['low']})"></div>
+        <div class="hp-best" style="left:{place['gap']}"><i>RM{gap:.2f}</i></div>
+      </div>
+      <div class="hp-ends"><span>RM0</span><span style="left:{place['low']}">RM{low:.2f}</span>
+        <span style="left:{place['high']}">RM{high:.2f}</span></div>
+    </div>"""
+
+
 def overview() -> None:
     clean, basket, told = report("cleaning_summary.json"), report("basket_summary.json"), findings()
-    every, big = basket["state"], basket["state_big_shops_only"]
-    top, bottom = told["most_expensive"], told["cheapest"]
+    top, bottom, state = told["headline"], told["cheapest"], basket["state"]
 
-    st.title("HargaPulse")
-    st.markdown(
-        f"What do everyday groceries cost across Malaysia? This looks at "
-        f"**{clean['rows_kept'] / 1e6:.0f} million** price records from {clean['shops']:,} shops, "
-        f"collected by the government between {told['data_period'].replace(' to ', ' and ')}."
-    )
-
-    st.header(top["title"])
-    one, two = st.columns(2)
-    for column, label, found in [(one, "Most expensive, all shops", every),
-                                 (two, "Most expensive, big shops only", big)]:  # fmt: skip
-        column.metric(label, found["most_expensive"], f"RM{found['most_expensive_cost']:.2f}",
-                      delta_color="off", delta_arrow="off")  # fmt: skip
-    st.markdown(
-        f"This is the cost of the same {basket['items']} items, {told['basket_period']}. "
-        f"Big shops are hypermarkets and supermarkets. {top['sure']}"
-    )
+    st.title(top["title"])
+    st.html(gap_picture(state["gap_rm"], *state["gap_rm_95_interval"]))
+    st.markdown(f"**{top['range']}** That is the shaded part.\n\n{top['sure']}")
     show(charts.state_map(report("basket_by_state.csv"), state_borders()))
-    st.caption("All shops. Darker means more expensive. Grey means not enough data.")
+    st.caption(f"Typical cost of the basket in each state, {told['basket_period']}, all shops. Darker means "
+               f"more expensive. Grey means not enough data.")  # fmt: skip
+    with st.container(horizontal=True):
+        for page, words, icon in [("ask", "Ask a question", ":material/forum:"),
+                                  ("price_map", "Watch prices over time", ":material/play_circle:"),
+                                  ("my_basket_page", "Price my own basket", ":material/shopping_basket:")]:  # fmt: skip
+            st.page_link(LINKS[page], label=words, icon=icon)
 
     st.subheader(bottom["title"])
-    st.markdown(f"{bottom['body']} {bottom['sure']}")
+    st.markdown(f"{bottom['body']} {bottom['sure']}\n\n{top['either_way']}")
 
     st.subheader("What else we found")
-    st.markdown(f"- {told['shop_type']}\n- {told['year_change']}\n- {told['forecast']}")
+    st.markdown("\n".join(f"- {told[key]}" for key in ("shop_type", "over_time", "year_change", "rain", "forecast")))
     st.info("These are typical prices, not a judgement of any shop. Quality, brands and services differ.")
+    st.caption(f"Based on {clean['rows_kept'] / 1e6:.0f} million price records from {clean['shops']:,} shops, collected "
+               f"by the government between {told['data_period'].replace(' to ', ' and ')}.")  # fmt: skip
+
+
+# ---------- Ask HargaPulse ----------
+
+@st.cache_resource
+def question_tables(today):
+    """Opened once a day, so an old forecast drops out by itself."""
+    return open_tables(today)
+
+
+@st.cache_resource
+def asked_today() -> dict:
+    """How many questions all visitors asked on each day. Kept only in memory."""
+    return {}
+
+
+def secret(name: str, otherwise=None):
+    try:
+        return st.secrets.get(name, otherwise)
+    except FileNotFoundError:  # there is no secrets file
+        return otherwise
+
+
+@st.cache_resource
+def claude(_key: str):
+    import anthropic  # slow to load, so only when somebody asks
+
+    return anthropic.Anthropic(api_key=_key, timeout=45, max_retries=1)
+
+
+def ask_the_ai(question: str, key: str) -> ask.Reply:
+    """Ask Claude, and turn its errors into a plain message."""
+    import anthropic
+
+    try:
+        return ask.reply(claude(key), question_tables(malaysia_today()), question)
+    except anthropic.APIError:  # wrong key, no credit, too busy or no connection
+        return ask.Reply("error", "The AI is not available right now. The saved questions still work.")
+
+
+def show_reply(question: str, reply: ask.Reply) -> None:
+    st.text(question)  # plain text, so nothing in a question can act as formatting
+    if reply.kind != "answer":
+        st.warning(reply.text)
+        if reply.sql:
+            st.code(reply.sql, language="sql", wrap_lines=True)
+        return
+    st.success(reply.text)
+    if reply.chart:
+        kind, x, y = reply.chart
+        show(charts.simple_chart(reply.table, kind, x, y, ask.label(y)))
+    table = reply.table.copy()
+    formats = {}
+    for column in table:
+        if column.endswith("_rm"):
+            table[column] = to_sen(table[column].astype(float))
+            formats[column] = st.column_config.NumberColumn(ask.label(column), format="%.2f")
+        elif column.endswith("_percent"):
+            formats[column] = st.column_config.NumberColumn(ask.label(column), format="%.1f")
+        elif pd.api.types.is_datetime64_any_dtype(table[column]):
+            formats[column] = st.column_config.DateColumn(ask.label(column), format="D MMM YYYY")
+        else:
+            formats[column] = st.column_config.Column(ask.label(column))
+    with st.expander("See the numbers"):
+        st.dataframe(table, hide_index=True, width="stretch", column_config=formats)
+        if reply.cut_off:
+            st.caption(f"Only the first {len(table)} rows are shown.")
+    st.markdown("**The SQL query behind this answer**")
+    st.code(reply.sql, language="sql", wrap_lines=True)
+    st.caption("Every number comes from running this query on our saved results. Typical prices, not a quote.")
+
+
+def ask_page() -> None:
+    st.title("Ask HargaPulse")
+    key = secret("ANTHROPIC_API_KEY")
+    if key:
+        st.markdown("Ask about grocery prices in English or Malay. An AI writes a database query, and the "
+                    "**numbers come only from the query's result**.")  # fmt: skip
+        used, total = st.session_state.get("asked", 0), asked_today()
+        today = str(malaysia_today())
+        left = QUESTIONS_PER_VISIT - used
+        full = total.get(today, 0) >= int(secret("ASK_DAILY_LIMIT", QUESTIONS_PER_DAY))
+        with st.form("ask", border=False):
+            question = st.text_input("Your question", max_chars=ask.MAX_QUESTION,
+                                     placeholder="Berapa harga telur di Sabah?")  # fmt: skip
+            sent = st.form_submit_button("Ask", type="primary", disabled=left <= 0 or full)
+        if left <= 0:
+            st.info("You have used all your questions for this visit. The saved questions below still work.")
+        elif full:
+            st.info("Today's questions are used up. Please come back tomorrow, or try a saved question.")
+        elif sent and question.strip():
+            st.session_state.asked = used + 1  # counted before asking, because every try costs money
+            total[today] = total.get(today, 0) + 1
+            with st.spinner("Writing a query..."):
+                st.session_state.reply = (question, ask_the_ai(question, key))
+            left -= 1
+        st.caption(f"{left} of {QUESTIONS_PER_VISIT} questions left in this visit. Your question is sent to Anthropic, "
+                   f"the company behind the AI, so please leave out personal details.")  # fmt: skip
+    else:
+        st.markdown("Pick a question. Each one runs a real database query on our results.")
+        st.info("Typing your own question is switched off, because this site has no AI key yet.")
+
+    st.markdown("**Saved questions** (no AI needed)" if key else "**Saved questions**")
+    examples = ask.load_examples()
+    for start in range(0, len(examples), 2):
+        for column, example in zip(st.columns(2), examples[start:start + 2]):
+            if column.button(example["question"], width="stretch"):
+                st.session_state.reply = (example["question"],
+                                          ask.example_reply(question_tables(malaysia_today()), example))  # fmt: skip
+    if "reply" in st.session_state:
+        st.divider()
+        show_reply(*st.session_state.reply)
+
+    with st.expander("How this stays safe, and how good it is"):
+        result = report("ask_evaluation.json")
+        rules = result["safety_rules"]
+        if result["score"] == "measured":
+            score = f"It got **{result['correct']} of {result['questions']}** test questions right ({result['model']}, {result['date']})."
+        else:
+            score = f"**AI score: not measured.** {result['questions']} test questions are ready, but no AI key has been used yet."
+        st.markdown(
+            f"- {score}\n"
+            f"- Our code, not the AI, checks every query. It may only read our small result tables. It cannot "
+            f"change them, open files or reach the internet.\n"
+            f"- We tried {rules['attack_queries']} rule-breaking queries, and {rules['refused']} were refused.\n"
+            f"- The AI never sees the result. If it writes a number itself, we throw its sentence away.\n"
+            f"- The AI can still misunderstand a question, so check that the query asks what you meant."
+        )
+
+
+# ---------- Price map ----------
+
+@st.cache_data
+def animated_map():
+    return charts.map_through_time(report("basket_by_quarter.csv"), state_borders())
+
+
+def price_map() -> None:
+    st.title("Prices through time")
+    summary = report("quarters_summary.json")
+    st.markdown(f"The same {report('basket_summary.json')['items']} items in every state, quarter by quarter. "
+                f"Press play, or drag the slider.")  # fmt: skip
+    show(animated_map())
+    st.caption(
+        "Darker means more expensive, on one scale for all quarters. Grey means too little data. Shops join and "
+        "leave the data, so each shop is compared only with itself, and only shops still recorded today are used."
+    )
+    st.subheader("Compare two states")
+    table = report("basket_by_quarter.csv")
+    states = sorted(table.dropna(subset="cost").state.unique())
+    basket = report("basket_summary.json")["state"]
+    chosen = st.multiselect("States", states, default=[basket["most_expensive"], basket["cheapest"]],
+                            max_selections=2, label_visibility="collapsed")  # fmt: skip
+    show(charts.quarter_lines(table, chosen))
+    st.caption("Grey lines are the other states. A gap in a line means too little data in that quarter.")
+    st.markdown(f"{findings()['over_time']} Both are the same season, so this is a fair comparison.")
+    wide = table.pivot(index="quarter_name", columns="state", values="cost").iloc[::-1]
+    show_table(to_sen(wide).reset_index().rename(columns={"quarter_name": "quarter"}))
+    st.caption(f"The map starts in {summary['map_starts']}. W.P. Labuan never had enough shops."
+               if table[table.state == "W.P. Labuan"].cost.isna().all() else f"The map starts in {summary['map_starts']}.")  # fmt: skip
 
 
 def compare_areas() -> None:
@@ -133,9 +330,16 @@ def compare_areas() -> None:
     ranked = table.dropna(subset="cost")
     if len(ranked) > 1:
         low, high = ranked.iloc[0], ranked.iloc[-1]
-        st.subheader(f"{low[label]} is cheapest, {high[label]} is most expensive: RM{to_sen(high.cost - low.cost):.2f} apart")
-        if low.high >= ranked.iloc[1].low:
-            st.caption(f"But {low[label]} and {ranked.iloc[1][label]} are too close to call.")
+        st.subheader(f"From {low[label]} to {high[label]}: RM{to_sen(high.cost - low.cost):.2f} apart")
+        notes = []
+        if level == "State":
+            chance = found["chance_of_being_most_expensive_percent"].get(high.state, 0)
+            notes.append(f"{high.state} is {story.how_certain(chance)} the most expensive.")
+        elif ranked.iloc[-2].high >= high.low:
+            notes.append(f"{high[label]} and {ranked.iloc[-2][label]} are too close to call.")
+        if len(ranked) > 2 and low.high >= ranked.iloc[1].low:
+            notes.append(f"{low[label]} and {ranked.iloc[1][label]} are too close to call.")
+        st.caption(" ".join(notes))
     show(charts.cost_ranking(table, label))
     st.caption("Dot: basket cost. Line: the range it is likely to be in (95% bootstrap interval).")
 
@@ -261,7 +465,7 @@ def my_basket_page() -> None:
                     f"in {mine} than in {other}.")  # fmt: skip
     if (parts.difference.abs() >= 0.005).any():
         show(charts.basket_differences(parts, mine, other))
-        st.caption(f"Red: costs more in {mine}. Blue: costs less in {mine}. The parts add up to the gap.")
+        st.caption(f"Orange: costs more in {mine}. Green: costs less in {mine}. The parts add up to the gap.")
     show_table(parts.drop(columns="item_code").round(2).rename(columns={
         "name": "item", "mine": f"price in {mine}", "other": f"price in {other}"}))  # fmt: skip
 
@@ -330,13 +534,42 @@ def unusual_prices() -> None:
                "See examples (shops are not named)")  # fmt: skip
 
 
+def rain_and_tomatoes() -> None:
+    summary, table = report("rain_summary.json"), report("rain_tomato_lags.csv")
+    st.markdown("Does heavy rain in Cameron Highlands and Lojing come before a rise in tomato prices?")
+    st.markdown(f"**{findings()['rain']}**")
+    show(charts.rain_effects(table))
+    st.caption(
+        f"Dot: how much more tomato prices changed after a week of heavy rain than after other weeks. Grey bar: what "
+        f"luck alone gives, from {summary['pretend_runs']:,} tries using rain from the wrong years. A dot inside its bar "
+        f"could easily be luck. We also correct for testing three time lags."
+    )
+    prices = weekly_prices()
+    prices = prices[(prices.item_code == 114) & (prices.area == "Malaysia")]
+    rain = report("rain_weekly.csv").assign(week=lambda t: pd.to_datetime(t.week))
+    show(charts.rain_and_price(prices[prices.week <= rain.week.max()], rain))
+    st.caption(
+        f"Heavy means wetter than 90% of weeks at the same time of year, 1991 to 2020. The study uses "
+        f"{summary['heavy_weeks']} heavy weeks out of {summary['weeks']}, and allows for the season and festivals."
+    )
+    st.markdown(
+        "The time lags and rules were [written down and saved](https://github.com/alizuber2006-sudo/hargapulse/blob/main/docs/rain_plan.md) "
+        "before we looked at the results. Even a clear link would only mean rain is *associated with* prices. The "
+        "rain is an estimate for an area about 25 km wide, so it can miss a storm over one farm."
+    )
+    show_table(table[["source", "lag", "extra_change_percent", "luck_low_percent", "luck_high_percent",
+                      "chance_from_luck", "chance_after_correction"]].round(3))  # fmt: skip
+
+
 def insights() -> None:
     st.title("Insights")
-    changes, festival, unusual = st.tabs(["Biggest changes", "Festivals", "Unusual prices"])
+    changes, festival, rain, unusual = st.tabs(["Changes", "Festivals", "Rain", "Unusual"])
     with changes:
         biggest_changes()
     with festival:
         festival_prices()
+    with rain:
+        rain_and_tomatoes()
     with unusual:
         unusual_prices()
 
@@ -402,18 +635,23 @@ def forecasts() -> None:
     st.warning("Please do not use these for money decisions. Sudden weather or supply changes cannot be forecast from past prices.")
 
 
-st.set_page_config(page_title="HargaPulse", page_icon="🛒", layout="centered")
+st.set_page_config(page_title="HargaPulse", page_icon=str(ROOT / "static" / "favicon.png"), layout="centered")
 PAGES = [
     st.Page(overview, title="Overview", default=True),
+    st.Page(ask_page, title="Ask", url_path="ask"),
+    st.Page(price_map, title="Price Map", url_path="price-map"),
     st.Page(compare_areas, title="Compare Areas", url_path="compare-areas"),
     st.Page(my_basket_page, title="My Basket", url_path="my-basket"),
     st.Page(item_trends, title="Item Trends", url_path="item-trends"),
     st.Page(insights, title="Insights", url_path="insights"),
     st.Page(forecasts, title="Forecasts", url_path="forecasts"),
 ]
+LINKS = {"ask": PAGES[1], "price_map": PAGES[2], "my_basket_page": PAGES[4]}
 page = st.navigation(PAGES, position="hidden")
+st.html(STYLE)
+st.html('<div class="hp-brand"><img src="app/static/logo.svg" width="46" height="46" alt=""><div><b>HargaPulse</b><br><span>Everyday grocery prices across Malaysia</span></div></div>')
 # Our own links, because Streamlit hides its menu behind a small arrow on phones
-with st.container(horizontal=True):
+with st.container(horizontal=True, gap="small"):
     for link in PAGES:
         st.page_link(link)
 page.run()

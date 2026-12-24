@@ -8,10 +8,12 @@ from streamlit.testing.v1 import AppTest
 import app
 from hargapulse import story
 
-PAGES = ["overview", "compare_areas", "my_basket_page", "item_trends", "insights", "forecasts"]
+PAGES = ["overview", "ask_page", "price_map", "compare_areas", "my_basket_page", "item_trends", "insights", "forecasts"]
 
 
 def open_page(name: str) -> AppTest:
+    if name == "overview":  # the first page, and it links to others, so open the whole site
+        return AppTest.from_file(app.__file__, default_timeout=60).run()
     script = f"import app\napp.{name}()"
     return AppTest.from_string(script, default_timeout=60).run()
 
@@ -55,9 +57,9 @@ def test_every_item_works():
         assert not page.exception
 
 
-def test_insights_has_three_tabs_that_work():
+def test_insights_tabs_work():
     page = open_page("insights")
-    assert [tab.label for tab in page.tabs] == ["Biggest changes", "Festivals", "Unusual prices"]
+    assert [tab.label for tab in page.tabs] == ["Changes", "Festivals", "Rain", "Unusual"]
     page.segmented_control[0].set_value("4 years earlier").run()
     assert not page.exception
     for festival in ["Deepavali", "Hari Raya Aidilfitri"]:
@@ -65,13 +67,91 @@ def test_insights_has_three_tabs_that_work():
         assert not page.exception
 
 
-def test_overview_leads_with_the_most_expensive_state():
+def test_overview_leads_with_the_gap():
     page = open_page("overview")
-    basket = story.load_facts()["basket_summary"]
-    found = [basket[shops] for shops in ("state", "state_big_shops_only")]
-    assert [m.value for m in page.metric] == [f["most_expensive"] for f in found]
-    assert [m.delta for m in page.metric] == [f"RM{f['most_expensive_cost']:.2f}" for f in found]
-    assert "most expensive" in page.header[0].value
+    told = story.tell(story.load_facts())["headline"]
+    assert [title.value for title in page.title] == [told["title"]]
+    text = " ".join(m.value for m in page.markdown)
+    assert told["range"] in text and told["sure"] in text
+    assert not page.metric  # the same state is not shown twice
+
+
+def test_ask_page_without_a_key():
+    page = open_page("ask_page")
+    assert not page.text_input  # nothing to type into
+    examples = app.ask.load_examples()
+    assert [button.label for button in page.button][-8:] == [example["question"] for example in examples]
+    for position, example in enumerate(examples):
+        page.button[position].click().run()
+        assert not page.exception and page.success, example["question"]
+        assert page.code[0].value == example["sql"]
+    assert any("not measured" in m.value for m in page.markdown) or app.report("ask_evaluation.json")["score"] == "measured"
+
+
+@pytest.fixture
+def with_a_key(monkeypatch):
+    """Pretend there is a key. No question leaves this computer."""
+    monkeypatch.setattr(app, "secret", lambda name, otherwise=None: "pretend" if name == "ANTHROPIC_API_KEY" else otherwise)
+    asked = []
+
+    def pretend_ai(question, key):
+        asked.append(question)
+        return app.ask.Reply("not_in_data", "No data.")
+
+    monkeypatch.setattr(app, "ask_the_ai", pretend_ai)
+    app.asked_today().clear()
+    yield asked
+    app.asked_today().clear()
+
+
+def test_questions_are_limited_per_visit(with_a_key):
+    page = open_page("ask_page")
+    for number in range(app.QUESTIONS_PER_VISIT):
+        page.text_input[0].input(f"Question {number}")
+        page.button[0].click().run()
+        assert not page.exception and page.warning[0].value == "No data."
+    page.run()
+    assert page.button[0].disabled and "used all your questions" in page.info[0].value
+    assert len(with_a_key) == app.QUESTIONS_PER_VISIT
+
+
+def test_questions_are_limited_per_day_for_everyone(with_a_key):
+    app.asked_today()[str(app.malaysia_today())] = app.QUESTIONS_PER_DAY
+    page = open_page("ask_page")
+    assert page.button[0].disabled and "used up" in page.info[0].value
+
+
+def test_an_ai_failure_is_explained_and_hides_the_details(monkeypatch):
+    import anthropic
+    import httpx2
+
+    def broken(*_):
+        raise anthropic.APIConnectionError(message="secret detail", request=httpx2.Request("POST", "http://x"))
+
+    monkeypatch.setattr(app.ask, "reply", broken)
+    reply = app.ask_the_ai("Cheapest state?", "pretend")
+    assert reply.kind == "error" and "secret detail" not in reply.text
+
+
+def test_a_missing_quarter_is_a_gap_in_the_line():
+    table = app.pd.DataFrame({"quarter_name": ["2022 Q4", "2023 Q2"], "cost_rm": [138.0, 140.0]})
+    line = app.charts.simple_chart(table, "line", "quarter_name", "cost_rm", "Cost (RM)").data[0]
+    assert list(line.x) == ["2022 Q4", "2023 Q1", "2023 Q2"] and app.pd.isna(line.y[1])
+    assert not line.connectgaps
+
+
+def test_price_map_has_every_quarter_and_greys_out_missing_states():
+    table = app.report("basket_by_quarter.csv")
+    figure = app.charts.map_through_time(table, app.state_borders())
+    assert [frame.name for frame in figure.frames] == sorted(table.quarter_name.unique())
+    assert [button.label for button in figure.layout.updatemenus[0].buttons] == ["▶ Play", "❚❚ Pause"]
+    states = [feature["properties"]["state"] for feature in app.state_borders()["features"]]
+    costs = table.set_index(["quarter_name", "state"]).cost
+    for frame in figure.frames:
+        for state, shape in zip(states, frame.data):
+            missing = app.pd.isna(costs[frame.name, state])
+            assert (shape.fillcolor == app.charts.GREY) == missing
+            assert ("Not enough data" in shape.text) == missing
 
 
 def test_my_basket_total_follows_the_quantity():

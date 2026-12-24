@@ -1,9 +1,26 @@
 [theme]
 base = "light"
-primaryColor = "#1757ac"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f3f6fa"
-textColor = "#191919"
+primaryColor = "#008573"  # pandan green
+backgroundColor = "#fffdf8"  # warm paper
+secondaryBackgroundColor = "#f3f0e6"
+textColor = "#1c2624"
+linkColor = "#00705f"
+borderColor = "#e2ddcf"
+blueBackgroundColor = "#e8f1ea"  # note boxes, so they match the rest
+blueTextColor = "#0b5449"
+headingFont = "Bricolage"
+baseRadius = "medium"
+paddingTop = "1.5rem"
+
+# The heading font is one 22 KB file in static/, so no other website is contacted
+[[theme.fontFaces]]
+family = "Bricolage"
+url = "app/static/bricolage-grotesque-700.woff2"
+style = "normal"
+weight = 700
+
+[server]
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

@@ -24,7 +24,8 @@ def load_facts(folder: Path = REPORTS) -> dict:
     """Read the saved results the sentences need."""
     facts = {name: json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
              for name in ("cleaning_summary", "basket_summary", "trends_summary",
-                          "festival_summary", "forecast_evaluation")}  # fmt: skip
+                          "festival_summary", "forecast_evaluation", "quarters_summary",
+                          "rain_summary", "ask_evaluation")}  # fmt: skip
     changes = pd.read_csv(folder / "price_changes_1_year.csv")
     english = pd.read_csv(REFERENCE / "english_names.csv")
     changes = changes.merge(english, "left", "item_code")
@@ -75,6 +76,68 @@ def first_place(basket: dict, place: str) -> dict:
         body, text = f"It is {answer}", f"{title}: {answer}"
     # 'body' is for use under the title, and 'text' stands on its own
     return {"title": title, "body": body, "text": text, "sure": how_sure(every, big, place)}
+
+
+def how_certain(percent: float) -> str:
+    """Words for how often the most expensive state came first when the shops were re-picked."""
+    if percent >= 95:
+        return "almost certainly"
+    return "probably, not certainly," if percent >= 50 else "possibly, but not clearly,"
+
+
+def headline(basket: dict) -> dict:
+    """The gap between the cheapest and most expensive state, its likely range, and how sure we are."""
+    state, big = basket["state"], basket["state_big_shops_only"]
+    top, (low, high) = state["most_expensive"], state["gap_rm_95_interval"]
+    chances = state["chance_of_being_most_expensive_percent"]
+    others = {name: share for name, share in chances.items() if name != top}
+    second = max(others, key=others.get) if others else None
+    if low > 0:
+        title = (f"The same {basket['items']} items cost {rm(state['gap_rm'])} more in {top} than in "
+                 f"{state['cheapest']}")  # fmt: skip
+    else:
+        title = f"No clear gap between states for the same {basket['items']} items"
+    sure = (f"{top} is {how_certain(chances.get(top, 0))} the most expensive state. When we re-picked the shops at "
+            f"random 1,000 times, it came first in {chances.get(top, 0):.0f}% of tries")  # fmt: skip
+    sure += f", and {second} in {others[second]:.0f}%." if second else "."
+    big_share = big["chance_of_being_most_expensive_percent"].get(big["most_expensive"], 0)
+    if big["most_expensive"] == top:
+        either_way = (f"The most expensive state stays the same with big shops only "
+                      f"({rm(big['most_expensive_cost'])}, first in {big_share:.0f}% of tries).")  # fmt: skip
+    else:
+        either_way = (f"The most expensive state also changes with big shops only, to {big['most_expensive']} "
+                      f"({rm(big['most_expensive_cost'])}, first in {big_share:.0f}% of tries).")  # fmt: skip
+    return {"title": title, "range": f"The gap is likely to be between {rm(low)} and {rm(high)}.", "sure": sure,
+            "costs": f"{state['cheapest']} costs {rm(state['cheapest_cost'])} and {top} costs {rm(state['most_expensive_cost'])}.",
+            "either_way": either_way}  # fmt: skip
+
+
+def over_time(quarters: dict) -> str:
+    """How the same basket changed between the same quarter in two years."""
+    first, last = quarters["compared"]
+    changes = quarters["change_percent"]
+    up = sum(change > 0 for change in changes.values())
+    top = max(changes, key=changes.get)
+    where = f"all {up}" if up == len(changes) else f"{up} of {len(changes)}"
+    return (f"From {first} to {last}, the same basket went up in {where} states with enough data. "
+            f"The typical change was {quarters['typical_change_percent']:+.1f}%, and the biggest was in {top} "
+            f"({changes[top]:+.1f}%).")  # fmt: skip
+
+
+def rain(summary: dict) -> str:
+    """The answer from the rain study, following the rule in docs/rain_plan.md."""
+    if summary["linked_lags"]:
+        way = [row["extra_change_percent"] > 0 for row in summary["lags"] if row["linked"]]
+        direction = "higher" if all(way) else "lower" if not any(way) else "different"
+        return (f"Heavy rain in the highlands was associated with {direction} tomato prices "
+                f"{join(summary['linked_lags'])} later.")  # fmt: skip
+    text = "We found no clear link between heavy rain in the highlands and tomato prices in the next 8 weeks."
+    hints = [row for row in summary["check_lags"] if row["chance_after_correction"] < 0.05]
+    if hints:
+        way = "rise" if hints[0]["extra_change_percent"] > 0 else "fall"
+        text += (f" Our two rain records disagree: the second one shows a {way} after {hints[0]['lag']}, but the "
+                 f"main one does not.")  # fmt: skip
+    return text
 
 
 def shop_type(basket: dict) -> str:
@@ -139,7 +202,9 @@ def tell(facts: dict) -> dict:
     return {
         "data_period": period_text(clean["first_day"], clean["last_day"]),
         "basket_period": period_text(basket["period"]["first_day"], basket["period"]["last_day"]),
-        "most_expensive": first_place(basket, "most_expensive"),
+        "headline": headline(basket),
+        "over_time": over_time(facts["quarters_summary"]),
+        "rain": rain(facts["rain_summary"]),
         "cheapest": first_place(basket, "cheapest"),
         "shop_type": shop_type(basket),
         "year_change": year_change(facts["trends_summary"], facts["changes"]),

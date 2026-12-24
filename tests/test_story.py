@@ -14,13 +14,47 @@ def facts():
     return story.load_facts()
 
 
-def test_headline_uses_the_saved_numbers(facts):
-    basket = json.loads((REPORTS / "basket_summary.json").read_text(encoding="utf-8"))
-    told = story.tell(facts)
-    for place in ("most_expensive", "cheapest"):
-        for shops in ("state", "state_big_shops_only"):
-            assert basket[shops][place] in told[place]["text"]
-            assert f"RM{basket[shops][f'{place}_cost']:.2f}" in told[place]["text"]
+def test_headline_is_the_gap_and_its_range(facts):
+    state = json.loads((REPORTS / "basket_summary.json").read_text(encoding="utf-8"))["state"]
+    top, (low, high) = story.tell(facts)["headline"], state["gap_rm_95_interval"]
+    assert f"RM{state['gap_rm']:.2f} more in {state['most_expensive']} than in {state['cheapest']}" in top["title"]
+    assert f"RM{low:.2f}" in top["range"] and f"RM{high:.2f}" in top["range"]
+    share = state["chance_of_being_most_expensive_percent"][state["most_expensive"]]
+    assert f"{share:.0f}%" in top["sure"]
+
+
+@pytest.mark.parametrize("share, words", [(99, "almost certainly"), (67.5, "probably, not certainly,"),
+                                          (40, "possibly, but not clearly,")])  # fmt: skip
+def test_headline_is_only_as_sure_as_the_data(facts, share, words):
+    basket = copy.deepcopy(facts["basket_summary"])
+    basket["state"].update(most_expensive="Sabah", chance_of_being_most_expensive_percent={"Sabah": share, "Johor": 100 - share})
+    top = story.headline(basket)
+    assert f"Sabah is {words} the most expensive state" in top["sure"] and "Johor in" in top["sure"]
+    assert "also changes" in top["either_way"]  # Sarawak still leads in big shops
+
+
+def test_no_gap_is_claimed_when_the_range_includes_zero(facts):
+    basket = copy.deepcopy(facts["basket_summary"])
+    basket["state"]["gap_rm_95_interval"] = [-1.0, 5.0]
+    assert story.headline(basket)["title"].startswith("No clear gap")
+
+
+def test_rain_sentence_follows_the_result(facts):
+    summary = copy.deepcopy(facts["rain_summary"])
+    row = {"lag": "1 to 2 weeks", "extra_change_percent": 9.0, "linked": True, "chance_after_correction": 0.01}
+    found = story.rain(summary | {"linked_lags": ["1 to 2 weeks"], "lags": [row]})
+    assert "associated with higher tomato prices 1 to 2 weeks later" in found and "caus" not in found
+    quiet = [row | {"chance_after_correction": 0.5}]
+    none = story.rain(summary | {"linked_lags": [], "check_lags": quiet})
+    assert "no clear link" in none and "disagree" not in none
+    assert "disagree" in story.rain(summary | {"linked_lags": [], "check_lags": [row]})
+
+
+def test_score_is_never_made_up(facts):
+    rules = {"attack_queries": 70, "refused": 70}
+    assert "not measured" in documents.ask_score({"score": "not measured", "safety_rules": rules})
+    real = {"score": "measured", "correct": 41, "questions": 50, "model": "m", "date": "d", "safety_rules": rules}
+    assert "41 of 50" in documents.ask_score(real)
 
 
 def test_headline_changes_when_the_two_checks_disagree(facts):

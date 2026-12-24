@@ -57,7 +57,8 @@ def expected_numbers():
     year = trends["changes"]["1 year"]
     final = forecast["final_test"]["scores"]
     return [
-        f"{clean['rows_kept']:,}", f"{clean['raw_rows']:,}",
+        f"{clean['rows_kept']:,}", f"{clean['raw_rows']:,}", f"RM{basket['state']['gap_rm']:.2f} more in",
+        *[f"RM{end:.2f}" for end in basket["state"]["gap_rm_95_interval"]],
         f"RM{basket['state']['cheapest_cost']:.2f}", f"RM{basket['state']['most_expensive_cost']:.2f}",
         f"RM{basket['state_big_shops_only']['cheapest_cost']:.2f}",
         f"RM{basket['state_big_shops_only']['most_expensive_cost']:.2f}",
@@ -81,8 +82,10 @@ def test_report_quotes_the_headline_and_has_a_pdf():
     basket = summary("basket")
     for shops in ("state", "state_big_shops_only"):
         assert f"RM{basket[shops]['most_expensive_cost']:.2f}" in text
+    assert f"<h1>The same {basket['items']} items cost RM{basket['state']['gap_rm']:.2f} more" in text
     pdf = (REPORTS / "one_page_report.pdf").read_bytes()
     assert pdf.startswith(b"%PDF")
+    assert len(re.findall(rb"/Type\s*/Page\b", pdf)) == 1  # it is called a one-page report
 
 
 def test_every_linked_file_exists():

@@ -16,12 +16,12 @@ from hargapulse.config import REPORTS
 from hargapulse.stats import to_sen
 
 STYLE = """
-@page { size: A4; margin: 13mm 16mm }
-body { font: 10.4pt/1.42 'Segoe UI', Arial, sans-serif; color: #191919; max-width: 178mm; margin: 0 auto }
-h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 2mm } h2 { font-size: 12.5pt; margin: 4.5mm 0 1mm }
-p { margin: 0 0 2mm } .soft { color: #595959; font-size: 9pt }
+@page { size: A4; margin: 11mm 16mm }
+body { font: 9.8pt/1.38 'Segoe UI', Arial, sans-serif; color: #1c2624; max-width: 178mm; margin: 0 auto }
+h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 2mm } h2 { font-size: 12pt; margin: 3.8mm 0 .8mm }
+p { margin: 0 0 2mm } .soft { color: #595959; font-size: 8.6pt }
 table { border-collapse: collapse; width: 100% } td { padding: .7mm 0; vertical-align: middle }
-.bar { background: #257de0; height: 4mm; border-radius: 0 1mm 1mm 0 }
+.bar { background: #008573; height: 4mm; border-radius: 0 1mm 1mm 0 }
 .name { width: 42mm } .value { width: 24mm; text-align: right }
 """
 BROWSERS = ["msedge", "google-chrome", "chromium",
@@ -41,7 +41,7 @@ def bars(table: pd.DataFrame) -> str:
 
 def page(facts: dict) -> str:
     told = story.tell(facts)
-    top, bottom = told["most_expensive"], told["cheapest"]
+    top, bottom = told["headline"], told["cheapest"]
     kinds = pd.read_csv(REPORTS / "basket_by_shop_type.csv")
     kinds = bars(kinds.assign(cost=to_sen(kinds.cost)))
     unranked = (f" Not ranked, because too few shops were recorded: {story.join(told['unranked_states'])}."
@@ -54,20 +54,24 @@ def page(facts: dict) -> str:
 prices recorded by the Malaysian government, {told['data_period']}</p>
 
 <p>We priced the same {facts['basket_summary']['items']} everyday items in every state, including chicken,
-eggs, vegetables, sugar and cooking oil, for {told['basket_period']}. {top['text']} {top['sure']}{unranked}</p>
+eggs, vegetables, sugar and cooking oil, for {told['basket_period']}. {top['costs']} <b>{top['range']}</b></p>
+<p>{top['sure']}{unranked}</p>
 
 <h2>{bottom['title']}</h2>
-<p>{bottom['body']} {bottom['sure']}</p>
+<p>{bottom['body']} {bottom['sure']} {top['either_way']}</p>
 
 <h2>The same basket in different kinds of shop</h2>
 <p>{told['shop_type']}</p>
 {kinds}
 
-<h2>Price changes in a year</h2>
-<p>{told['year_change']}</p>
+<h2>Price changes</h2>
+<p>{told['over_time']} {told['year_change']}</p>
 
 <h2>Festivals</h2>
 <p>{told['festivals']} This may be about the season, not the festival.</p>
+
+<h2>Rain and tomatoes</h2>
+<p>{told['rain']}</p>
 
 <h2>Prices four weeks ahead are hard to predict</h2>
 <p>{told['forecast']}</p>
@@ -78,7 +82,8 @@ differ between shops. Rice is not in the basket, because no single rice product 
 This is not a measure of inflation, and it does not judge any shop.</p>
 
 <p class="soft">Data: PriceCatcher, by KPDN and the Department of Statistics Malaysia (DOSM), CC BY 4.0.
-An independent portfolio project, not endorsed by either.</p>
+Rain: ERA5 (contains modified Copernicus Climate Change Service information, through Open-Meteo) and NASA POWER,
+CC BY 4.0. An independent portfolio project, not endorsed by any of them.</p>
 </html>
 """
 

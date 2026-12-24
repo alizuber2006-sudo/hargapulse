@@ -1,33 +1,37 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><title>HargaPulse: one-page report</title>
 <style>
-@page { size: A4; margin: 13mm 16mm }
-body { font: 10.4pt/1.42 'Segoe UI', Arial, sans-serif; color: #191919; max-width: 178mm; margin: 0 auto }
-h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 2mm } h2 { font-size: 12.5pt; margin: 4.5mm 0 1mm }
-p { margin: 0 0 2mm } .soft { color: #595959; font-size: 9pt }
+@page { size: A4; margin: 11mm 16mm }
+body { font: 9.8pt/1.38 'Segoe UI', Arial, sans-serif; color: #1c2624; max-width: 178mm; margin: 0 auto }
+h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 2mm } h2 { font-size: 12pt; margin: 3.8mm 0 .8mm }
+p { margin: 0 0 2mm } .soft { color: #595959; font-size: 8.6pt }
 table { border-collapse: collapse; width: 100% } td { padding: .7mm 0; vertical-align: middle }
-.bar { background: #257de0; height: 4mm; border-radius: 0 1mm 1mm 0 }
+.bar { background: #008573; height: 4mm; border-radius: 0 1mm 1mm 0 }
 .name { width: 42mm } .value { width: 24mm; text-align: right }
 </style>
-<h1>Sarawak has the most expensive basket</h1>
+<h1>The same 20 items cost RM17.47 more in Sarawak than in Perak</h1>
 <p class="soft">HargaPulse: a look at 129 million grocery
 prices recorded by the Malaysian government, January 2022 to November 2026</p>
 
 <p>We priced the same 20 everyday items in every state, including chicken,
-eggs, vegetables, sugar and cooking oil, for June to November 2026. Sarawak has the most expensive basket both across all shops (RM148.04) and in hypermarkets and supermarkets only (RM145.10). When we re-picked the shops at random 1,000 times, Sarawak was the most expensive in 68% of tries with all shops, and in 92% with big shops only. Not ranked, because too few shops were recorded: W.P. Labuan.</p>
+eggs, vegetables, sugar and cooking oil, for June to November 2026. Perak costs RM130.58 and Sarawak costs RM148.04. <b>The gap is likely to be between RM14.50 and RM20.47.</b></p>
+<p>Sarawak is probably, not certainly, the most expensive state. When we re-picked the shops at random 1,000 times, it came first in 68% of tries, and W.P. Putrajaya in 27%. Not ranked, because too few shops were recorded: W.P. Labuan.</p>
 
 <h2>The cheapest state depends on the shops compared</h2>
-<p>It is Perak across all shops (RM130.58), but Kedah in hypermarkets and supermarkets only (RM123.25). When we re-picked the shops at random 1,000 times, Perak was the cheapest in 47% of tries with all shops, and Kedah in 31% with big shops only (Pulau Pinang in 37%).</p>
+<p>It is Perak across all shops (RM130.58), but Kedah in hypermarkets and supermarkets only (RM123.25). When we re-picked the shops at random 1,000 times, Perak was the cheapest in 47% of tries with all shops, and Kedah in 31% with big shops only (Pulau Pinang in 37%). The most expensive state stays the same with big shops only (RM145.10, first in 92% of tries).</p>
 
 <h2>The same basket in different kinds of shop</h2>
 <p>The kind of shop matters at least as much as the state. The basket costs RM125.46 in a typical hypermarket and RM148.65 in a typical small grocery shop.</p>
 <table><tr><td class="name">Hypermarket</td><td><div class="bar" style="width:84.4%"></div></td><td class="value">RM125.46</td></tr><tr><td class="name">Supermarket</td><td><div class="bar" style="width:88.6%"></div></td><td class="value">RM131.63</td></tr><tr><td class="name">Mini market</td><td><div class="bar" style="width:95.6%"></div></td><td class="value">RM142.05</td></tr><tr><td class="name">Wet market</td><td><div class="bar" style="width:98.5%"></div></td><td class="value">RM146.35</td></tr><tr><td class="name">Small grocery shop</td><td><div class="bar" style="width:100.0%"></div></td><td class="value">RM148.65</td></tr></table>
 
-<h2>Price changes in a year</h2>
-<p>208 of 275 items showed no clear change in a year. The biggest rise was tomatoes, about 50%. The biggest fall was broccoli, about 19%.</p>
+<h2>Price changes</h2>
+<p>From 2022 Q3 to 2026 Q3, the same basket went up in all 13 states with enough data. The typical change was +5.0%, and the biggest was in Kelantan (+7.9%). 208 of 275 items showed no clear change in a year. The biggest rise was tomatoes, about 50%. The biggest fall was broccoli, about 19%.</p>
 
 <h2>Festivals</h2>
 <p>8 of 96 item and festival pairs stood out. The clearest case is tomatoes, which cost 27% to 55% more in the two weeks before Chinese New Year than in nearby normal weeks, in all 4 years we could measure. This may be about the season, not the festival.</p>
+
+<h2>Rain and tomatoes</h2>
+<p>We found no clear link between heavy rain in the highlands and tomato prices in the next 8 weeks. Our two rain records disagree: the second one shows a rise after 1 to 2 weeks, but the main one does not.</p>
 
 <h2>Prices four weeks ahead are hard to predict</h2>
 <p>Four weeks ahead, our model was wrong by 6.59% on average. Just assuming the price stays the same was wrong by 7.03%. The gain is so small that it could be luck.</p>
@@ -38,5 +42,6 @@ differ between shops. Rice is not in the basket, because no single rice product 
 This is not a measure of inflation, and it does not judge any shop.</p>
 
 <p class="soft">Data: PriceCatcher, by KPDN and the Department of Statistics Malaysia (DOSM), CC BY 4.0.
-An independent portfolio project, not endorsed by either.</p>
+Rain: ERA5 (contains modified Copernicus Climate Change Service information, through Open-Meteo) and NASA POWER,
+CC BY 4.0. An independent portfolio project, not endorsed by any of them.</p>
 </html>

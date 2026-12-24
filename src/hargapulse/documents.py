@@ -13,15 +13,23 @@ from hargapulse.config import ROOT
 FILES = ["README.md", "EXPLAIN.md"]
 
 
+def ask_score(result: dict) -> str:
+    """The real score of Ask HargaPulse, or 'not measured'."""
+    rules = result["safety_rules"]
+    text = f"The code refused {rules['refused']} of {rules['attack_queries']} rule-breaking queries."
+    if result["score"] != "measured":
+        return f"**AI score: not measured**, because no API key has been used yet. {text}"
+    return f"**AI score: {result['correct']} of {result['questions']} questions right** ({result['model']}, {result['date']}). {text}"
+
+
 def blocks(facts: dict) -> dict[str, str]:
     """The text for every marker."""
     told = story.tell(facts)
     clean, basket = facts["cleaning_summary"], facts["basket_summary"]
-    state, year = basket["state"], facts["trends_summary"]["changes"]["1 year"]
-    low, high = state["gap_rm_95_interval"]
+    year = facts["trends_summary"]["changes"]["1 year"]
     districts = basket["district"]
     all_districts = districts["areas_ranked"] + districts["areas_without_enough_data"]
-    top, bottom = told["most_expensive"], told["cheapest"]
+    top, bottom = told["headline"], told["cheapest"]
     limits = []
     if told["unranked_states"]:
         limits.append(f"- **Not ranked:** {story.join(told['unranked_states'])}, and "
@@ -37,15 +45,17 @@ def blocks(facts: dict) -> dict[str, str]:
                   f"covering {told['data_period']}."),
         "findings": "\n".join([
             f"### {top['title']}", "",
-            f"This compares the typical cost of the same {basket['items']} everyday items, {told['basket_period']}.", "",
-            f"- {top['text']} {top['sure']}",
+            f"**{top['range']}** This compares the typical cost of the same everyday items, {told['basket_period']}. "
+            f"{top['costs']}", "",
+            f"- {top['sure']}",
             f"- {bottom['text']} {bottom['sure']}",
-            f"- Across all shops, the gap between {state['most_expensive']} and {state['cheapest']} is "
-            f"**{story.rm(state['gap_rm'])}** (95% interval {story.rm(low)} to {story.rm(high)}).", "",
+            f"- {top['either_way']}", "",
             "| Question | Answer |", "|---|---|",
             f"| **Does the kind of shop matter?** | {told['shop_type']} |",
+            f"| **How has the basket changed over time?** | {told['over_time']} |",
             f"| **What changed most in a year?** | {told['year_change']} |",
             f"| **Do prices differ around festivals?** | {told['festivals']} |",
+            f"| **Does heavy rain come before tomato price rises?** | {told['rain']} |",
             f"| **Can we forecast 4 weeks ahead?** | {told['forecast']} |",
         ]),
         "data": "\n".join([
@@ -63,9 +73,13 @@ def blocks(facts: dict) -> dict[str, str]:
                   f"the Malaysian government ({told['data_period']}). They came from "
                   f"{clean['raw_rows']:,} rows in {clean['months']} monthly files."),
         "basket": "\n".join([
-            f"- {top['text']}", f"- {bottom['text']}", f"- {told['shop_type']}", "",
+            f"- {top['title']}. {top['range']} {top['costs']}", f"- {bottom['text']}",
+            f"- {top['either_way']}", f"- {told['shop_type']}", "",
             f"**How sure am I?** {top['sure']} For the cheapest state, {bottom['sure'].split('times, ')[1]}",
         ]),
+        "time": told["over_time"],
+        "rain": told["rain"],
+        "ask": ask_score(facts["ask_evaluation"]),
         "changes": told["year_change"],
         "festivals": told["festivals"],
     }  # fmt: skip

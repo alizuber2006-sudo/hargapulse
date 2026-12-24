@@ -252,6 +252,8 @@ def ask_page() -> None:
         st.divider()
         show_reply(*st.session_state.reply)
 
+    if not key:
+        return  # the rest is about the AI, which is not used here
     with st.expander("How this stays safe, and how good it is"):
         result = report("ask_evaluation.json")
         rules = result["safety_rules"]

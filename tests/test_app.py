@@ -86,7 +86,8 @@ def test_ask_page_without_a_key():
         page.button[position].click().run()
         assert not page.exception and page.success, example["question"]
         assert page.code[0].value == example["sql"]
-    assert any("not measured" in m.value for m in page.markdown) or app.report("ask_evaluation.json")["score"] == "measured"
+    assert not any("safe" in box.label for box in page.expander)  # the box about the AI is hidden
+    assert not any("AI" in m.value.split() for m in page.markdown)
 
 
 @pytest.mark.parametrize("key, menu, link", [("", "Quick Questions", "Quick Questions"),
@@ -119,6 +120,8 @@ def with_a_key(monkeypatch):
 def test_questions_are_limited_per_visit(with_a_key):
     page = open_page("ask_page")
     assert page.title[0].value == "Ask HargaPulse"
+    assert "How this stays safe, and how good it is" in [box.label for box in page.expander]
+    assert any("AI score: not measured" in m.value for m in page.markdown) or app.report("ask_evaluation.json")["score"] == "measured"
     for number in range(app.QUESTIONS_PER_VISIT):
         page.text_input[0].input(f"Question {number}")
         page.button[0].click().run()

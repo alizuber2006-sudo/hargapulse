@@ -19,7 +19,7 @@ from hargapulse import charts  # noqa: E402
 CREDIT = (
     "Data: PriceCatcher, by KPDN and the Department of Statistics Malaysia (DOSM), "
     "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: DOSM. "
-    "This is an independent student project, not an official one. It does not measure inflation: "
+    "This is an independent portfolio project, not an official one. It does not measure inflation: "
     "for that, use DOSM's Consumer Price Index."
 )
 SHOP_TYPES = {

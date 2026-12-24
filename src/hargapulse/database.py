@@ -12,7 +12,6 @@ from hargapulse.config import DATABASE, RAW, REPORTS, SQL
 def connect(read_only: bool = True) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(str(DATABASE), read_only=read_only)
     con.sql("SET memory_limit = '6GB'")  # leaves room for other programs on a 16 GB laptop
-    con.sql("SET enable_progress_bar = false")
     return con
 
 

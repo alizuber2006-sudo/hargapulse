@@ -41,7 +41,7 @@
           "price_before": 7.0,
           "price_after": 9.99,
           "same_shop_change": 40.08,
-          "low": 37.85,
+          "low": 38.0,
           "high": 42.86,
           "all_shops_change": 42.71,
           "matched_shops": 970
@@ -52,7 +52,7 @@
           "price_before": 5.5,
           "price_after": 6.99,
           "same_shop_change": 33.33,
-          "low": 30.83,
+          "low": 30.47,
           "high": 33.39,
           "all_shops_change": 27.09,
           "matched_shops": 1368
@@ -63,8 +63,8 @@
           "price_before": 6.0,
           "price_after": 8.0,
           "same_shop_change": 33.33,
-          "low": 32.65,
-          "high": 34.68,
+          "low": 32.99,
+          "high": 34.29,
           "all_shops_change": 33.33,
           "matched_shops": 1308
         },
@@ -85,8 +85,8 @@
           "price_before": 3.28,
           "price_after": 4.0,
           "same_shop_change": 25.0,
-          "low": 22.26,
-          "high": 25.15,
+          "low": 22.49,
+          "high": 25.39,
           "all_shops_change": 21.95,
           "matched_shops": 1457
         },
@@ -97,7 +97,7 @@
           "price_after": 8.0,
           "same_shop_change": 19.52,
           "low": 16.69,
-          "high": 21.19,
+          "high": 21.21,
           "all_shops_change": 14.29,
           "matched_shops": 856
         },
@@ -108,7 +108,7 @@
           "price_after": 8.9,
           "same_shop_change": 16.67,
           "low": 15.22,
-          "high": 16.72,
+          "high": 16.69,
           "all_shops_change": 12.66,
           "matched_shops": 1441
         },
@@ -153,7 +153,7 @@
           "price_before": 9.99,
           "price_after": 8.9,
           "same_shop_change": -10.1,
-          "low": -11.11,
+          "low": -11.12,
           "high": -9.52,
           "all_shops_change": -10.91,
           "matched_shops": 1760
@@ -164,7 +164,7 @@
           "price_before": 16.5,
           "price_after": 15.0,
           "same_shop_change": -8.65,
-          "low": -9.74,
+          "low": -9.94,
           "high": -6.29,
           "all_shops_change": -9.09,
           "matched_shops": 1515
@@ -198,7 +198,7 @@
           "price_after": 12.9,
           "same_shop_change": -6.67,
           "low": -7.15,
-          "high": -5.56,
+          "high": -5.32,
           "all_shops_change": -0.77,
           "matched_shops": 1306
         },
@@ -208,7 +208,7 @@
           "price_before": 18.5,
           "price_after": 16.99,
           "same_shop_change": -6.67,
-          "low": -8.17,
+          "low": -8.27,
           "high": -5.56,
           "all_shops_change": -8.16,
           "matched_shops": 1084
@@ -219,18 +219,18 @@
           "price_before": 34.9,
           "price_after": 32.0,
           "same_shop_change": -5.73,
-          "low": -5.76,
+          "low": -5.73,
           "high": -5.72,
           "all_shops_change": -8.31,
           "matched_shops": 780
         },
         {
-          "item": "UDANG PUTIH KECIL (b\t% 61 EKOR SEKILOGRAM)",
+          "item": "UDANG PUTIH KECIL (≥ 61 EKOR SEKILOGRAM)",
           "unit": "1kg",
           "price_before": 20.9,
           "price_after": 18.98,
           "same_shop_change": -4.77,
-          "low": -6.5,
+          "low": -6.64,
           "high": -3.58,
           "all_shops_change": -9.16,
           "matched_shops": 176
@@ -243,9 +243,9 @@
         2026
       ],
       "items_compared": 224,
-      "items_up": 121,
+      "items_up": 123,
       "items_down": 50,
-      "items_no_clear_change": 53,
+      "items_no_clear_change": 51,
       "median_item_change": 5.45,
       "items_misled_by_shop_mix": 43,
       "rises": [
@@ -255,8 +255,8 @@
           "price_before": 5.0,
           "price_after": 7.0,
           "same_shop_change": 44.44,
-          "low": 41.06,
-          "high": 47.74,
+          "low": 40.82,
+          "high": 47.87,
           "all_shops_change": 40.0,
           "matched_shops": 920
         },
@@ -266,8 +266,8 @@
           "price_before": 8.0,
           "price_after": 11.47,
           "same_shop_change": 42.86,
-          "low": 40.0,
-          "high": 43.75,
+          "low": 38.75,
+          "high": 42.86,
           "all_shops_change": 43.37,
           "matched_shops": 190
         },
@@ -277,7 +277,7 @@
           "price_before": 2.5,
           "price_after": 3.5,
           "same_shop_change": 38.06,
-          "low": 33.33,
+          "low": 30.57,
           "high": 40.0,
           "all_shops_change": 40.0,
           "matched_shops": 183
@@ -299,8 +299,8 @@
           "price_before": 2.2,
           "price_after": 2.9,
           "same_shop_change": 34.42,
-          "low": 32.95,
-          "high": 34.88,
+          "low": 33.32,
+          "high": 34.89,
           "all_shops_change": 31.82,
           "matched_shops": 282
         },
@@ -321,8 +321,8 @@
           "price_before": 8.0,
           "price_after": 10.0,
           "same_shop_change": 32.5,
-          "low": 27.27,
-          "high": 35.37,
+          "low": 27.03,
+          "high": 34.38,
           "all_shops_change": 25.0,
           "matched_shops": 190
         },
@@ -343,8 +343,8 @@
           "price_before": 11.6,
           "price_after": 15.0,
           "same_shop_change": 29.57,
-          "low": 26.99,
-          "high": 32.0,
+          "low": 26.92,
+          "high": 32.23,
           "all_shops_change": 29.31,
           "matched_shops": 802
         },
@@ -355,7 +355,7 @@
           "price_after": 4.5,
           "same_shop_change": 27.27,
           "low": 25.0,
-          "high": 32.13,
+          "high": 30.43,
           "all_shops_change": 28.57,
           "matched_shops": 935
         }
@@ -378,8 +378,8 @@
           "price_before": 20.0,
           "price_after": 15.0,
           "same_shop_change": -25.0,
-          "low": -25.07,
-          "high": -22.48,
+          "low": -25.02,
+          "high": -22.23,
           "all_shops_change": -25.0,
           "matched_shops": 614
         },
@@ -401,7 +401,7 @@
           "price_after": 3.06,
           "same_shop_change": -21.57,
           "low": -25.06,
-          "high": -18.62,
+          "high": -18.87,
           "all_shops_change": -23.18,
           "matched_shops": 228
         },
@@ -411,8 +411,8 @@
           "price_before": 25.99,
           "price_after": 21.0,
           "same_shop_change": -21.19,
-          "low": -22.3,
-          "high": -20.0,
+          "low": -22.59,
+          "high": -19.64,
           "all_shops_change": -19.2,
           "matched_shops": 676
         },
@@ -433,8 +433,8 @@
           "price_before": 36.9,
           "price_after": 29.5,
           "same_shop_change": -20.96,
-          "low": -22.34,
-          "high": -15.41,
+          "low": -21.64,
+          "high": -15.67,
           "all_shops_change": -20.05,
           "matched_shops": 165
         },

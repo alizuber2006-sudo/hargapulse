@@ -33,9 +33,9 @@ def state_map(table: pd.DataFrame, borders: dict) -> go.Figure:
     """Malaysia coloured by basket cost. States without enough data are grey, not cheap.
 
     The states are drawn as plain shapes. Plotly's own map type first downloads a world map
-    from another website, which was slow and would share visitors' details with that website.
+    from another website, so the page would depend on that website being up.
     """
-    cost = table.set_index("state").cost
+    cost = table.set_index("state").cost.round(2)
     low, high = cost.min(), cost.max()
     figure = go.Figure()
     for feature in borders["features"]:
@@ -64,7 +64,7 @@ def state_map(table: pd.DataFrame, borders: dict) -> go.Figure:
 
 def cost_ranking(table: pd.DataFrame, label: str) -> go.Figure:
     """One dot per area, with a line showing the 95% interval. Cheapest at the top."""
-    rows = table.dropna(subset="cost").sort_values("cost", ascending=False)
+    rows = table.dropna(subset="cost").sort_values("cost", ascending=False).round(2)
     figure = go.Figure(go.Scatter(
         x=rows.cost, y=rows[label], mode="markers", marker=dict(size=10, color=BLUE),
         error_x=dict(type="data", symmetric=False, array=rows.high - rows.cost,

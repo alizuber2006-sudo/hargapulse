@@ -7,3 +7,6 @@ textColor = "#191919"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"  # hides developer buttons from visitors

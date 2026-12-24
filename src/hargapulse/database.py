@@ -27,13 +27,13 @@ def query(con: duckdb.DuckDBPyConnection, name: str, **values) -> pd.DataFrame:
 
 
 def save_table(table: pd.DataFrame, name: str) -> None:
-    REPORTS.mkdir(exist_ok=True)
+    REPORTS.mkdir(parents=True, exist_ok=True)
     table.to_csv(REPORTS / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
 
 
 def save_summary(values: dict, name: str) -> None:
     """Save headline numbers. Everything quoted in the documents comes from these files."""
-    REPORTS.mkdir(exist_ok=True)
+    REPORTS.mkdir(parents=True, exist_ok=True)
 
     def plain(value):
         if isinstance(value, (date, pd.Timestamp)):

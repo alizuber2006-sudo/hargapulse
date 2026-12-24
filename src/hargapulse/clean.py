@@ -1,17 +1,12 @@
 """Step 2. Clean the monthly files and load them into one DuckDB database.
 
-    python -m hargapulse.clean            every complete month
-    python -m hargapulse.clean --small    the last 6 complete months
-
 The rules are in sql/clean_month.sql. Every row left out is counted, with a reason, in
 reports/cleaning_log.csv.
 """
 
-import argparse
-
 import duckdb
 
-from hargapulse.config import DATABASE, RAW, SMALL_RUN_FIRST_MONTH, months
+from hargapulse.config import DATABASE, RAW, months
 from hargapulse.database import connect, read_sql, save_summary, save_table
 
 NOT_RETAIL = ("Restoran Melayu", "Restoran India Muslim", "Restoran Cina", "Medan Selera",
@@ -48,11 +43,7 @@ def build(con: duckdb.DuckDBPyConnection, wanted: list[str], raw=RAW) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--small", action="store_true", help="only the last 6 complete months")
-    small = parser.parse_args().small
-    wanted = months(SMALL_RUN_FIRST_MONTH) if small else months()
-
+    wanted = months()
     DATABASE.unlink(missing_ok=True)  # always rebuilt from the downloaded files
     with connect(read_only=False) as con:
         build(con, wanted)

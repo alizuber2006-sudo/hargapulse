@@ -1,23 +1,32 @@
 """Every setting and folder in one place, so nothing is hidden inside the other files."""
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# "python -m hargapulse.run_all --small" uses the last 6 complete months only. It has its own
+# database and reports folder, so a quick test can never overwrite the real results.
+SMALL = os.environ.get("HARGAPULSE_SMALL") == "1"
+
 RAW = ROOT / "data" / "raw"  # downloaded files (not in Git)
 REFERENCE = ROOT / "data" / "reference"  # small hand-checked files (in Git)
 APP_DATA = ROOT / "data" / "app"  # small ready-made files for the dashboard (in Git)
-DATABASE = ROOT / "data" / "hargapulse.duckdb"  # built by clean.py (not in Git)
+DATABASE = ROOT / "data" / ("small.duckdb" if SMALL else "hargapulse.duckdb")  # not in Git
 SQL = ROOT / "sql"
-REPORTS = ROOT / "reports"
+REPORTS = ROOT / "reports" / "small" if SMALL else ROOT / "reports"
 
 # Official links, copied from the catalogue pages on data.gov.my.
 BASE_URL = "https://storage.data.gov.my/pricecatcher"
 LOOKUPS = ["lookup_item", "lookup_premise"]
 
 # Complete months only. December 2026 was still being collected when this was built.
-FIRST_MONTH = "2022-01"
+FIRST_MONTH = "2026-06" if SMALL else "2022-01"
 LAST_MONTH = "2026-11"
-SMALL_RUN_FIRST_MONTH = "2026-06"  # "--small" uses the last 6 complete months
+
+# State borders from the Department of Statistics Malaysia, fixed to one exact version.
+MAP_URL = ("https://raw.githubusercontent.com/dosm-malaysia/data-open/"
+           "21a78e98efd4cd9b022a27a1bf67d167076b7591/datasets/geodata/administrative_1_state.geojson")  # fmt: skip
 
 SEED = 42  # makes every random step repeatable
 

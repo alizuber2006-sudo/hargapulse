@@ -14,3 +14,4 @@ data/raw/
 # Secrets
 .env
 .streamlit/secrets.toml
+reports/small/

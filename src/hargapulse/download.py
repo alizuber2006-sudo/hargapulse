@@ -1,17 +1,12 @@
-"""Step 1. Download the official monthly files. Files we already have are skipped.
+"""Step 1. Download the official monthly files. Files we already have are skipped."""
 
-    python -m hargapulse.download            every complete month
-    python -m hargapulse.download --small    the last 6 complete months
-"""
-
-import argparse
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
 
-from hargapulse.config import BASE_URL, LOOKUPS, RAW, SMALL_RUN_FIRST_MONTH, months
+from hargapulse.config import BASE_URL, LOOKUPS, RAW, months
 
 TRIES = 4
 
@@ -56,11 +51,7 @@ def download(name: str, folder: Path = RAW, wait: float = 2) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--small", action="store_true", help="only the last 6 complete months")
-    small = parser.parse_args().small
-    wanted = months(SMALL_RUN_FIRST_MONTH) if small else months()
-    names = LOOKUPS + [f"pricecatcher_{month}" for month in wanted]
+    names = LOOKUPS + [f"pricecatcher_{month}" for month in months()]
     with ThreadPoolExecutor(4) as pool:  # four at a time, to be polite to the server
         results = dict(zip(names, pool.map(download, names)))
     failed = {name: result for name, result in results.items() if result.startswith("failed")}

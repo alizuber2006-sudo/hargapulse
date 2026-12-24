@@ -16,7 +16,7 @@ UNUSUAL_FROM = "2025-12-01"  # the last 12 months
 
 def interval(ratios, rng: np.random.Generator) -> tuple[float, float]:
     """95% interval for the typical change, from re-picking the matched shops at random."""
-    ratios = np.asarray(ratios)
+    ratios = np.sort(ratios)  # a fixed order, so every run gives the same answer
     picks = rng.choice(ratios, size=(BOOTSTRAPS, len(ratios)))
     low, high = np.quantile(np.median(picks, axis=1), [0.025, 0.975])
     return 100 * (low - 1), 100 * (high - 1)

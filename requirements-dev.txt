@@ -1,10 +1,10 @@
-# Everything needed to rebuild the project: pipeline, notebook and tests.
+# Everything needed to rebuild the results: the pipeline, the notebook and the tests.
 -r requirements.txt
-duckdb>=1.4,<2
-pyarrow>=18
-scikit-learn>=1.6,<2
-requests>=2.32,<3
-nbconvert>=7
-ipykernel>=6
-pytest>=8,<10
-matplotlib>=3.9,<4
+duckdb==1.5.6
+scikit-learn==1.10.0
+scipy==1.18.1
+requests==2.34.2
+matplotlib==3.11.2
+nbconvert==7.18.0
+ipykernel==7.4.0
+pytest==9.2.0

@@ -1,0 +1,81 @@
+{
+  "period": {
+    "first_week": "2022-01-03",
+    "last_week": "2026-11-23"
+  },
+  "shops": 1740,
+  "heavy_weeks": 45,
+  "weeks": 246,
+  "pretend_runs": 5000,
+  "linked_lags": [],
+  "lags": [
+    {
+      "lag": "1 to 2 weeks",
+      "weeks": 246,
+      "heavy_weeks": 45,
+      "extra_change_percent": 1.3978,
+      "luck_low_percent": -7.7123,
+      "luck_high_percent": 9.3858,
+      "chance_from_luck": 0.6809,
+      "chance_after_correction": 1.0,
+      "same_direction_in_nasa_record": true,
+      "linked": false
+    },
+    {
+      "lag": "3 to 5 weeks",
+      "weeks": 246,
+      "heavy_weeks": 45,
+      "extra_change_percent": 1.46,
+      "luck_low_percent": -8.8132,
+      "luck_high_percent": 10.2364,
+      "chance_from_luck": 0.7133,
+      "chance_after_correction": 1.0,
+      "same_direction_in_nasa_record": true,
+      "linked": false
+    },
+    {
+      "lag": "6 to 8 weeks",
+      "weeks": 246,
+      "heavy_weeks": 45,
+      "extra_change_percent": 7.3424,
+      "luck_low_percent": -10.7249,
+      "luck_high_percent": 13.4379,
+      "chance_from_luck": 0.1322,
+      "chance_after_correction": 0.3965,
+      "same_direction_in_nasa_record": true,
+      "linked": false
+    }
+  ],
+  "check_lags": [
+    {
+      "lag": "1 to 2 weeks",
+      "weeks": 246,
+      "heavy_weeks": 35,
+      "extra_change_percent": 10.5399,
+      "luck_low_percent": -8.8664,
+      "luck_high_percent": 7.97,
+      "chance_from_luck": 0.0062,
+      "chance_after_correction": 0.0186
+    },
+    {
+      "lag": "3 to 5 weeks",
+      "weeks": 246,
+      "heavy_weeks": 35,
+      "extra_change_percent": 4.4633,
+      "luck_low_percent": -10.136,
+      "luck_high_percent": 10.5849,
+      "chance_from_luck": 0.3555,
+      "chance_after_correction": 0.4375
+    },
+    {
+      "lag": "6 to 8 weeks",
+      "weeks": 246,
+      "heavy_weeks": 35,
+      "extra_change_percent": 6.6188,
+      "luck_low_percent": -10.5936,
+      "luck_high_percent": 13.5894,
+      "chance_from_luck": 0.2188,
+      "chance_after_correction": 0.4375
+    }
+  ]
+}

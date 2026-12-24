@@ -1,0 +1,7 @@
+lag,weeks,heavy_weeks,extra_change_percent,luck_low_percent,luck_high_percent,chance_from_luck,chance_after_correction,same_direction_in_nasa_record,linked,source
+1 to 2 weeks,246,45,1.3978,-7.7123,9.3858,0.6809,1.0,True,False,ERA5
+3 to 5 weeks,246,45,1.46,-8.8132,10.2364,0.7133,1.0,True,False,ERA5
+6 to 8 weeks,246,45,7.3424,-10.7249,13.4379,0.1322,0.3965,True,False,ERA5
+1 to 2 weeks,246,35,10.5399,-8.8664,7.97,0.0062,0.0186,,,MERRA-2
+3 to 5 weeks,246,35,4.4633,-10.136,10.5849,0.3555,0.4375,,,MERRA-2
+6 to 8 weeks,246,35,6.6188,-10.5936,13.5894,0.2188,0.4375,,,MERRA-2

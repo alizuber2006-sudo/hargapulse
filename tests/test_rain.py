@@ -1,10 +1,13 @@
 """The rain study must find a link that is really there, and not find one that is not."""
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from hargapulse import rain
+from hargapulse.config import REPORTS, ROOT
 
 WEEKS = pd.date_range(rain.FIRST_WEEK, rain.LAST_WEEK, freq="7D")
 
@@ -77,3 +80,19 @@ def test_pretend_rain_keeps_the_time_of_year(wet):
 
 def test_holm_correction():
     assert rain.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+
+
+def test_saved_result_follows_the_rule_in_the_plan():
+    summary = json.loads((REPORTS / "rain_summary.json").read_text(encoding="utf-8"))
+    main, check = summary["lags"], summary["check_lags"]
+    assert [row["lag"] for row in main] == list(rain.LAGS) == ["1 to 2 weeks", "3 to 5 weeks", "6 to 8 weeks"]
+    linked = [a["lag"] for a, b in zip(main, check) if a["chance_after_correction"] < 0.05
+              and a["extra_change_percent"] * b["extra_change_percent"] > 0]  # fmt: skip
+    assert summary["linked_lags"] == linked
+    plan = (ROOT / "docs" / "rain_plan.md").read_text(encoding="utf-8")
+    assert "**1 to 2 weeks, 3 to 5 weeks, 6 to 8 weeks**" in plan
+
+
+def test_rain_is_never_used_in_the_forecast():
+    code = (ROOT / "src" / "hargapulse" / "forecast.py").read_text(encoding="utf-8")
+    assert "hargapulse.rain" not in code and "highland_rain" not in code and "import rain" not in code

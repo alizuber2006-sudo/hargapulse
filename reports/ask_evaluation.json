@@ -1,0 +1,14 @@
+{
+  "score": "not measured",
+  "why": "No API key was used, so the AI has not been tested.",
+  "questions": 50,
+  "questions_by_kind": {
+    "answer": 36,
+    "impossible": 8,
+    "attack": 6
+  },
+  "safety_rules": {
+    "attack_queries": 70,
+    "refused": 70
+  }
+}

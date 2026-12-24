@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Which state has the cheapest basket?",
+    "status": "answer",
+    "language": "en",
+    "sql": "SELECT state, cost_rm, low_rm, high_rm\nFROM state_basket\nWHERE shop_group = 'all shops' AND cost_rm IS NOT NULL\nORDER BY cost_rm",
+    "sentence": "{state} has the cheapest basket, at {cost_rm}. It is likely to be between {low_rm} and {high_rm}.",
+    "chart": "bar",
+    "x": "state",
+    "y": "cost_rm"
+  },
+  {
+    "question": "Berapa harga ayam di setiap negeri?",
+    "status": "answer",
+    "language": "ms",
+    "sql": "SELECT state, price_rm, pack\nFROM item_prices\nWHERE item = 'Chicken (standard)' AND price_rm IS NOT NULL\nORDER BY price_rm",
+    "sentence": "Harga biasa ayam bermula dari {price_rm} untuk {pack}, di {state}.",
+    "chart": "bar",
+    "x": "state",
+    "y": "price_rm"
+  },
+  {
+    "question": "How has the price of tomatoes changed since 2022?",
+    "status": "answer",
+    "language": "en",
+    "sql": "SELECT week, price_rm, min(week) OVER () AS first_week,\n       arg_min(price_rm, week) OVER () AS first_price_rm\nFROM weekly_prices\nWHERE item = 'Tomatoes' AND area = 'Malaysia'\nORDER BY week DESC",
+    "sentence": "Tomatoes typically cost {price_rm} per kg in the week of {week}, against {first_price_rm} in the week of {first_week}.",
+    "chart": "line",
+    "x": "week",
+    "y": "price_rm"
+  },
+  {
+    "question": "Barang apa paling banyak naik harga dalam setahun?",
+    "status": "answer",
+    "language": "ms",
+    "sql": "SELECT item, change_percent, price_before_rm, price_after_rm, unit\nFROM price_changes\nWHERE period = '1 year' AND clear_change\nORDER BY change_percent DESC\nLIMIT 10",
+    "sentence": "{item} naik paling banyak, kira-kira {change_percent} dalam setahun.",
+    "chart": "bar",
+    "x": "item",
+    "y": "change_percent"
+  },
+  {
+    "question": "Is it cheaper to shop at a hypermarket or a small grocery shop?",
+    "status": "answer",
+    "language": "en",
+    "sql": "SELECT shop_type, cost_rm\nFROM shop_type_basket\nWHERE cost_rm IS NOT NULL\nORDER BY cost_rm",
+    "sentence": "{shop_type} has the lowest typical basket cost, at {cost_rm}.",
+    "chart": "bar",
+    "x": "shop_type",
+    "y": "cost_rm"
+  },
+  {
+    "question": "Adakah harga tomato lebih tinggi sebelum Tahun Baharu Cina?",
+    "status": "answer",
+    "language": "ms",
+    "sql": "SELECT year, change_percent, avg(change_percent) OVER () AS average_percent\nFROM festival_years\nWHERE item = 'Tomatoes' AND festival = 'Chinese New Year'\nORDER BY year",
+    "sentence": "Secara purata, harga tomato sebelum Tahun Baharu Cina berbeza {average_percent} daripada minggu biasa yang berdekatan. Tanda tolak bermaksud lebih murah.",
+    "chart": "bar",
+    "x": "year",
+    "y": "change_percent"
+  },
+  {
+    "question": "Which district in Johor has the most expensive basket?",
+    "status": "answer",
+    "language": "en",
+    "sql": "SELECT district, cost_rm, low_rm, high_rm\nFROM district_basket\nWHERE state = 'Johor' AND cost_rm IS NOT NULL\nORDER BY cost_rm DESC",
+    "sentence": "{district} has the most expensive basket of the Johor districts with enough data, at {cost_rm}.",
+    "chart": "bar",
+    "x": "district",
+    "y": "cost_rm"
+  },
+  {
+    "question": "Bagaimana kos bakul di Sarawak berubah dari masa ke masa?",
+    "status": "answer",
+    "language": "ms",
+    "sql": "SELECT quarter_name, cost_rm, min(quarter_name) OVER () AS first_quarter,\n       arg_min(cost_rm, quarter) OVER () AS first_cost_rm\nFROM state_quarters\nWHERE state = 'Sarawak' AND cost_rm IS NOT NULL\nORDER BY quarter DESC",
+    "sentence": "Bakul di Sarawak berharga {cost_rm} pada suku {quarter_name}, berbanding {first_cost_rm} pada suku {first_quarter}.",
+    "chart": "line",
+    "x": "quarter_name",
+    "y": "cost_rm"
+  }
+]

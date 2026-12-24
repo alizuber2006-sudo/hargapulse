@@ -11,7 +11,7 @@ import importlib
 import os
 import time
 
-STEPS = ["download", "clean", "weekly", "basket", "trends", "festivals", "forecast", "export",
+STEPS = ["download", "clean", "weekly", "basket", "quarters", "trends", "festivals", "forecast", "export",
          "report", "documents"]  # fmt: skip
 SMALL_STEPS = STEPS[:4]
 

@@ -1,0 +1,96 @@
+# Once a month: get the new prices, rebuild everything, run the tests, open a pull request.
+#
+# "publish" only starts if every step of "rebuild" worked. So if a test fails, nothing is pushed
+# and no pull request is opened. The main branch is never changed: a person has to merge.
+name: Monthly update
+
+on:
+  schedule:
+    - cron: "0 2 5 * *" # the 5th, 10am in Malaysia
+  workflow_dispatch: # adds a "Run workflow" button
+
+concurrency: monthly-update # never two at once
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+      PYTHONIOENCODING: utf-8
+    outputs:
+      month: ${{ steps.new.outputs.month }}
+    steps:
+      # Pinned to exact versions, so nobody can swap the code behind a version name
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: Is a new complete month ready?
+        id: new
+        run: |
+          python -m hargapulse.next_month > next_month.txt
+          cat next_month.txt
+          grep '^month=' next_month.txt >> "$GITHUB_OUTPUT"
+
+      - name: Download the data and rebuild every result
+        if: steps.new.outputs.month != ''
+        run: python -m hargapulse.run_all
+
+      - name: Run the notebook from top to bottom
+        if: steps.new.outputs.month != ''
+        run: jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
+
+      - name: Run every test
+        if: steps.new.outputs.month != ''
+        run: python -m pytest
+
+      - name: Save the changes for the next job
+        if: steps.new.outputs.month != ''
+        run: |
+          git add reports notebooks data/app data/reference/last_month.txt README.md EXPLAIN.md
+          git diff --cached --binary > update.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.new.outputs.month != ''
+        with:
+          name: update
+          path: update.patch
+
+  publish:
+    needs: rebuild
+    if: needs.rebuild.outputs.month != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to push the update branch
+      pull-requests: write # to open the pull request
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MONTH: ${{ needs.rebuild.outputs.month }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: update
+          path: ${{ runner.temp }}
+      - name: Open a pull request
+        run: |
+          branch="update/$MONTH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git apply --index "$RUNNER_TEMP/update.patch"
+          git commit -m "Add prices for $MONTH"
+          git push --force origin "$branch" # only ever this branch, never main
+          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" --title "Monthly update: $MONTH" \
+              --body "New prices up to $MONTH. All tests passed. Before merging, check that the headline and numbers in README.md look sensible. The README screenshots are not remade automatically."
+          fi

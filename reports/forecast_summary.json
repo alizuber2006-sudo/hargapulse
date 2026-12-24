@@ -1,0 +1,130 @@
+{
+  "items": 10,
+  "weeks_ahead": 4,
+  "chosen_in_backtest": "boosting",
+  "backtest": {
+    "target_weeks": [
+      "2024-01-01",
+      "2026-05-25"
+    ],
+    "forecasts": 1260,
+    "scores": {
+      "last price": {
+        "mae_rm": 0.599,
+        "error_percent": 8.126
+      },
+      "recent average": {
+        "mae_rm": 0.647,
+        "error_percent": 8.74
+      },
+      "regression": {
+        "mae_rm": 0.619,
+        "error_percent": 8.203
+      },
+      "boosting": {
+        "mae_rm": 0.565,
+        "error_percent": 7.683
+      }
+    },
+    "against_last_price": [
+      {
+        "method": "recent average",
+        "points_better_than_last_price": -0.614,
+        "95_interval": [
+          -1.132,
+          -0.161
+        ],
+        "clearly_better": false,
+        "clearly_worse": true
+      },
+      {
+        "method": "regression",
+        "points_better_than_last_price": -0.078,
+        "95_interval": [
+          -0.676,
+          0.678
+        ],
+        "clearly_better": false,
+        "clearly_worse": false
+      },
+      {
+        "method": "boosting",
+        "points_better_than_last_price": 0.443,
+        "95_interval": [
+          -0.023,
+          0.965
+        ],
+        "clearly_better": false,
+        "clearly_worse": false
+      }
+    ]
+  },
+  "final_test": {
+    "target_weeks": [
+      "2026-06-01",
+      "2026-11-23"
+    ],
+    "forecasts": 260,
+    "scores": {
+      "last price": {
+        "mae_rm": 0.569,
+        "error_percent": 7.032
+      },
+      "recent average": {
+        "mae_rm": 0.669,
+        "error_percent": 8.16
+      },
+      "regression": {
+        "mae_rm": 0.622,
+        "error_percent": 7.3
+      },
+      "boosting": {
+        "mae_rm": 0.536,
+        "error_percent": 6.589
+      }
+    },
+    "against_last_price": [
+      {
+        "method": "recent average",
+        "points_better_than_last_price": -1.127,
+        "95_interval": [
+          -2.309,
+          -0.36
+        ],
+        "clearly_better": false,
+        "clearly_worse": true
+      },
+      {
+        "method": "regression",
+        "points_better_than_last_price": -0.267,
+        "95_interval": [
+          -2.527,
+          1.407
+        ],
+        "clearly_better": false,
+        "clearly_worse": false
+      },
+      {
+        "method": "boosting",
+        "points_better_than_last_price": 0.443,
+        "95_interval": [
+          -0.932,
+          1.658
+        ],
+        "clearly_better": false,
+        "clearly_worse": false
+      }
+    ],
+    "items_best_by_method": {
+      "recent average": 3,
+      "boosting": 3,
+      "last price": 2,
+      "regression": 2
+    },
+    "inside_80_percent_range": 83.5
+  },
+  "next_forecast": {
+    "made_from_week": "2026-11-23",
+    "for_week": "2026-12-21"
+  }
+}

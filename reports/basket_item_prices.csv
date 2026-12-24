@@ -1,0 +1,321 @@
+state,item_code,price,shops,enough_shops,name,pack,kind
+Johor,1,8.99,184,True,Chicken (standard),1 kg,Fresh
+Kedah,1,9.15,77,True,Chicken (standard),1 kg,Fresh
+Kelantan,1,9.29,97,True,Chicken (standard),1 kg,Fresh
+Melaka,1,9.04,39,True,Chicken (standard),1 kg,Fresh
+Negeri Sembilan,1,9.8,51,True,Chicken (standard),1 kg,Fresh
+Pahang,1,9.29,112,True,Chicken (standard),1 kg,Fresh
+Perak,1,8.99,126,True,Chicken (standard),1 kg,Fresh
+Perlis,1,9.0,21,True,Chicken (standard),1 kg,Fresh
+Pulau Pinang,1,9.24,92,True,Chicken (standard),1 kg,Fresh
+Sabah,1,12.89,31,True,Chicken (standard),1 kg,Fresh
+Sarawak,1,10.99,90,True,Chicken (standard),1 kg,Fresh
+Selangor,1,9.29,103,True,Chicken (standard),1 kg,Fresh
+Terengganu,1,9.545,94,True,Chicken (standard),1 kg,Fresh
+W.P. Kuala Lumpur,1,9.59,125,True,Chicken (standard),1 kg,Fresh
+W.P. Labuan,1,12.5,1,False,Chicken (standard),1 kg,Fresh
+W.P. Putrajaya,1,9.29,23,True,Chicken (standard),1 kg,Fresh
+Johor,47,10.99,167,True,Cencaru fish,1 kg,Fresh
+Kedah,47,9.9,61,True,Cencaru fish,1 kg,Fresh
+Kelantan,47,10.0,88,True,Cencaru fish,1 kg,Fresh
+Melaka,47,10.0,39,True,Cencaru fish,1 kg,Fresh
+Negeri Sembilan,47,10.99,45,True,Cencaru fish,1 kg,Fresh
+Pahang,47,10.99,96,True,Cencaru fish,1 kg,Fresh
+Perak,47,9.995,114,True,Cencaru fish,1 kg,Fresh
+Perlis,47,9.9,15,True,Cencaru fish,1 kg,Fresh
+Pulau Pinang,47,10.99,97,True,Cencaru fish,1 kg,Fresh
+Sabah,47,8.6,76,True,Cencaru fish,1 kg,Fresh
+Sarawak,47,9.99,109,True,Cencaru fish,1 kg,Fresh
+Selangor,47,10.9,93,True,Cencaru fish,1 kg,Fresh
+Terengganu,47,10.995,68,True,Cencaru fish,1 kg,Fresh
+W.P. Kuala Lumpur,47,11.99,127,True,Cencaru fish,1 kg,Fresh
+W.P. Labuan,47,11.9,11,True,Cencaru fish,1 kg,Fresh
+W.P. Putrajaya,47,11.9,22,True,Cencaru fish,1 kg,Fresh
+Johor,98,9.9,195,True,Long beans,1 kg,Fresh
+Kedah,98,7.9,82,True,Long beans,1 kg,Fresh
+Kelantan,98,9.9,109,True,Long beans,1 kg,Fresh
+Melaka,98,8.845,46,True,Long beans,1 kg,Fresh
+Negeri Sembilan,98,8.0,56,True,Long beans,1 kg,Fresh
+Pahang,98,8.99,153,True,Long beans,1 kg,Fresh
+Perak,98,8.0,152,True,Long beans,1 kg,Fresh
+Perlis,98,8.0,21,True,Long beans,1 kg,Fresh
+Pulau Pinang,98,8.0,129,True,Long beans,1 kg,Fresh
+Sabah,98,7.0,127,True,Long beans,1 kg,Fresh
+Sarawak,98,8.0,180,True,Long beans,1 kg,Fresh
+Selangor,98,9.0,115,True,Long beans,1 kg,Fresh
+Terengganu,98,9.19,94,True,Long beans,1 kg,Fresh
+W.P. Kuala Lumpur,98,9.56,137,True,Long beans,1 kg,Fresh
+W.P. Labuan,98,7.945,14,True,Long beans,1 kg,Fresh
+W.P. Putrajaya,98,9.995,26,True,Long beans,1 kg,Fresh
+Johor,109,2.99,198,True,Carrots,1 kg,Fresh
+Kedah,109,3.245,88,True,Carrots,1 kg,Fresh
+Kelantan,109,2.995,124,True,Carrots,1 kg,Fresh
+Melaka,109,3.4,48,True,Carrots,1 kg,Fresh
+Negeri Sembilan,109,4.0,57,True,Carrots,1 kg,Fresh
+Pahang,109,3.5,123,True,Carrots,1 kg,Fresh
+Perak,109,3.495,134,True,Carrots,1 kg,Fresh
+Perlis,109,3.745,28,True,Carrots,1 kg,Fresh
+Pulau Pinang,109,4.0,120,True,Carrots,1 kg,Fresh
+Sabah,109,4.9,165,True,Carrots,1 kg,Fresh
+Sarawak,109,4.29,201,True,Carrots,1 kg,Fresh
+Selangor,109,3.9,112,True,Carrots,1 kg,Fresh
+Terengganu,109,3.5,107,True,Carrots,1 kg,Fresh
+W.P. Kuala Lumpur,109,4.0,162,True,Carrots,1 kg,Fresh
+W.P. Labuan,109,3.99,15,True,Carrots,1 kg,Fresh
+W.P. Putrajaya,109,4.2,27,True,Carrots,1 kg,Fresh
+Johor,113,3.99,200,True,Cucumber,1 kg,Fresh
+Kedah,113,3.85,88,True,Cucumber,1 kg,Fresh
+Kelantan,113,3.99,121,True,Cucumber,1 kg,Fresh
+Melaka,113,3.99,48,True,Cucumber,1 kg,Fresh
+Negeri Sembilan,113,4.5,57,True,Cucumber,1 kg,Fresh
+Pahang,113,3.99,126,True,Cucumber,1 kg,Fresh
+Perak,113,3.99,135,True,Cucumber,1 kg,Fresh
+Perlis,113,4.345,28,True,Cucumber,1 kg,Fresh
+Pulau Pinang,113,4.0,120,True,Cucumber,1 kg,Fresh
+Sabah,113,4.0,152,True,Cucumber,1 kg,Fresh
+Sarawak,113,4.5,204,True,Cucumber,1 kg,Fresh
+Selangor,113,4.0,116,True,Cucumber,1 kg,Fresh
+Terengganu,113,4.0,107,True,Cucumber,1 kg,Fresh
+W.P. Kuala Lumpur,113,4.6,164,True,Cucumber,1 kg,Fresh
+W.P. Labuan,113,3.9975,14,True,Cucumber,1 kg,Fresh
+W.P. Putrajaya,113,4.99,26,True,Cucumber,1 kg,Fresh
+Johor,114,7.645,200,True,Tomatoes,1 kg,Fresh
+Kedah,114,7.9,87,True,Tomatoes,1 kg,Fresh
+Kelantan,114,8.0,124,True,Tomatoes,1 kg,Fresh
+Melaka,114,7.99,48,True,Tomatoes,1 kg,Fresh
+Negeri Sembilan,114,7.9,57,True,Tomatoes,1 kg,Fresh
+Pahang,114,7.99,125,True,Tomatoes,1 kg,Fresh
+Perak,114,7.9,136,True,Tomatoes,1 kg,Fresh
+Perlis,114,8.45,29,True,Tomatoes,1 kg,Fresh
+Pulau Pinang,114,7.99,121,True,Tomatoes,1 kg,Fresh
+Sabah,114,7.9,161,True,Tomatoes,1 kg,Fresh
+Sarawak,114,11.425,198,True,Tomatoes,1 kg,Fresh
+Selangor,114,7.99,116,True,Tomatoes,1 kg,Fresh
+Terengganu,114,8.0,108,True,Tomatoes,1 kg,Fresh
+W.P. Kuala Lumpur,114,7.5,170,True,Tomatoes,1 kg,Fresh
+W.P. Labuan,114,8.9,13,True,Tomatoes,1 kg,Fresh
+W.P. Putrajaya,114,8.0,27,True,Tomatoes,1 kg,Fresh
+Johor,129,3.99,206,True,Large yellow onions,1 kg,Fresh
+Kedah,129,3.9,111,True,Large yellow onions,1 kg,Fresh
+Kelantan,129,4.0,175,True,Large yellow onions,1 kg,Fresh
+Melaka,129,3.99,53,True,Large yellow onions,1 kg,Fresh
+Negeri Sembilan,129,4.0,63,True,Large yellow onions,1 kg,Fresh
+Pahang,129,3.815,158,True,Large yellow onions,1 kg,Fresh
+Perak,129,3.595,164,True,Large yellow onions,1 kg,Fresh
+Perlis,129,3.895,32,True,Large yellow onions,1 kg,Fresh
+Pulau Pinang,129,3.99,129,True,Large yellow onions,1 kg,Fresh
+Sabah,129,4.5,197,True,Large yellow onions,1 kg,Fresh
+Sarawak,129,3.995,230,True,Large yellow onions,1 kg,Fresh
+Selangor,129,3.99,121,True,Large yellow onions,1 kg,Fresh
+Terengganu,129,3.945,138,True,Large yellow onions,1 kg,Fresh
+W.P. Kuala Lumpur,129,4.245,169,True,Large yellow onions,1 kg,Fresh
+W.P. Labuan,129,4.0,15,True,Large yellow onions,1 kg,Fresh
+W.P. Putrajaya,129,4.0,27,True,Large yellow onions,1 kg,Fresh
+Johor,191,10.49,195,True,Canned sardines (Cap Ayam),425 g,Packaged
+Kedah,191,10.2,103,True,Canned sardines (Cap Ayam),425 g,Packaged
+Kelantan,191,10.5,167,True,Canned sardines (Cap Ayam),425 g,Packaged
+Melaka,191,10.5,49,True,Canned sardines (Cap Ayam),425 g,Packaged
+Negeri Sembilan,191,10.45,62,True,Canned sardines (Cap Ayam),425 g,Packaged
+Pahang,191,10.45,165,True,Canned sardines (Cap Ayam),425 g,Packaged
+Perak,191,10.0,177,True,Canned sardines (Cap Ayam),425 g,Packaged
+Perlis,191,10.4,31,True,Canned sardines (Cap Ayam),425 g,Packaged
+Pulau Pinang,191,10.5,137,True,Canned sardines (Cap Ayam),425 g,Packaged
+Sabah,191,10.7,142,True,Canned sardines (Cap Ayam),425 g,Packaged
+Sarawak,191,10.8,191,True,Canned sardines (Cap Ayam),425 g,Packaged
+Selangor,191,10.45,126,True,Canned sardines (Cap Ayam),425 g,Packaged
+Terengganu,191,10.5,133,True,Canned sardines (Cap Ayam),425 g,Packaged
+W.P. Kuala Lumpur,191,10.5,164,True,Canned sardines (Cap Ayam),425 g,Packaged
+W.P. Labuan,191,10.5,14,True,Canned sardines (Cap Ayam),425 g,Packaged
+W.P. Putrajaya,191,10.85,26,True,Canned sardines (Cap Ayam),425 g,Packaged
+Johor,214,7.0,206,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Kedah,214,6.5,113,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Kelantan,214,6.5,207,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Melaka,214,6.9,53,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Negeri Sembilan,214,6.9,62,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Pahang,214,6.75,186,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Perak,214,6.25,187,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Perlis,214,6.5,35,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Pulau Pinang,214,6.69,131,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Sabah,214,8.55,111,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Sarawak,214,7.5,117,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Selangor,214,6.9,128,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Terengganu,214,6.925,142,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+W.P. Kuala Lumpur,214,7.0,167,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+W.P. Labuan,214,8.4,13,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+W.P. Putrajaya,214,7.3,27,True,Sweet soy sauce (Kipas Udang),345 ml,Packaged
+Johor,350,6.39,213,True,Fish curry powder (Babas),250 g,Packaged
+Kedah,350,6.0,117,True,Fish curry powder (Babas),250 g,Packaged
+Kelantan,350,6.3,197,True,Fish curry powder (Babas),250 g,Packaged
+Melaka,350,6.195,52,True,Fish curry powder (Babas),250 g,Packaged
+Negeri Sembilan,350,6.2,62,True,Fish curry powder (Babas),250 g,Packaged
+Pahang,350,6.3,182,True,Fish curry powder (Babas),250 g,Packaged
+Perak,350,5.99,189,True,Fish curry powder (Babas),250 g,Packaged
+Perlis,350,6.0,36,True,Fish curry powder (Babas),250 g,Packaged
+Pulau Pinang,350,6.0,138,True,Fish curry powder (Babas),250 g,Packaged
+Sabah,350,6.69,187,True,Fish curry powder (Babas),250 g,Packaged
+Sarawak,350,6.5,202,True,Fish curry powder (Babas),250 g,Packaged
+Selangor,350,6.15,131,True,Fish curry powder (Babas),250 g,Packaged
+Terengganu,350,6.4,132,True,Fish curry powder (Babas),250 g,Packaged
+W.P. Kuala Lumpur,350,6.4,171,True,Fish curry powder (Babas),250 g,Packaged
+W.P. Labuan,350,6.9,14,True,Fish curry powder (Babas),250 g,Packaged
+W.P. Putrajaya,350,6.5,24,True,Fish curry powder (Babas),250 g,Packaged
+Johor,917,3.09,214,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Kedah,917,3.045,113,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Kelantan,917,3.25,196,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Melaka,917,3.0,53,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Negeri Sembilan,917,3.2,61,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Pahang,917,3.1,186,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Perak,917,3.0,183,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Perlis,917,3.05,32,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Pulau Pinang,917,3.2,137,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Sabah,917,3.35,119,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Sarawak,917,3.3,114,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Selangor,917,3.29,130,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Terengganu,917,3.2,140,True,Wheat flour (Cap Sauh),1 kg,Packaged
+W.P. Kuala Lumpur,917,3.5,171,True,Wheat flour (Cap Sauh),1 kg,Packaged
+W.P. Labuan,917,3.4,9,False,Wheat flour (Cap Sauh),1 kg,Packaged
+W.P. Putrajaya,917,3.5,27,True,Wheat flour (Cap Sauh),1 kg,Packaged
+Johor,1110,13.2,183,True,"Eggs, grade B",30 eggs,Fresh
+Kedah,1110,13.25,73,True,"Eggs, grade B",30 eggs,Fresh
+Kelantan,1110,13.895,188,True,"Eggs, grade B",30 eggs,Fresh
+Melaka,1110,13.5,43,True,"Eggs, grade B",30 eggs,Fresh
+Negeri Sembilan,1110,13.525,50,True,"Eggs, grade B",30 eggs,Fresh
+Pahang,1110,13.5,130,True,"Eggs, grade B",30 eggs,Fresh
+Perak,1110,13.2,126,True,"Eggs, grade B",30 eggs,Fresh
+Perlis,1110,13.45,20,True,"Eggs, grade B",30 eggs,Fresh
+Pulau Pinang,1110,13.8,119,True,"Eggs, grade B",30 eggs,Fresh
+Sabah,1110,15.8,144,True,"Eggs, grade B",30 eggs,Fresh
+Sarawak,1110,16.2,166,True,"Eggs, grade B",30 eggs,Fresh
+Selangor,1110,13.69,106,True,"Eggs, grade B",30 eggs,Fresh
+Terengganu,1110,13.8,114,True,"Eggs, grade B",30 eggs,Fresh
+W.P. Kuala Lumpur,1110,13.5,143,True,"Eggs, grade B",30 eggs,Fresh
+W.P. Labuan,1110,17.095,10,True,"Eggs, grade B",30 eggs,Fresh
+W.P. Putrajaya,1110,13.69,21,True,"Eggs, grade B",30 eggs,Fresh
+Johor,1131,2.99,194,True,Potatoes (China),1 kg,Fresh
+Kedah,1131,3.0,102,True,Potatoes (China),1 kg,Fresh
+Kelantan,1131,3.3,122,True,Potatoes (China),1 kg,Fresh
+Melaka,1131,3.5,52,True,Potatoes (China),1 kg,Fresh
+Negeri Sembilan,1131,3.2,55,True,Potatoes (China),1 kg,Fresh
+Pahang,1131,3.245,160,True,Potatoes (China),1 kg,Fresh
+Perak,1131,2.9,178,True,Potatoes (China),1 kg,Fresh
+Perlis,1131,3.345,30,True,Potatoes (China),1 kg,Fresh
+Pulau Pinang,1131,3.0,139,True,Potatoes (China),1 kg,Fresh
+Sabah,1131,3.4,195,True,Potatoes (China),1 kg,Fresh
+Sarawak,1131,3.2,229,True,Potatoes (China),1 kg,Fresh
+Selangor,1131,3.1,119,True,Potatoes (China),1 kg,Fresh
+Terengganu,1131,3.4,113,True,Potatoes (China),1 kg,Fresh
+W.P. Kuala Lumpur,1131,3.15,156,True,Potatoes (China),1 kg,Fresh
+W.P. Labuan,1131,2.99,15,True,Potatoes (China),1 kg,Fresh
+W.P. Putrajaya,1131,3.22,28,True,Potatoes (China),1 kg,Fresh
+Johor,1458,4.49,187,True,Beijing cabbage (imported),1 kg,Fresh
+Kedah,1458,4.5,75,True,Beijing cabbage (imported),1 kg,Fresh
+Kelantan,1458,4.5,119,True,Beijing cabbage (imported),1 kg,Fresh
+Melaka,1458,4.4,42,True,Beijing cabbage (imported),1 kg,Fresh
+Negeri Sembilan,1458,4.9,49,True,Beijing cabbage (imported),1 kg,Fresh
+Pahang,1458,4.245,114,True,Beijing cabbage (imported),1 kg,Fresh
+Perak,1458,4.5,114,True,Beijing cabbage (imported),1 kg,Fresh
+Perlis,1458,4.8,25,True,Beijing cabbage (imported),1 kg,Fresh
+Pulau Pinang,1458,4.99,105,True,Beijing cabbage (imported),1 kg,Fresh
+Sabah,1458,6.9,40,True,Beijing cabbage (imported),1 kg,Fresh
+Sarawak,1458,4.9,193,True,Beijing cabbage (imported),1 kg,Fresh
+Selangor,1458,4.99,97,True,Beijing cabbage (imported),1 kg,Fresh
+Terengganu,1458,4.9,90,True,Beijing cabbage (imported),1 kg,Fresh
+W.P. Kuala Lumpur,1458,4.65,148,True,Beijing cabbage (imported),1 kg,Fresh
+W.P. Labuan,1458,8.9,6,False,Beijing cabbage (imported),1 kg,Fresh
+W.P. Putrajaya,1458,4.625,22,True,Beijing cabbage (imported),1 kg,Fresh
+Johor,1558,6.5,186,True,Sawi (mustard greens),1 kg,Fresh
+Kedah,1558,4.99,85,True,Sawi (mustard greens),1 kg,Fresh
+Kelantan,1558,5.985,112,True,Sawi (mustard greens),1 kg,Fresh
+Melaka,1558,5.0,46,True,Sawi (mustard greens),1 kg,Fresh
+Negeri Sembilan,1558,6.0,53,True,Sawi (mustard greens),1 kg,Fresh
+Pahang,1558,5.995,124,True,Sawi (mustard greens),1 kg,Fresh
+Perak,1558,5.0,129,True,Sawi (mustard greens),1 kg,Fresh
+Perlis,1558,5.99,28,True,Sawi (mustard greens),1 kg,Fresh
+Pulau Pinang,1558,5.0,120,True,Sawi (mustard greens),1 kg,Fresh
+Sabah,1558,7.5,147,True,Sawi (mustard greens),1 kg,Fresh
+Sarawak,1558,8.9,153,True,Sawi (mustard greens),1 kg,Fresh
+Selangor,1558,6.0,112,True,Sawi (mustard greens),1 kg,Fresh
+Terengganu,1558,6.76,105,True,Sawi (mustard greens),1 kg,Fresh
+W.P. Kuala Lumpur,1558,6.0,123,True,Sawi (mustard greens),1 kg,Fresh
+W.P. Labuan,1558,7.9,13,True,Sawi (mustard greens),1 kg,Fresh
+W.P. Putrajaya,1558,8.0,28,True,Sawi (mustard greens),1 kg,Fresh
+Johor,1564,8.99,211,True,Garlic (China),1 kg,Fresh
+Kedah,1564,8.8,104,True,Garlic (China),1 kg,Fresh
+Kelantan,1564,9.0,145,True,Garlic (China),1 kg,Fresh
+Melaka,1564,10.0,54,True,Garlic (China),1 kg,Fresh
+Negeri Sembilan,1564,9.5,61,True,Garlic (China),1 kg,Fresh
+Pahang,1564,8.99,170,True,Garlic (China),1 kg,Fresh
+Perak,1564,8.99,184,True,Garlic (China),1 kg,Fresh
+Perlis,1564,8.0,29,True,Garlic (China),1 kg,Fresh
+Pulau Pinang,1564,9.5,143,True,Garlic (China),1 kg,Fresh
+Sabah,1564,8.0,198,True,Garlic (China),1 kg,Fresh
+Sarawak,1564,8.0,228,True,Garlic (China),1 kg,Fresh
+Selangor,1564,9.0,124,True,Garlic (China),1 kg,Fresh
+Terengganu,1564,9.5,110,True,Garlic (China),1 kg,Fresh
+W.P. Kuala Lumpur,1564,10.0,167,True,Garlic (China),1 kg,Fresh
+W.P. Labuan,1564,7.5,15,True,Garlic (China),1 kg,Fresh
+W.P. Putrajaya,1564,9.9,27,True,Garlic (China),1 kg,Fresh
+Johor,1589,2.85,213,True,White sugar,1 kg,Packaged
+Kedah,1589,2.85,113,True,White sugar,1 kg,Packaged
+Kelantan,1589,2.85,206,True,White sugar,1 kg,Packaged
+Melaka,1589,2.85,53,True,White sugar,1 kg,Packaged
+Negeri Sembilan,1589,2.85,63,True,White sugar,1 kg,Packaged
+Pahang,1589,2.85,186,True,White sugar,1 kg,Packaged
+Perak,1589,2.85,177,True,White sugar,1 kg,Packaged
+Perlis,1589,2.85,34,True,White sugar,1 kg,Packaged
+Pulau Pinang,1589,2.85,141,True,White sugar,1 kg,Packaged
+Sabah,1589,2.85,178,True,White sugar,1 kg,Packaged
+Sarawak,1589,2.85,197,True,White sugar,1 kg,Packaged
+Selangor,1589,2.85,126,True,White sugar,1 kg,Packaged
+Terengganu,1589,2.85,139,True,White sugar,1 kg,Packaged
+W.P. Kuala Lumpur,1589,2.85,176,True,White sugar,1 kg,Packaged
+W.P. Labuan,1589,2.85,14,True,White sugar,1 kg,Packaged
+W.P. Putrajaya,1589,2.85,27,True,White sugar,1 kg,Packaged
+Johor,1601,13.3,181,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Kedah,1601,13.3,76,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Kelantan,1601,13.3,134,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Melaka,1601,13.3,46,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Negeri Sembilan,1601,13.3,52,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Pahang,1601,13.3,138,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Perak,1601,13.19,149,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Perlis,1601,13.295,22,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Pulau Pinang,1601,13.3,113,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Sabah,1601,13.3,167,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Sarawak,1601,13.3,170,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Selangor,1601,13.3,114,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Terengganu,1601,13.3,89,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+W.P. Kuala Lumpur,1601,13.3,141,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+W.P. Labuan,1601,13.3,14,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+W.P. Putrajaya,1601,13.3,26,True,Palm cooking oil (Cap Buruh),2 kg,Packaged
+Johor,1611,3.9,215,True,Coconut milk (Kara),200 ml,Packaged
+Kedah,1611,3.8,118,True,Coconut milk (Kara),200 ml,Packaged
+Kelantan,1611,4.0,204,True,Coconut milk (Kara),200 ml,Packaged
+Melaka,1611,3.9,54,True,Coconut milk (Kara),200 ml,Packaged
+Negeri Sembilan,1611,3.925,64,True,Coconut milk (Kara),200 ml,Packaged
+Pahang,1611,3.9,183,True,Coconut milk (Kara),200 ml,Packaged
+Perak,1611,3.75,191,True,Coconut milk (Kara),200 ml,Packaged
+Perlis,1611,3.9,35,True,Coconut milk (Kara),200 ml,Packaged
+Pulau Pinang,1611,3.99,139,True,Coconut milk (Kara),200 ml,Packaged
+Sabah,1611,4.05,177,True,Coconut milk (Kara),200 ml,Packaged
+Sarawak,1611,4.2,201,True,Coconut milk (Kara),200 ml,Packaged
+Selangor,1611,3.9,128,True,Coconut milk (Kara),200 ml,Packaged
+Terengganu,1611,4.0,140,True,Coconut milk (Kara),200 ml,Packaged
+W.P. Kuala Lumpur,1611,4.05,169,True,Coconut milk (Kara),200 ml,Packaged
+W.P. Labuan,1611,3.6,14,True,Coconut milk (Kara),200 ml,Packaged
+W.P. Putrajaya,1611,4.2,27,True,Coconut milk (Kara),200 ml,Packaged
+Johor,1976,4.99,212,True,Maggi curry noodles,5 x 79 g,Packaged
+Kedah,1976,4.99,111,True,Maggi curry noodles,5 x 79 g,Packaged
+Kelantan,1976,5.3,206,True,Maggi curry noodles,5 x 79 g,Packaged
+Melaka,1976,4.99,53,True,Maggi curry noodles,5 x 79 g,Packaged
+Negeri Sembilan,1976,5.2,62,True,Maggi curry noodles,5 x 79 g,Packaged
+Pahang,1976,5.2,182,True,Maggi curry noodles,5 x 79 g,Packaged
+Perak,1976,4.99,175,True,Maggi curry noodles,5 x 79 g,Packaged
+Perlis,1976,5.2,33,True,Maggi curry noodles,5 x 79 g,Packaged
+Pulau Pinang,1976,5.2,130,True,Maggi curry noodles,5 x 79 g,Packaged
+Sabah,1976,4.995,182,True,Maggi curry noodles,5 x 79 g,Packaged
+Sarawak,1976,5.2,206,True,Maggi curry noodles,5 x 79 g,Packaged
+Selangor,1976,5.0,125,True,Maggi curry noodles,5 x 79 g,Packaged
+Terengganu,1976,5.215,130,True,Maggi curry noodles,5 x 79 g,Packaged
+W.P. Kuala Lumpur,1976,5.3,173,True,Maggi curry noodles,5 x 79 g,Packaged
+W.P. Labuan,1976,4.97,14,True,Maggi curry noodles,5 x 79 g,Packaged
+W.P. Putrajaya,1976,5.5,27,True,Maggi curry noodles,5 x 79 g,Packaged

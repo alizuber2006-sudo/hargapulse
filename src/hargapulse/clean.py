@@ -18,8 +18,11 @@ NOT_RETAIL = ("Restoran Melayu", "Restoran India Muslim", "Restoran Cina", "Meda
               "Foodcourt", "Borong")  # fmt: skip
 
 SETUP = """
+-- The official list has a few broken symbols: 'b<tab>%' should be the "at least" sign and
+-- 'b<tab>$' the "at most" sign, as in "at least 11 fish per kilogram".
 CREATE TABLE items AS
-SELECT item_code, item, unit, item_group, item_category
+SELECT item_code,
+       replace(replace(item, 'b' || chr(9) || '%', '≥'), 'b' || chr(9) || '$', '≤') AS item, unit, item_group, item_category
 FROM read_parquet('{raw}/lookup_item.parquet')
 WHERE item_code > 0 AND item IS NOT NULL;
 

@@ -1,0 +1,167 @@
+state,district,shops,items_covered,fewest_shops_for_an_item,cost,low,high
+Kedah,Kuala Muda,19,20,10,125.695,119.739,132.4404
+Perak,Hulu Perak,17,20,6,125.98,119.2538,134.4918
+Kedah,Kota Setar,21,20,9,127.095,123.5375,134.2411
+Perak,Kinta,40,20,24,127.285,122.5598,133.7685
+Johor,Segamat,22,20,14,129.06,123.7245,134.1178
+Kedah,Kubang Pasu,19,20,6,129.84,122.8246,139.1281
+Selangor,Klang,9,20,7,130.245,118.37,141.1762
+Johor,Muar,22,20,16,130.57,125.8882,135.5656
+Melaka,Melaka Tengah,25,20,17,130.605,125.6699,137.2923
+Pulau Pinang,Seberang Perai Tengah,36,20,21,130.67,124.9099,136.3695
+Johor,Tangkak,7,20,6,130.93,121.145,138.4158
+Perak,Kerian,19,20,8,130.975,120.374,137.3817
+Perak,Manjung,23,20,12,131.335,125.0236,137.8504
+Pahang,Rompin,24,20,14,131.385,128.5792,136.8914
+Perak,Kuala Kangsar,20,20,14,131.47,127.1188,138.4106
+Kedah,Kulim,13,20,8,132.4075,122.0216,139.4743
+Perak,"Larut, Matang & Selama",28,20,15,132.69,127.4249,138.0156
+Kelantan,Pasir Puteh,12,20,7,133.3025,124.7341,138.3476
+Negeri Sembilan,Seremban,25,20,16,133.395,126.4491,140.6408
+Pulau Pinang,Seberang Perai Utara,38,20,29,133.405,127.0895,137.7472
+Pahang,Bera,13,20,7,133.415,126.079,143.6252
+Perlis,Arau,11,20,5,133.765,124.85,147.1522
+Selangor,Petaling Jaya,20,20,16,134.295,129.1549,141.4522
+Pahang,Bentong,11,20,5,134.805,128.5065,146.5215
+W.P. Kuala Lumpur,Bandar Tun Razak,23,20,14,135.055,131.9495,140.7508
+W.P. Kuala Lumpur,Kepong,12,20,6,135.07,127.5044,146.4956
+Kelantan,Pasir Mas,16,20,8,135.32,129.4057,140.4007
+Selangor,Gombak,8,20,6,135.4225,124.5935,144.8006
+Perak,Hilir Perak,21,20,11,135.495,128.7495,140.5726
+Pulau Pinang,Seberang Perai Selatan,15,20,6,135.615,127.0045,142.7501
+Johor,Johor Bahru,66,20,58,135.785,131.9499,140.6103
+Pahang,Jerantut,23,20,8,135.93,130.45,147.7701
+Kelantan,Kota Bharu,64,20,28,136.48,132.9191,139.3751
+Terengganu,Kemaman,17,20,9,136.855,132.3431,143.9658
+Johor,Mersing,23,20,10,136.995,130.7981,141.7779
+Kelantan,Tumpat,19,20,6,137.0975,132.5281,142.0459
+W.P. Kuala Lumpur,Wangsa Maju,18,20,13,137.12,132.4049,144.1353
+Melaka,Jasin,13,20,9,137.145,124.6095,150.79
+Terengganu,Besut,21,20,6,137.56,134.4602,141.9
+Kelantan,Kuala Krai,13,20,6,137.94,129.9642,145.2975
+Kelantan,Bachok,15,20,6,137.95,133.0006,143.3926
+Selangor,Kuala Selangor,16,20,8,138.085,129.2991,149.228
+Selangor,Sepang,12,20,5,138.76,126.3763,151.9782
+Johor,Batu Pahat,15,20,11,138.945,130.5524,146.4224
+Pahang,Kuantan,43,20,23,139.12,135.7636,143.2314
+W.P. Kuala Lumpur,Setiawangsa,21,20,14,139.495,131.7811,146.2502
+Selangor,Petaling,41,20,23,139.53,133.7896,145.0581
+Melaka,Alor Gajah,16,20,9,139.74,131.9694,149.4718
+Terengganu,Kuala Terengganu,39,20,14,139.8025,133.46,144.8101
+Kelantan,Gua Musang,19,20,8,139.92,129.9241,150.2616
+W.P. Kuala Lumpur,Bukit Bintang,18,20,8,139.995,130.7478,154.0855
+Terengganu,Kuala Nerus,27,20,9,140.145,133.9745,148.9505
+Perlis,Padang Besar,13,20,5,140.485,129.5417,150.2658
+Pahang,Temerloh,31,20,11,140.565,134.2892,148.0912
+Negeri Sembilan,Kuala Pilah,11,20,5,141.28,132.593,149.06
+Perak,Batang Padang,12,20,5,141.42,130.9519,151.748
+Selangor,Hulu Langat,13,20,7,141.53,126.4485,153.8956
+Terengganu,Dungun,12,20,10,141.5825,133.3271,148.601
+W.P. Kuala Lumpur,Batu,15,20,9,141.985,136.5298,149.2406
+Johor,Pontian,17,20,14,142.19,130.0975,153.3901
+Johor,Kluang,23,20,17,142.3,134.7444,149.7908
+Pulau Pinang,Timur Laut,38,20,21,143.38,138.4991,147.4489
+W.P. Putrajaya,Wp Putrajaya,21,20,15,143.405,136.7699,154.2731
+Pulau Pinang,Barat Daya,24,20,11,143.745,133.9571,150.8528
+Pahang,Pekan,15,20,10,143.82,137.32,150.3358
+Selangor,Hulu Selangor,9,20,5,144.94,134.3181,149.4752
+W.P. Kuala Lumpur,Cheras,21,20,12,145.125,136.1409,151.6344
+Sarawak,Bintulu,12,20,7,145.475,141.0476,149.241
+Sarawak,Kuching,35,20,20,145.95,144.4695,149.9064
+Johor,Kota Tinggi,23,20,11,146.2,137.9291,151.6803
+Negeri Sembilan,Port Dickson,11,20,7,146.295,131.5312,154.0513
+Sarawak,Serian,8,20,5,148.075,146.055,153.6105
+W.P. Kuala Lumpur,Titiwangsa,15,20,7,148.57,139.0427,159.5336
+W.P. Kuala Lumpur,Seputeh,12,20,5,149.04,127.0656,166.9108
+W.P. Putrajaya,Cyberjaya,8,20,5,149.495,139.4139,164.5775
+W.P. Kuala Lumpur,Segambut,15,20,7,153.03,141.3276,165.831
+W.P. Kuala Lumpur,Lembah Pantai,15,20,10,153.88,145.714,163.9158
+Sarawak,Miri,19,20,9,153.985,149.1649,157.6856
+Johor,Ledang,1,0,0,,,
+Kedah,Baling,8,19,4,,,
+Kedah,Langkawi,12,19,4,,,
+Kedah,Padang Terap,5,2,2,,,
+Kedah,Pendang,4,0,2,,,
+Kedah,Pokok Sena,3,0,2,,,
+Kedah,Sik,8,19,4,,,
+Kedah,Yan,10,18,3,,,
+Kelantan,Dabong,7,8,0,,,
+Kelantan,Jeli,10,9,0,,,
+Kelantan,Machang,12,14,3,,,
+Kelantan,Tanah Merah,20,19,4,,,
+Negeri Sembilan,Bahau,7,19,4,,,
+Negeri Sembilan,Jelebu,3,0,2,,,
+Negeri Sembilan,Johol,1,0,0,,,
+Negeri Sembilan,Rembau,4,0,2,,,
+Negeri Sembilan,Tampin,2,0,1,,,
+Pahang,Lipis,10,17,3,,,
+Pahang,Maran,8,19,4,,,
+Pahang,Raub,12,19,4,,,
+Perak,Bagan Datuk,3,0,2,,,
+Perak,Muallim,6,11,3,,,
+Perak,Perak Tengah,5,4,3,,,
+Perlis,Kangar,14,19,4,,,
+Sabah,Beaufort,9,15,0,,,
+Sabah,Kalabakan,7,15,1,,,
+Sabah,Keningau,18,19,4,,,
+Sabah,Kimanis,3,0,0,,,
+Sabah,Kota Belud,6,10,0,,,
+Sabah,Kota Kinabalu,18,19,0,,,
+Sabah,Kota Marudu,6,15,1,,,
+Sabah,Kuala Penyu,3,0,0,,,
+Sabah,Kudat,7,16,0,,,
+Sabah,Kunak,6,10,0,,,
+Sabah,Lahad Datu,18,17,1,,,
+Sabah,Membakut,1,0,0,,,
+Sabah,Nabawan,3,0,0,,,
+Sabah,Papar,4,0,0,,,
+Sabah,Penampang,6,15,0,,,
+Sabah,Pitas,2,0,0,,,
+Sabah,Putatan,8,17,1,,,
+Sabah,Ranau,4,0,0,,,
+Sabah,Sandakan,23,19,3,,,
+Sabah,Semporna,9,16,0,,,
+Sabah,Sipitang,3,0,0,,,
+Sabah,Sook,2,0,0,,,
+Sabah,Tambunan,3,0,0,,,
+Sabah,Tamparuli,5,3,0,,,
+Sabah,Tawau,18,17,1,,,
+Sabah,Tenom,3,0,0,,,
+Sabah,Tuaran,9,17,0,,,
+Sarawak,Batu Niah,1,0,0,,,
+Sarawak,Bau,7,17,2,,,
+Sarawak,Bekenu,7,9,1,,,
+Sarawak,Belaga,3,0,0,,,
+Sarawak,Betong,2,0,0,,,
+Sarawak,Dalat,2,0,0,,,
+Sarawak,Engkelili,2,0,0,,,
+Sarawak,Julau,2,0,0,,,
+Sarawak,Kanowit,3,0,0,,,
+Sarawak,Kapit,13,16,0,,,
+Sarawak,Kota Padawan,7,15,3,,,
+Sarawak,Kota Samarahan,5,15,2,,,
+Sarawak,Lawas,12,16,0,,,
+Sarawak,Limbang,15,17,1,,,
+Sarawak,Lundu,3,0,1,,,
+Sarawak,Marudi,3,0,0,,,
+Sarawak,Meradong,4,0,1,,,
+Sarawak,Mukah,8,17,3,,,
+Sarawak,Pakan,2,0,0,,,
+Sarawak,Sarikei,10,18,1,,,
+Sarawak,Sebauh,4,0,0,,,
+Sarawak,Selangau,5,4,0,,,
+Sarawak,Sibu,15,18,4,,,
+Sarawak,Sibujaya,5,6,2,,,
+Sarawak,Simunjan,3,0,0,,,
+Sarawak,Song,5,3,0,,,
+Sarawak,Sri Aman,11,17,0,,,
+Sarawak,Tanjung Manis,2,0,0,,,
+Sarawak,Tatau,4,0,0,,,
+Selangor,Kuala Langat,2,0,1,,,
+Selangor,Sabak Bernam,6,15,3,,,
+Terengganu,Hulu Terengganu,10,19,4,,,
+Terengganu,Marang,10,19,3,,,
+Terengganu,Setiu,6,10,2,,,
+W.P. Labuan,Kawasan Bandar,7,16,1,,,
+W.P. Labuan,Kawasan Luar Bandar,6,15,0,,,
+W.P. Labuan,W.P Labuan,2,0,0,,,

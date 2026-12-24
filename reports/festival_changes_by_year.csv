@@ -1,0 +1,481 @@
+item_code,name,festival,year,shops,change
+1,Chicken (standard),Chinese New Year,2022,0,
+1,Chicken (standard),Chinese New Year,2023,773,0.0
+1,Chicken (standard),Chinese New Year,2024,778,-3.086
+1,Chicken (standard),Chinese New Year,2025,892,0.515
+1,Chicken (standard),Chinese New Year,2026,1084,13.456
+1,Chicken (standard),Deepavali,2022,771,1.134
+1,Chicken (standard),Deepavali,2023,781,-5.891
+1,Chicken (standard),Deepavali,2024,894,4.2
+1,Chicken (standard),Deepavali,2025,1116,0.0
+1,Chicken (standard),Deepavali,2026,0,
+1,Chicken (standard),Hari Raya Aidilfitri,2022,675,0.0
+1,Chicken (standard),Hari Raya Aidilfitri,2023,759,0.0
+1,Chicken (standard),Hari Raya Aidilfitri,2024,825,0.0
+1,Chicken (standard),Hari Raya Aidilfitri,2025,901,-0.251
+1,Chicken (standard),Hari Raya Aidilfitri,2026,1104,-3.334
+1110,"Eggs, grade B",Chinese New Year,2022,0,
+1110,"Eggs, grade B",Chinese New Year,2023,320,0.0
+1110,"Eggs, grade B",Chinese New Year,2024,502,0.0
+1110,"Eggs, grade B",Chinese New Year,2025,764,0.0
+1110,"Eggs, grade B",Chinese New Year,2026,1072,0.0
+1110,"Eggs, grade B",Deepavali,2022,371,0.0
+1110,"Eggs, grade B",Deepavali,2023,431,0.0
+1110,"Eggs, grade B",Deepavali,2024,662,0.0
+1110,"Eggs, grade B",Deepavali,2025,1120,13.326
+1110,"Eggs, grade B",Deepavali,2026,0,
+1110,"Eggs, grade B",Hari Raya Aidilfitri,2022,669,0.0
+1110,"Eggs, grade B",Hari Raya Aidilfitri,2023,468,0.0
+1110,"Eggs, grade B",Hari Raya Aidilfitri,2024,610,0.0
+1110,"Eggs, grade B",Hari Raya Aidilfitri,2025,828,2.117
+1110,"Eggs, grade B",Hari Raya Aidilfitri,2026,1148,7.591
+47,Cencaru fish,Chinese New Year,2022,0,
+47,Cencaru fish,Chinese New Year,2023,711,0.0
+47,Cencaru fish,Chinese New Year,2024,737,0.0
+47,Cencaru fish,Chinese New Year,2025,793,0.0
+47,Cencaru fish,Chinese New Year,2026,934,0.0
+47,Cencaru fish,Deepavali,2022,770,0.0
+47,Cencaru fish,Deepavali,2023,747,-2.152
+47,Cencaru fish,Deepavali,2024,815,0.0
+47,Cencaru fish,Deepavali,2025,1010,0.0
+47,Cencaru fish,Deepavali,2026,0,
+47,Cencaru fish,Hari Raya Aidilfitri,2022,716,0.0
+47,Cencaru fish,Hari Raya Aidilfitri,2023,707,0.0
+47,Cencaru fish,Hari Raya Aidilfitri,2024,767,0.0
+47,Cencaru fish,Hari Raya Aidilfitri,2025,810,1.924
+47,Cencaru fish,Hari Raya Aidilfitri,2026,970,2.721
+1131,Potatoes (China),Chinese New Year,2022,0,
+1131,Potatoes (China),Chinese New Year,2023,964,0.0
+1131,Potatoes (China),Chinese New Year,2024,984,0.0
+1131,Potatoes (China),Chinese New Year,2025,1200,0.0
+1131,Potatoes (China),Chinese New Year,2026,1386,0.0
+1131,Potatoes (China),Deepavali,2022,970,0.0
+1131,Potatoes (China),Deepavali,2023,976,0.0
+1131,Potatoes (China),Deepavali,2024,1158,0.0
+1131,Potatoes (China),Deepavali,2025,1554,0.0
+1131,Potatoes (China),Deepavali,2026,0,
+1131,Potatoes (China),Hari Raya Aidilfitri,2022,860,-3.894
+1131,Potatoes (China),Hari Raya Aidilfitri,2023,898,-3.822
+1131,Potatoes (China),Hari Raya Aidilfitri,2024,1022,0.0
+1131,Potatoes (China),Hari Raya Aidilfitri,2025,1174,0.0
+1131,Potatoes (China),Hari Raya Aidilfitri,2026,1445,-2.899
+129,Large yellow onions,Chinese New Year,2022,0,
+129,Large yellow onions,Chinese New Year,2023,1217,0.0
+129,Large yellow onions,Chinese New Year,2024,1200,0.0
+129,Large yellow onions,Chinese New Year,2025,1349,0.0
+129,Large yellow onions,Chinese New Year,2026,1657,0.0
+129,Large yellow onions,Deepavali,2022,1219,0.0
+129,Large yellow onions,Deepavali,2023,1207,0.0
+129,Large yellow onions,Deepavali,2024,1361,0.0
+129,Large yellow onions,Deepavali,2025,1803,0.0
+129,Large yellow onions,Deepavali,2026,0,
+129,Large yellow onions,Hari Raya Aidilfitri,2022,1201,0.0
+129,Large yellow onions,Hari Raya Aidilfitri,2023,1202,-3.449
+129,Large yellow onions,Hari Raya Aidilfitri,2024,1275,0.0
+129,Large yellow onions,Hari Raya Aidilfitri,2025,1375,0.0
+129,Large yellow onions,Hari Raya Aidilfitri,2026,1765,0.0
+1564,Garlic (China),Chinese New Year,2022,0,
+1564,Garlic (China),Chinese New Year,2023,1155,0.0
+1564,Garlic (China),Chinese New Year,2024,1119,-4.257
+1564,Garlic (China),Chinese New Year,2025,1275,0.0
+1564,Garlic (China),Chinese New Year,2026,1595,0.0
+1564,Garlic (China),Deepavali,2022,1180,0.0
+1564,Garlic (China),Deepavali,2023,1135,0.0
+1564,Garlic (China),Deepavali,2024,1257,0.0
+1564,Garlic (China),Deepavali,2025,1724,0.0
+1564,Garlic (China),Deepavali,2026,0,
+1564,Garlic (China),Hari Raya Aidilfitri,2022,1126,-0.644
+1564,Garlic (China),Hari Raya Aidilfitri,2023,1153,-8.243
+1564,Garlic (China),Hari Raya Aidilfitri,2024,1187,0.0
+1564,Garlic (China),Hari Raya Aidilfitri,2025,1293,-4.888
+1564,Garlic (China),Hari Raya Aidilfitri,2026,1706,-2.532
+109,Carrots,Chinese New Year,2022,0,
+109,Carrots,Chinese New Year,2023,1055,0.0
+109,Carrots,Chinese New Year,2024,1064,-1.857
+109,Carrots,Chinese New Year,2025,1215,0.0
+109,Carrots,Chinese New Year,2026,1500,0.0
+109,Carrots,Deepavali,2022,1078,0.0
+109,Carrots,Deepavali,2023,1076,0.0
+109,Carrots,Deepavali,2024,1194,0.0
+109,Carrots,Deepavali,2025,1594,0.0
+109,Carrots,Deepavali,2026,0,
+109,Carrots,Hari Raya Aidilfitri,2022,1019,0.0
+109,Carrots,Hari Raya Aidilfitri,2023,1064,0.0
+109,Carrots,Hari Raya Aidilfitri,2024,1117,0.0
+109,Carrots,Hari Raya Aidilfitri,2025,1228,-6.164
+109,Carrots,Hari Raya Aidilfitri,2026,1556,0.0
+114,Tomatoes,Chinese New Year,2022,0,
+114,Tomatoes,Chinese New Year,2023,996,27.143
+114,Tomatoes,Chinese New Year,2024,1015,34.243
+114,Tomatoes,Chinese New Year,2025,1155,39.409
+114,Tomatoes,Chinese New Year,2026,1474,55.489
+114,Tomatoes,Deepavali,2022,1054,6.298
+114,Tomatoes,Deepavali,2023,1013,-6.717
+114,Tomatoes,Deepavali,2024,1176,-10.918
+114,Tomatoes,Deepavali,2025,1568,-2.105
+114,Tomatoes,Deepavali,2026,0,
+114,Tomatoes,Hari Raya Aidilfitri,2022,972,14.52
+114,Tomatoes,Hari Raya Aidilfitri,2023,1021,9.555
+114,Tomatoes,Hari Raya Aidilfitri,2024,1097,-15.177
+114,Tomatoes,Hari Raya Aidilfitri,2025,1192,10.147
+114,Tomatoes,Hari Raya Aidilfitri,2026,1500,-13.307
+113,Cucumber,Chinese New Year,2022,0,
+113,Cucumber,Chinese New Year,2023,1087,1.419
+113,Cucumber,Chinese New Year,2024,1075,-19.391
+113,Cucumber,Chinese New Year,2025,1217,-15.485
+113,Cucumber,Chinese New Year,2026,1482,-18.697
+113,Cucumber,Deepavali,2022,1105,-7.418
+113,Cucumber,Deepavali,2023,1090,4.954
+113,Cucumber,Deepavali,2024,1209,0.0
+113,Cucumber,Deepavali,2025,1575,2.199
+113,Cucumber,Deepavali,2026,0,
+113,Cucumber,Hari Raya Aidilfitri,2022,1027,-21.031
+113,Cucumber,Hari Raya Aidilfitri,2023,1095,-20.0
+113,Cucumber,Hari Raya Aidilfitri,2024,1139,-19.599
+113,Cucumber,Hari Raya Aidilfitri,2025,1221,-13.624
+113,Cucumber,Hari Raya Aidilfitri,2026,1538,-6.475
+98,Long beans,Chinese New Year,2022,0,
+98,Long beans,Chinese New Year,2023,933,-8.044
+98,Long beans,Chinese New Year,2024,900,13.236
+98,Long beans,Chinese New Year,2025,1005,-7.418
+98,Long beans,Chinese New Year,2026,1257,-4.159
+98,Long beans,Deepavali,2022,921,-4.257
+98,Long beans,Deepavali,2023,927,1.771
+98,Long beans,Deepavali,2024,1035,-7.328
+98,Long beans,Deepavali,2025,1409,-4.749
+98,Long beans,Deepavali,2026,0,
+98,Long beans,Hari Raya Aidilfitri,2022,863,-14.639
+98,Long beans,Hari Raya Aidilfitri,2023,929,0.597
+98,Long beans,Hari Raya Aidilfitri,2024,957,-15.412
+98,Long beans,Hari Raya Aidilfitri,2025,1028,0.0
+98,Long beans,Hari Raya Aidilfitri,2026,1341,-2.986
+1558,Sawi (mustard greens),Chinese New Year,2022,0,
+1558,Sawi (mustard greens),Chinese New Year,2023,809,-21.475
+1558,Sawi (mustard greens),Chinese New Year,2024,816,0.0
+1558,Sawi (mustard greens),Chinese New Year,2025,945,-3.476
+1558,Sawi (mustard greens),Chinese New Year,2026,1217,-19.822
+1558,Sawi (mustard greens),Deepavali,2022,835,-16.694
+1558,Sawi (mustard greens),Deepavali,2023,812,-1.944
+1558,Sawi (mustard greens),Deepavali,2024,954,0.0
+1558,Sawi (mustard greens),Deepavali,2025,1364,0.0
+1558,Sawi (mustard greens),Deepavali,2026,0,
+1558,Sawi (mustard greens),Hari Raya Aidilfitri,2022,772,-18.259
+1558,Sawi (mustard greens),Hari Raya Aidilfitri,2023,789,-32.038
+1558,Sawi (mustard greens),Hari Raya Aidilfitri,2024,868,-28.77
+1558,Sawi (mustard greens),Hari Raya Aidilfitri,2025,978,-7.123
+1558,Sawi (mustard greens),Hari Raya Aidilfitri,2026,1286,-12.169
+1458,Beijing cabbage (imported),Chinese New Year,2022,0,
+1458,Beijing cabbage (imported),Chinese New Year,2023,875,0.0
+1458,Beijing cabbage (imported),Chinese New Year,2024,877,-4.689
+1458,Beijing cabbage (imported),Chinese New Year,2025,986,-4.456
+1458,Beijing cabbage (imported),Chinese New Year,2026,1196,0.0
+1458,Beijing cabbage (imported),Deepavali,2022,871,2.199
+1458,Beijing cabbage (imported),Deepavali,2023,884,0.0
+1458,Beijing cabbage (imported),Deepavali,2024,960,3.249
+1458,Beijing cabbage (imported),Deepavali,2025,1250,0.0
+1458,Beijing cabbage (imported),Deepavali,2026,0,
+1458,Beijing cabbage (imported),Hari Raya Aidilfitri,2022,805,0.0
+1458,Beijing cabbage (imported),Hari Raya Aidilfitri,2023,875,0.0
+1458,Beijing cabbage (imported),Hari Raya Aidilfitri,2024,910,0.0
+1458,Beijing cabbage (imported),Hari Raya Aidilfitri,2025,992,0.0
+1458,Beijing cabbage (imported),Hari Raya Aidilfitri,2026,1222,0.0
+1589,White sugar,Chinese New Year,2022,0,
+1589,White sugar,Chinese New Year,2023,1249,0.0
+1589,White sugar,Chinese New Year,2024,884,0.0
+1589,White sugar,Chinese New Year,2025,1266,0.0
+1589,White sugar,Chinese New Year,2026,1602,0.0
+1589,White sugar,Deepavali,2022,1260,0.0
+1589,White sugar,Deepavali,2023,731,0.0
+1589,White sugar,Deepavali,2024,1220,0.0
+1589,White sugar,Deepavali,2025,1812,0.0
+1589,White sugar,Deepavali,2026,0,
+1589,White sugar,Hari Raya Aidilfitri,2022,1257,0.0
+1589,White sugar,Hari Raya Aidilfitri,2023,1195,0.0
+1589,White sugar,Hari Raya Aidilfitri,2024,1056,0.0
+1589,White sugar,Hari Raya Aidilfitri,2025,1301,0.0
+1589,White sugar,Hari Raya Aidilfitri,2026,1777,0.0
+917,Wheat flour (Cap Sauh),Chinese New Year,2022,0,
+917,Wheat flour (Cap Sauh),Chinese New Year,2023,906,0.0
+917,Wheat flour (Cap Sauh),Chinese New Year,2024,915,0.0
+917,Wheat flour (Cap Sauh),Chinese New Year,2025,1099,0.0
+917,Wheat flour (Cap Sauh),Chinese New Year,2026,1172,0.0
+917,Wheat flour (Cap Sauh),Deepavali,2022,897,0.0
+917,Wheat flour (Cap Sauh),Deepavali,2023,960,0.0
+917,Wheat flour (Cap Sauh),Deepavali,2024,1102,0.0
+917,Wheat flour (Cap Sauh),Deepavali,2025,1488,0.0
+917,Wheat flour (Cap Sauh),Deepavali,2026,0,
+917,Wheat flour (Cap Sauh),Hari Raya Aidilfitri,2022,681,2.606
+917,Wheat flour (Cap Sauh),Hari Raya Aidilfitri,2023,919,0.0
+917,Wheat flour (Cap Sauh),Hari Raya Aidilfitri,2024,1036,0.0
+917,Wheat flour (Cap Sauh),Hari Raya Aidilfitri,2025,1105,0.0
+917,Wheat flour (Cap Sauh),Hari Raya Aidilfitri,2026,1291,0.0
+1601,Palm cooking oil (Cap Buruh),Chinese New Year,2022,0,
+1601,Palm cooking oil (Cap Buruh),Chinese New Year,2023,556,0.0
+1601,Palm cooking oil (Cap Buruh),Chinese New Year,2024,564,0.0
+1601,Palm cooking oil (Cap Buruh),Chinese New Year,2025,548,0.0
+1601,Palm cooking oil (Cap Buruh),Chinese New Year,2026,582,0.0
+1601,Palm cooking oil (Cap Buruh),Deepavali,2022,496,-2.117
+1601,Palm cooking oil (Cap Buruh),Deepavali,2023,617,0.0
+1601,Palm cooking oil (Cap Buruh),Deepavali,2024,728,0.0
+1601,Palm cooking oil (Cap Buruh),Deepavali,2025,996,0.0
+1601,Palm cooking oil (Cap Buruh),Deepavali,2026,0,
+1601,Palm cooking oil (Cap Buruh),Hari Raya Aidilfitri,2022,399,0.0
+1601,Palm cooking oil (Cap Buruh),Hari Raya Aidilfitri,2023,627,0.0
+1601,Palm cooking oil (Cap Buruh),Hari Raya Aidilfitri,2024,633,0.0
+1601,Palm cooking oil (Cap Buruh),Hari Raya Aidilfitri,2025,454,0.0
+1601,Palm cooking oil (Cap Buruh),Hari Raya Aidilfitri,2026,727,0.0
+1976,Maggi curry noodles,Chinese New Year,2022,0,
+1976,Maggi curry noodles,Chinese New Year,2023,1127,0.0
+1976,Maggi curry noodles,Chinese New Year,2024,1141,0.0
+1976,Maggi curry noodles,Chinese New Year,2025,1305,0.0
+1976,Maggi curry noodles,Chinese New Year,2026,1525,0.0
+1976,Maggi curry noodles,Deepavali,2022,1140,0.0
+1976,Maggi curry noodles,Deepavali,2023,1144,0.0
+1976,Maggi curry noodles,Deepavali,2024,1270,0.0
+1976,Maggi curry noodles,Deepavali,2025,1782,0.0
+1976,Maggi curry noodles,Deepavali,2026,0,
+1976,Maggi curry noodles,Hari Raya Aidilfitri,2022,1124,0.0
+1976,Maggi curry noodles,Hari Raya Aidilfitri,2023,1107,0.0
+1976,Maggi curry noodles,Hari Raya Aidilfitri,2024,1219,0.0
+1976,Maggi curry noodles,Hari Raya Aidilfitri,2025,1318,0.0
+1976,Maggi curry noodles,Hari Raya Aidilfitri,2026,1726,0.0
+1611,Coconut milk (Kara),Chinese New Year,2022,0,
+1611,Coconut milk (Kara),Chinese New Year,2023,1016,0.0
+1611,Coconut milk (Kara),Chinese New Year,2024,1024,0.0
+1611,Coconut milk (Kara),Chinese New Year,2025,979,0.0
+1611,Coconut milk (Kara),Chinese New Year,2026,1377,0.0
+1611,Coconut milk (Kara),Deepavali,2022,988,0.0
+1611,Coconut milk (Kara),Deepavali,2023,1037,0.0
+1611,Coconut milk (Kara),Deepavali,2024,1221,0.0
+1611,Coconut milk (Kara),Deepavali,2025,1694,0.0
+1611,Coconut milk (Kara),Deepavali,2026,0,
+1611,Coconut milk (Kara),Hari Raya Aidilfitri,2022,902,0.0
+1611,Coconut milk (Kara),Hari Raya Aidilfitri,2023,1040,0.0
+1611,Coconut milk (Kara),Hari Raya Aidilfitri,2024,1143,0.0
+1611,Coconut milk (Kara),Hari Raya Aidilfitri,2025,985,2.204
+1611,Coconut milk (Kara),Hari Raya Aidilfitri,2026,1552,0.0
+214,Sweet soy sauce (Kipas Udang),Chinese New Year,2022,0,
+214,Sweet soy sauce (Kipas Udang),Chinese New Year,2023,1033,0.0
+214,Sweet soy sauce (Kipas Udang),Chinese New Year,2024,1012,0.0
+214,Sweet soy sauce (Kipas Udang),Chinese New Year,2025,1161,0.0
+214,Sweet soy sauce (Kipas Udang),Chinese New Year,2026,1361,0.0
+214,Sweet soy sauce (Kipas Udang),Deepavali,2022,1063,0.0
+214,Sweet soy sauce (Kipas Udang),Deepavali,2023,1026,0.0
+214,Sweet soy sauce (Kipas Udang),Deepavali,2024,1197,0.0
+214,Sweet soy sauce (Kipas Udang),Deepavali,2025,1589,0.0
+214,Sweet soy sauce (Kipas Udang),Deepavali,2026,0,
+214,Sweet soy sauce (Kipas Udang),Hari Raya Aidilfitri,2022,1029,0.0
+214,Sweet soy sauce (Kipas Udang),Hari Raya Aidilfitri,2023,1031,0.0
+214,Sweet soy sauce (Kipas Udang),Hari Raya Aidilfitri,2024,1136,0.0
+214,Sweet soy sauce (Kipas Udang),Hari Raya Aidilfitri,2025,1175,0.0
+214,Sweet soy sauce (Kipas Udang),Hari Raya Aidilfitri,2026,1499,0.0
+191,Canned sardines (Cap Ayam),Chinese New Year,2022,0,
+191,Canned sardines (Cap Ayam),Chinese New Year,2023,968,0.0
+191,Canned sardines (Cap Ayam),Chinese New Year,2024,1005,0.0
+191,Canned sardines (Cap Ayam),Chinese New Year,2025,1175,0.0
+191,Canned sardines (Cap Ayam),Chinese New Year,2026,1173,0.0
+191,Canned sardines (Cap Ayam),Deepavali,2022,985,0.0
+191,Canned sardines (Cap Ayam),Deepavali,2023,1024,0.0
+191,Canned sardines (Cap Ayam),Deepavali,2024,1182,0.0
+191,Canned sardines (Cap Ayam),Deepavali,2025,1614,0.0
+191,Canned sardines (Cap Ayam),Deepavali,2026,0,
+191,Canned sardines (Cap Ayam),Hari Raya Aidilfitri,2022,893,0.0
+191,Canned sardines (Cap Ayam),Hari Raya Aidilfitri,2023,996,0.0
+191,Canned sardines (Cap Ayam),Hari Raya Aidilfitri,2024,1094,0.0
+191,Canned sardines (Cap Ayam),Hari Raya Aidilfitri,2025,1160,0.0
+191,Canned sardines (Cap Ayam),Hari Raya Aidilfitri,2026,1345,0.0
+350,Fish curry powder (Babas),Chinese New Year,2022,0,
+350,Fish curry powder (Babas),Chinese New Year,2023,1172,0.0
+350,Fish curry powder (Babas),Chinese New Year,2024,1166,0.0
+350,Fish curry powder (Babas),Chinese New Year,2025,1307,0.0
+350,Fish curry powder (Babas),Chinese New Year,2026,1576,0.0
+350,Fish curry powder (Babas),Deepavali,2022,1159,0.0
+350,Fish curry powder (Babas),Deepavali,2023,1124,0.0
+350,Fish curry powder (Babas),Deepavali,2024,1309,0.0
+350,Fish curry powder (Babas),Deepavali,2025,1809,0.0
+350,Fish curry powder (Babas),Deepavali,2026,0,
+350,Fish curry powder (Babas),Hari Raya Aidilfitri,2022,1109,0.0
+350,Fish curry powder (Babas),Hari Raya Aidilfitri,2023,1184,0.0
+350,Fish curry powder (Babas),Hari Raya Aidilfitri,2024,1280,0.0
+350,Fish curry powder (Babas),Hari Raya Aidilfitri,2025,1337,0.0
+350,Fish curry powder (Babas),Hari Raya Aidilfitri,2026,1774,0.0
+94,Red chillies (Minyak),Chinese New Year,2022,0,
+94,Red chillies (Minyak),Chinese New Year,2023,544,-2.975
+94,Red chillies (Minyak),Chinese New Year,2024,568,-1.418
+94,Red chillies (Minyak),Chinese New Year,2025,702,-2.068
+94,Red chillies (Minyak),Chinese New Year,2026,877,18.163
+94,Red chillies (Minyak),Deepavali,2022,575,-2.988
+94,Red chillies (Minyak),Deepavali,2023,562,-9.603
+94,Red chillies (Minyak),Deepavali,2024,705,-10.922
+94,Red chillies (Minyak),Deepavali,2025,981,-1.804
+94,Red chillies (Minyak),Deepavali,2026,0,
+94,Red chillies (Minyak),Hari Raya Aidilfitri,2022,487,-6.192
+94,Red chillies (Minyak),Hari Raya Aidilfitri,2023,530,13.3
+94,Red chillies (Minyak),Hari Raya Aidilfitri,2024,599,-4.654
+94,Red chillies (Minyak),Hari Raya Aidilfitri,2025,730,0.0
+94,Red chillies (Minyak),Hari Raya Aidilfitri,2026,903,-12.708
+1559,Kangkung,Chinese New Year,2022,0,
+1559,Kangkung,Chinese New Year,2023,694,-11.293
+1559,Kangkung,Chinese New Year,2024,728,6.872
+1559,Kangkung,Chinese New Year,2025,831,-7.999
+1559,Kangkung,Chinese New Year,2026,1043,-12.599
+1559,Kangkung,Deepavali,2022,731,-9.17
+1559,Kangkung,Deepavali,2023,739,-1.088
+1559,Kangkung,Deepavali,2024,826,0.0
+1559,Kangkung,Deepavali,2025,1137,0.0
+1559,Kangkung,Deepavali,2026,0,
+1559,Kangkung,Hari Raya Aidilfitri,2022,675,-10.557
+1559,Kangkung,Hari Raya Aidilfitri,2023,708,-10.902
+1559,Kangkung,Hari Raya Aidilfitri,2024,785,-8.713
+1559,Kangkung,Hari Raya Aidilfitri,2025,843,-4.257
+1559,Kangkung,Hari Raya Aidilfitri,2026,1069,0.0
+1476,Kembung fish (medium),Chinese New Year,2022,0,
+1476,Kembung fish (medium),Chinese New Year,2023,474,0.0
+1476,Kembung fish (medium),Chinese New Year,2024,492,1.548
+1476,Kembung fish (medium),Chinese New Year,2025,528,0.0
+1476,Kembung fish (medium),Chinese New Year,2026,588,1.216
+1476,Kembung fish (medium),Deepavali,2022,472,0.0
+1476,Kembung fish (medium),Deepavali,2023,503,0.0
+1476,Kembung fish (medium),Deepavali,2024,550,0.0
+1476,Kembung fish (medium),Deepavali,2025,706,0.0
+1476,Kembung fish (medium),Deepavali,2026,0,
+1476,Kembung fish (medium),Hari Raya Aidilfitri,2022,456,-6.654
+1476,Kembung fish (medium),Hari Raya Aidilfitri,2023,490,-4.728
+1476,Kembung fish (medium),Hari Raya Aidilfitri,2024,529,-1.575
+1476,Kembung fish (medium),Hari Raya Aidilfitri,2025,516,-4.704
+1476,Kembung fish (medium),Hari Raya Aidilfitri,2026,646,-6.066
+1555,"White prawns, farmed",Chinese New Year,2022,0,
+1555,"White prawns, farmed",Chinese New Year,2023,710,0.0
+1555,"White prawns, farmed",Chinese New Year,2024,707,0.045
+1555,"White prawns, farmed",Chinese New Year,2025,783,0.0
+1555,"White prawns, farmed",Chinese New Year,2026,943,0.0
+1555,"White prawns, farmed",Deepavali,2022,729,-0.989
+1555,"White prawns, farmed",Deepavali,2023,721,0.0
+1555,"White prawns, farmed",Deepavali,2024,796,0.0
+1555,"White prawns, farmed",Deepavali,2025,1055,0.0
+1555,"White prawns, farmed",Deepavali,2026,0,
+1555,"White prawns, farmed",Hari Raya Aidilfitri,2022,648,-0.041
+1555,"White prawns, farmed",Hari Raya Aidilfitri,2023,712,2.323
+1555,"White prawns, farmed",Hari Raya Aidilfitri,2024,757,0.974
+1555,"White prawns, farmed",Hari Raya Aidilfitri,2025,783,3.282
+1555,"White prawns, farmed",Hari Raya Aidilfitri,2026,967,0.165
+1440,Large red onions (India),Chinese New Year,2022,0,
+1440,Large red onions (India),Chinese New Year,2023,806,0.0
+1440,Large red onions (India),Chinese New Year,2024,370,0.0
+1440,Large red onions (India),Chinese New Year,2025,681,0.0
+1440,Large red onions (India),Chinese New Year,2026,1224,0.0
+1440,Large red onions (India),Deepavali,2022,830,-1.332
+1440,Large red onions (India),Deepavali,2023,666,-5.363
+1440,Large red onions (India),Deepavali,2024,586,-7.978
+1440,Large red onions (India),Deepavali,2025,1298,0.0
+1440,Large red onions (India),Deepavali,2026,0,
+1440,Large red onions (India),Hari Raya Aidilfitri,2022,689,0.0
+1440,Large red onions (India),Hari Raya Aidilfitri,2023,922,0.0
+1440,Large red onions (India),Hari Raya Aidilfitri,2024,271,9.563
+1440,Large red onions (India),Hari Raya Aidilfitri,2025,917,0.0
+1440,Large red onions (India),Hari Raya Aidilfitri,2026,1284,-0.951
+131,Rose shallots (India),Chinese New Year,2022,0,
+131,Rose shallots (India),Chinese New Year,2023,478,9.883
+131,Rose shallots (India),Chinese New Year,2024,666,0.0
+131,Rose shallots (India),Chinese New Year,2025,748,-2.393
+131,Rose shallots (India),Chinese New Year,2026,713,48.082
+131,Rose shallots (India),Deepavali,2022,687,-3.283
+131,Rose shallots (India),Deepavali,2023,605,3.866
+131,Rose shallots (India),Deepavali,2024,833,-17.893
+131,Rose shallots (India),Deepavali,2025,1104,-5.985
+131,Rose shallots (India),Deepavali,2026,0,
+131,Rose shallots (India),Hari Raya Aidilfitri,2022,584,-1.749
+131,Rose shallots (India),Hari Raya Aidilfitri,2023,537,-17.764
+131,Rose shallots (India),Hari Raya Aidilfitri,2024,778,0.0
+131,Rose shallots (India),Hari Raya Aidilfitri,2025,729,11.543
+131,Rose shallots (India),Hari Raya Aidilfitri,2026,703,-1.942
+95,Old ginger,Chinese New Year,2022,0,
+95,Old ginger,Chinese New Year,2023,1178,0.0
+95,Old ginger,Chinese New Year,2024,1143,-2.105
+95,Old ginger,Chinese New Year,2025,1321,0.0
+95,Old ginger,Chinese New Year,2026,1593,0.0
+95,Old ginger,Deepavali,2022,1201,0.0
+95,Old ginger,Deepavali,2023,1153,3.51
+95,Old ginger,Deepavali,2024,1303,0.0
+95,Old ginger,Deepavali,2025,1784,0.0
+95,Old ginger,Deepavali,2026,0,
+95,Old ginger,Hari Raya Aidilfitri,2022,1138,0.0
+95,Old ginger,Hari Raya Aidilfitri,2023,1147,-13.658
+95,Old ginger,Hari Raya Aidilfitri,2024,1202,-3.971
+95,Old ginger,Hari Raya Aidilfitri,2025,1343,-1.942
+95,Old ginger,Hari Raya Aidilfitri,2026,1732,-3.414
+102,Grated coconut,Chinese New Year,2022,0,
+102,Grated coconut,Chinese New Year,2023,221,0.0
+102,Grated coconut,Chinese New Year,2024,223,0.0
+102,Grated coconut,Chinese New Year,2025,182,0.0
+102,Grated coconut,Chinese New Year,2026,159,0.0
+102,Grated coconut,Deepavali,2022,220,-2.532
+102,Grated coconut,Deepavali,2023,218,0.0
+102,Grated coconut,Deepavali,2024,207,-11.808
+102,Grated coconut,Deepavali,2025,198,0.0
+102,Grated coconut,Deepavali,2026,0,
+102,Grated coconut,Hari Raya Aidilfitri,2022,214,-1.336
+102,Grated coconut,Hari Raya Aidilfitri,2023,212,0.0
+102,Grated coconut,Hari Raya Aidilfitri,2024,220,0.0
+102,Grated coconut,Hari Raya Aidilfitri,2025,189,0.0
+102,Grated coconut,Hari Raya Aidilfitri,2026,182,-1.923
+14,Buffalo meat topside (India),Chinese New Year,2022,0,
+14,Buffalo meat topside (India),Chinese New Year,2023,169,0.0
+14,Buffalo meat topside (India),Chinese New Year,2024,183,0.0
+14,Buffalo meat topside (India),Chinese New Year,2025,209,0.0
+14,Buffalo meat topside (India),Chinese New Year,2026,188,0.0
+14,Buffalo meat topside (India),Deepavali,2022,172,0.0
+14,Buffalo meat topside (India),Deepavali,2023,181,0.0
+14,Buffalo meat topside (India),Deepavali,2024,217,0.0
+14,Buffalo meat topside (India),Deepavali,2025,251,0.0
+14,Buffalo meat topside (India),Deepavali,2026,0,
+14,Buffalo meat topside (India),Hari Raya Aidilfitri,2022,156,-2.709
+14,Buffalo meat topside (India),Hari Raya Aidilfitri,2023,160,0.0
+14,Buffalo meat topside (India),Hari Raya Aidilfitri,2024,186,0.0
+14,Buffalo meat topside (India),Hari Raya Aidilfitri,2025,207,-2.299
+14,Buffalo meat topside (India),Hari Raya Aidilfitri,2026,225,-4.679
+9,Mutton with bone (Australia),Chinese New Year,2022,0,
+9,Mutton with bone (Australia),Chinese New Year,2023,134,0.0
+9,Mutton with bone (Australia),Chinese New Year,2024,149,0.0
+9,Mutton with bone (Australia),Chinese New Year,2025,218,0.0
+9,Mutton with bone (Australia),Chinese New Year,2026,133,0.0
+9,Mutton with bone (Australia),Deepavali,2022,134,-0.179
+9,Mutton with bone (Australia),Deepavali,2023,146,-4.376
+9,Mutton with bone (Australia),Deepavali,2024,191,-4.632
+9,Mutton with bone (Australia),Deepavali,2025,175,-2.164
+9,Mutton with bone (Australia),Deepavali,2026,0,
+9,Mutton with bone (Australia),Hari Raya Aidilfitri,2022,140,0.0
+9,Mutton with bone (Australia),Hari Raya Aidilfitri,2023,138,0.0
+9,Mutton with bone (Australia),Hari Raya Aidilfitri,2024,159,0.0
+9,Mutton with bone (Australia),Hari Raya Aidilfitri,2025,231,0.0
+9,Mutton with bone (Australia),Hari Raya Aidilfitri,2026,145,0.0
+1899,Dried curly chillies,Chinese New Year,2022,0,
+1899,Dried curly chillies,Chinese New Year,2023,765,0.0
+1899,Dried curly chillies,Chinese New Year,2024,789,0.0
+1899,Dried curly chillies,Chinese New Year,2025,907,0.0
+1899,Dried curly chillies,Chinese New Year,2026,987,0.0
+1899,Dried curly chillies,Deepavali,2022,802,-1.654
+1899,Dried curly chillies,Deepavali,2023,789,0.0
+1899,Dried curly chillies,Deepavali,2024,918,0.0
+1899,Dried curly chillies,Deepavali,2025,1186,0.0
+1899,Dried curly chillies,Deepavali,2026,0,
+1899,Dried curly chillies,Hari Raya Aidilfitri,2022,778,-2.299
+1899,Dried curly chillies,Hari Raya Aidilfitri,2023,756,-5.946
+1899,Dried curly chillies,Hari Raya Aidilfitri,2024,809,0.0
+1899,Dried curly chillies,Hari Raya Aidilfitri,2025,916,-3.71
+1899,Dried curly chillies,Hari Raya Aidilfitri,2026,1118,-5.363
+1804,Chicken wings,Chinese New Year,2022,0,
+1804,Chicken wings,Chinese New Year,2023,773,0.0
+1804,Chicken wings,Chinese New Year,2024,735,0.0
+1804,Chicken wings,Chinese New Year,2025,861,0.0
+1804,Chicken wings,Chinese New Year,2026,860,0.0
+1804,Chicken wings,Deepavali,2022,792,0.0
+1804,Chicken wings,Deepavali,2023,746,0.0
+1804,Chicken wings,Deepavali,2024,857,0.0
+1804,Chicken wings,Deepavali,2025,1068,0.0
+1804,Chicken wings,Deepavali,2026,0,
+1804,Chicken wings,Hari Raya Aidilfitri,2022,724,-1.399
+1804,Chicken wings,Hari Raya Aidilfitri,2023,772,0.0
+1804,Chicken wings,Hari Raya Aidilfitri,2024,765,0.0
+1804,Chicken wings,Hari Raya Aidilfitri,2025,874,0.0
+1804,Chicken wings,Hari Raya Aidilfitri,2026,1019,0.0

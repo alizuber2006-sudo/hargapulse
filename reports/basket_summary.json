@@ -1,0 +1,117 @@
+{
+  "period": {
+    "first_day": "2026-06-01",
+    "last_day": "2026-11-30"
+  },
+  "items": 20,
+  "shops": 2189,
+  "price_records": 2270520,
+  "state": {
+    "cheapest": "Perak",
+    "cheapest_cost": 130.58,
+    "dearest": "Sarawak",
+    "dearest_cost": 148.04,
+    "gap_rm": 17.47,
+    "gap_rm_95_interval": [
+      14.5,
+      20.47
+    ],
+    "gap_percent": 13.4,
+    "areas_ranked": 15,
+    "areas_without_enough_data": 1,
+    "chance_of_being_cheapest_percent": {
+      "Perak": 46.7,
+      "Kedah": 44.1,
+      "Perlis": 6.8,
+      "Melaka": 2.4
+    }
+  },
+  "district": {
+    "cheapest": "Kedah, Kuala Muda",
+    "cheapest_cost": 125.7,
+    "dearest": "Sarawak, Miri",
+    "dearest_cost": 153.99,
+    "gap_rm": 28.29,
+    "gap_rm_95_interval": [
+      19.58,
+      34.95
+    ],
+    "gap_percent": 22.5,
+    "areas_ranked": 78,
+    "areas_without_enough_data": 88,
+    "chance_of_being_cheapest_percent": {
+      "Perak, Hulu Perak": 23.9,
+      "Kedah, Kuala Muda": 19.8,
+      "Selangor, Klang": 12.4,
+      "Perak, Kerian": 9.3,
+      "Perak, Kinta": 6.4,
+      "Johor, Tangkak": 5.6,
+      "Kedah, Kota Setar": 4.2,
+      "Kedah, Kulim": 3.6,
+      "Kedah, Kubang Pasu": 2.9,
+      "Johor, Segamat": 2.2,
+      "Kelantan, Pasir Puteh": 1.1,
+      "Perak, Manjung": 1.0,
+      "Melaka, Jasin": 1.0,
+      "Selangor, Gombak": 0.9,
+      "Pulau Pinang, Seberang Perai Tengah": 0.9,
+      "Perlis, Arau": 0.7,
+      "Selangor, Hulu Langat": 0.5,
+      "Johor, Muar": 0.5,
+      "Selangor, Sepang": 0.4,
+      "Pahang, Bera": 0.4,
+      "W.P. Kuala Lumpur, Seputeh": 0.4,
+      "Melaka, Melaka Tengah": 0.4,
+      "Negeri Sembilan, Seremban": 0.3,
+      "Pulau Pinang, Seberang Perai Utara": 0.3,
+      "W.P. Kuala Lumpur, Kepong": 0.2,
+      "Pulau Pinang, Seberang Perai Selatan": 0.2,
+      "Kelantan, Gua Musang": 0.1,
+      "Selangor, Hulu Selangor": 0.1,
+      "Negeri Sembilan, Port Dickson": 0.1
+    }
+  },
+  "shop_type": {
+    "cheapest": "Hypermarket",
+    "cheapest_cost": 125.46,
+    "dearest": "Kedai Runcit",
+    "dearest_cost": 148.64,
+    "gap_rm": 23.19,
+    "gap_rm_95_interval": [
+      21.06,
+      26.04
+    ],
+    "gap_percent": 18.5,
+    "areas_ranked": 5,
+    "areas_without_enough_data": 0,
+    "chance_of_being_cheapest_percent": {
+      "Hypermarket": 100.0
+    }
+  },
+  "state_big_shops_only": {
+    "cheapest": "Kedah",
+    "cheapest_cost": 123.25,
+    "dearest": "Sarawak",
+    "dearest_cost": 145.1,
+    "gap_rm": 21.85,
+    "gap_rm_95_interval": [
+      18.91,
+      25.55
+    ],
+    "gap_percent": 17.7,
+    "areas_ranked": 14,
+    "areas_without_enough_data": 2,
+    "chance_of_being_cheapest_percent": {
+      "Pulau Pinang": 37.1,
+      "Kedah": 30.7,
+      "Melaka": 19.1,
+      "Perak": 7.7,
+      "Negeri Sembilan": 5.0,
+      "Johor": 0.2,
+      "W.P. Putrajaya": 0.1,
+      "Selangor": 0.1
+    }
+  },
+  "largest_state_change_without_extreme_prices_rm": 0.15,
+  "rank_agreement_with_big_shops_only": 0.855
+}

@@ -1,0 +1,93 @@
+{
+  "items": 32,
+  "comparisons": 96,
+  "stand_out": 8,
+  "ordinary_weeks_used": 190,
+  "Chinese New Year": {
+    "median_item_change": 0.0,
+    "items_that_stand_out": [
+      {
+        "name": "Tomatoes",
+        "average_change": 39.071,
+        "lowest_year": 27.143,
+        "highest_year": 55.489,
+        "years_up": 4,
+        "years": 4,
+        "chance_in_ordinary_weeks": 0.001
+      }
+    ]
+  },
+  "Deepavali": {
+    "median_item_change": 0.0,
+    "items_that_stand_out": [
+      {
+        "name": "Mutton with bone (Australia)",
+        "average_change": -2.838,
+        "lowest_year": -4.632,
+        "highest_year": -0.179,
+        "years_up": 0,
+        "years": 4,
+        "chance_in_ordinary_weeks": 0.0
+      }
+    ]
+  },
+  "Hari Raya Aidilfitri": {
+    "median_item_change": -0.47,
+    "items_that_stand_out": [
+      {
+        "name": "White prawns, farmed",
+        "average_change": 1.341,
+        "lowest_year": -0.041,
+        "highest_year": 3.282,
+        "years_up": 4,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.0
+      },
+      {
+        "name": "Garlic (China)",
+        "average_change": -3.261,
+        "lowest_year": -8.243,
+        "highest_year": 0.0,
+        "years_up": 0,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.0
+      },
+      {
+        "name": "Dried curly chillies",
+        "average_change": -3.464,
+        "lowest_year": -5.946,
+        "highest_year": 0.0,
+        "years_up": 0,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.0
+      },
+      {
+        "name": "Old ginger",
+        "average_change": -4.597,
+        "lowest_year": -13.658,
+        "highest_year": 0.0,
+        "years_up": 0,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.0
+      },
+      {
+        "name": "Kembung fish (medium)",
+        "average_change": -4.745,
+        "lowest_year": -6.654,
+        "highest_year": -1.575,
+        "years_up": 0,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.0
+      },
+      {
+        "name": "Sawi (mustard greens)",
+        "average_change": -19.672,
+        "lowest_year": -32.038,
+        "highest_year": -7.123,
+        "years_up": 0,
+        "years": 5,
+        "chance_in_ordinary_weeks": 0.005
+      }
+    ]
+  }
+}

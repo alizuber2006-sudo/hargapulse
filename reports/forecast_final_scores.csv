@@ -1,0 +1,41 @@
+item_code,method,forecasts,mae_rm,error_percent,name,pack
+1,last price,26,0.3477,4.0423,Chicken (standard),1 kg
+1,recent average,26,0.3843,4.4349,Chicken (standard),1 kg
+1,regression,26,0.5563,6.2924,Chicken (standard),1 kg
+1,boosting,26,0.3622,4.1852,Chicken (standard),1 kg
+47,last price,26,0.1808,1.7707,Cencaru fish,1 kg
+47,recent average,26,0.1713,1.6801,Cencaru fish,1 kg
+47,regression,26,0.2039,2.011,Cencaru fish,1 kg
+47,boosting,26,0.2109,2.0726,Cencaru fish,1 kg
+94,last price,26,1.2787,9.1147,Red chillies (Minyak),1 kg
+94,recent average,26,1.3814,9.7528,Red chillies (Minyak),1 kg
+94,regression,26,1.1102,7.7979,Red chillies (Minyak),1 kg
+94,boosting,26,0.906,6.3654,Red chillies (Minyak),1 kg
+113,last price,26,0.6906,15.6264,Cucumber,1 kg
+113,recent average,26,0.8048,18.0963,Cucumber,1 kg
+113,regression,26,0.5793,13.1276,Cucumber,1 kg
+113,boosting,26,0.6191,13.752,Cucumber,1 kg
+114,last price,26,1.3169,17.4751,Tomatoes,1 kg
+114,recent average,26,1.7585,23.2609,Tomatoes,1 kg
+114,regression,26,1.4374,17.1454,Tomatoes,1 kg
+114,boosting,26,1.5864,19.6171,Tomatoes,1 kg
+129,last price,26,0.0102,0.2556,Large yellow onions,1 kg
+129,recent average,26,0.012,0.3013,Large yellow onions,1 kg
+129,regression,26,0.068,1.7041,Large yellow onions,1 kg
+129,boosting,26,0.0149,0.3741,Large yellow onions,1 kg
+1110,last price,26,0.9392,6.9621,"Eggs, grade B",30 eggs
+1110,recent average,26,1.2298,9.1001,"Eggs, grade B",30 eggs
+1110,regression,26,1.25,8.7265,"Eggs, grade B",30 eggs
+1110,boosting,26,0.8142,5.908,"Eggs, grade B",30 eggs
+1131,last price,26,0.0817,2.6176,Potatoes (China),1 kg
+1131,recent average,26,0.0648,2.0878,Potatoes (China),1 kg
+1131,regression,26,0.0868,2.763,Potatoes (China),1 kg
+1131,boosting,26,0.0747,2.3898,Potatoes (China),1 kg
+1558,last price,26,0.8146,12.1113,Sawi (mustard greens),1 kg
+1558,recent average,26,0.8551,12.5944,Sawi (mustard greens),1 kg
+1558,regression,26,0.7844,11.8569,Sawi (mustard greens),1 kg
+1558,boosting,26,0.7321,10.7783,Sawi (mustard greens),1 kg
+1564,last price,26,0.0312,0.349,Garlic (China),1 kg
+1564,recent average,26,0.026,0.2909,Garlic (China),1 kg
+1564,regression,26,0.1412,1.5739,Garlic (China),1 kg
+1564,boosting,26,0.0402,0.4495,Garlic (China),1 kg

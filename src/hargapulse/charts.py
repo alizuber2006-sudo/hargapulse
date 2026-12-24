@@ -8,9 +8,11 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.colors import sample_colorscale
 
+from hargapulse.stats import to_sen
+
 BLUE, ORANGE, RED, GREY = "#257de0", "#f47230", "#ec4647", "#b8bdc4"
 INK, SOFT_INK, GRID, SURFACE = "#191919", "#666666", "#e6e8eb", "#ffffff"
-BLUES = [[0, "#cce3fd"], [0.5, "#519ced"], [1, "#0e3d7e"]]  # light = cheap, dark = dear
+BLUES = [[0, "#cce3fd"], [0.5, "#519ced"], [1, "#0e3d7e"]]  # light = cheap, dark = expensive
 # The camera, zoom and drag buttons get in the way on a phone
 CONFIG = {"displayModeBar": False, "scrollZoom": False}
 
@@ -35,7 +37,7 @@ def state_map(table: pd.DataFrame, borders: dict) -> go.Figure:
     The states are drawn as plain shapes. Plotly's own map type first downloads a world map
     from another website, so the page would depend on that website being up.
     """
-    cost = table.set_index("state").cost.round(2)
+    cost = to_sen(table.set_index("state").cost)
     low, high = cost.min(), cost.max()
     figure = go.Figure()
     for feature in borders["features"]:
@@ -64,7 +66,8 @@ def state_map(table: pd.DataFrame, borders: dict) -> go.Figure:
 
 def cost_ranking(table: pd.DataFrame, label: str) -> go.Figure:
     """One dot per area, with a line showing the 95% interval. Cheapest at the top."""
-    rows = table.dropna(subset="cost").sort_values("cost", ascending=False).round(2)
+    rows = table.dropna(subset="cost").sort_values("cost", ascending=False)
+    rows[["cost", "low", "high"]] = to_sen(rows[["cost", "low", "high"]])
     figure = go.Figure(go.Scatter(
         x=rows.cost, y=rows[label], mode="markers", marker=dict(size=10, color=BLUE),
         error_x=dict(type="data", symmetric=False, array=rows.high - rows.cost,
@@ -78,6 +81,41 @@ def cost_ranking(table: pd.DataFrame, label: str) -> go.Figure:
                               showarrow=False, xanchor="left", font=dict(color=INK))  # fmt: skip
     return tidy(figure, 60 + 30 * len(rows), margin=dict(l=8, r=52, t=8, b=8),
                 xaxis=dict(tickprefix="RM"), yaxis=dict(showgrid=False))  # fmt: skip
+
+
+def basket_ranking(table: pd.DataFrame, mine: str) -> go.Figure:
+    """The total of a visitor's own basket in each state, with their state picked out."""
+    rows = table.dropna(subset="total")[::-1]
+    rows = rows.assign(total=to_sen(rows.total))
+    figure = go.Figure(go.Bar(
+        x=rows.total, y=rows.state, orientation="h", width=0.62,
+        marker=dict(color=[BLUE if state == mine else GREY for state in rows.state], cornerradius=4),
+        text=[f"RM{total:.2f}" for total in rows.total], textposition="outside",
+        textfont=dict(color=INK), cliponaxis=False,
+        hovertemplate="<b>%{y}</b><br>RM%{x:.2f}<extra></extra>",
+    ))  # fmt: skip
+    return tidy(figure, 50 + 30 * len(rows), xaxis=dict(range=[0, rows.total.max() * 1.25], tickprefix="RM"),
+                yaxis=dict(showgrid=False))  # fmt: skip
+
+
+def basket_differences(rows: pd.DataFrame, mine: str, other: str) -> go.Figure:
+    """Which items make the visitor's state cost more (right, red) or less (left, blue)."""
+    rows = rows[rows.difference.abs() >= 0.005][::-1]
+    figure = go.Figure(go.Bar(
+        x=rows.difference, y=rows.name, orientation="h", width=0.62,
+        marker=dict(color=[RED if gap > 0 else BLUE for gap in rows.difference], cornerradius=4),
+        text=[f"{'+' if gap > 0 else '−'}RM{abs(gap):.2f}" for gap in rows.difference],
+        textposition="outside", textfont=dict(color=INK), cliponaxis=False,
+        customdata=rows[["quantity", "mine", "other"]],
+        hovertemplate=f"<b>%{{y}}</b> × %{{customdata[0]}}<br>{mine}: RM%{{customdata[1]:.2f}} each<br>"
+                      f"{other}: RM%{{customdata[2]:.2f}} each<extra></extra>",
+    ))  # fmt: skip
+    edge = rows.difference.abs().max() * 1.6
+    low = -edge if rows.difference.min() < 0 else 0
+    high = edge if rows.difference.max() > 0 else 0
+    figure.add_vline(x=0, line=dict(color=SOFT_INK, width=1))
+    return tidy(figure, 50 + 32 * len(rows), xaxis=dict(range=[low, high], tickprefix="RM"),
+                yaxis=dict(showgrid=False))  # fmt: skip
 
 
 def price_history(rows: pd.DataFrame, festivals: pd.DataFrame | None = None) -> go.Figure:
@@ -153,8 +191,9 @@ def method_errors(scores: dict, chosen: str) -> go.Figure:
                                         ticksuffix="%"), yaxis=dict(showgrid=False))  # fmt: skip
 
 
-def forecast_history(real: pd.DataFrame, test: pd.DataFrame, method: str, ahead: pd.Series) -> go.Figure:
-    """Real prices, what we would have forecast 4 weeks earlier, and the next forecast."""
+def forecast_history(real: pd.DataFrame, test: pd.DataFrame, method: str,
+                     ahead: pd.Series | None) -> go.Figure:
+    """Real prices, the forecasts from the final test, and the next forecast if there is one."""
     figure = go.Figure()
     figure.add_scatter(x=real.week, y=real.median_price, name="Real price",
                        line=dict(color=BLUE, width=2),
@@ -162,12 +201,13 @@ def forecast_history(real: pd.DataFrame, test: pd.DataFrame, method: str, ahead:
     figure.add_scatter(x=test.target_week, y=test[method], name="Forecast made 4 weeks before",
                        line=dict(color=ORANGE, width=2),
                        hovertemplate="Forecast: RM%{y:.2f}<extra></extra>")  # fmt: skip
-    figure.add_scatter(
-        x=[ahead.target_week], y=[ahead.forecast], name="Next forecast", mode="markers",
-        marker=dict(size=11, color=ORANGE, symbol="diamond", line=dict(color=SURFACE, width=2)),
-        error_y=dict(type="data", symmetric=False, array=[ahead.high - ahead.forecast],
-                     arrayminus=[ahead.forecast - ahead.low], color=ORANGE, thickness=2, width=5),
-        hovertemplate="Next: RM%{y:.2f}<extra></extra>",
-    )  # fmt: skip
+    if ahead is not None:
+        figure.add_scatter(
+            x=[ahead.target_week], y=[ahead.forecast], name="Next forecast", mode="markers",
+            marker=dict(size=11, color=ORANGE, symbol="diamond", line=dict(color=SURFACE, width=2)),
+            error_y=dict(type="data", symmetric=False, array=[ahead.high - ahead.forecast],
+                         arrayminus=[ahead.forecast - ahead.low], color=ORANGE, thickness=2, width=5),
+            hovertemplate="Next: RM%{y:.2f}<extra></extra>",
+        )  # fmt: skip
     return tidy(figure, 340, yaxis=dict(tickprefix="RM"), hovermode="x unified",
                 legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))  # fmt: skip

@@ -78,7 +78,8 @@ def test_overview_leads_with_the_gap():
 
 def test_ask_page_without_a_key():
     page = open_page("ask_page")
-    assert not page.text_input  # nothing to type into
+    assert page.title[0].value == "Quick Questions"
+    assert not page.text_input and not page.info  # nothing to type into, and no note about it
     examples = app.ask.load_examples()
     assert [button.label for button in page.button][-8:] == [example["question"] for example in examples]
     for position, example in enumerate(examples):
@@ -86,6 +87,17 @@ def test_ask_page_without_a_key():
         assert not page.exception and page.success, example["question"]
         assert page.code[0].value == example["sql"]
     assert any("not measured" in m.value for m in page.markdown) or app.report("ask_evaluation.json")["score"] == "measured"
+
+
+@pytest.mark.parametrize("key, menu, link", [("", "Quick Questions", "Quick Questions"),
+                                             ("pretend", "Ask", "Ask a question")])  # fmt: skip
+def test_the_page_is_only_called_ask_when_there_is_a_key(key, menu, link):
+    page = AppTest.from_file(app.__file__, default_timeout=60)
+    page.secrets["ANTHROPIC_API_KEY"] = key
+    labels = [element.proto.label for element in page.run().get("page_link")]
+    assert not page.exception
+    assert labels[1] == menu and link in labels[8:]
+    assert key or not any(label.startswith("Ask") for label in labels)
 
 
 @pytest.fixture
@@ -106,6 +118,7 @@ def with_a_key(monkeypatch):
 
 def test_questions_are_limited_per_visit(with_a_key):
     page = open_page("ask_page")
+    assert page.title[0].value == "Ask HargaPulse"
     for number in range(app.QUESTIONS_PER_VISIT):
         page.text_input[0].input(f"Question {number}")
         page.button[0].click().run()

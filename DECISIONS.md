@@ -36,7 +36,7 @@ The choices I made while building this, and why. Numbers here are from the first
 - **Numbers cannot be slipped in through the SQL either.** A quantity from the question, such as "3 kg", may only multiply a price.
 - **Claude Opus 5.6**, through the official library, at low effort because the queries are short. It needs an account with 30-day data retention.
 - **10 questions per visit and 100 a day.** Both counts are kept in memory, so reloading the page or restarting the app resets one of them. The real protection is a spending limit in the Anthropic Console.
-- **No key means 8 saved questions**, which run through the same checks.
+- **No key means 8 saved questions**, which run through the same checks. The page is then called "Quick Questions", because nobody can ask their own.
 - **The score is only ever a real one.** The 50-question test costs money, so it runs only with `--paid`. Until then the file says "not measured". The checked answers were worked out separately with pandas.
 
 ## Rain and tomatoes

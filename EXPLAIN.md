@@ -85,8 +85,10 @@ The improvement is so small that it could be luck, and I say so.
 4. `ask.py` talks to the AI, `ask_guard.py` is the safety check, and `ask_data.py` lists the approved tables.
 5. `app.py` only reads small saved files, which is why it opens quickly.
 
-## Ask HargaPulse
-You type a question. An AI model turns it into a database query. My code checks the query, runs it and shows the answer.
+## Quick Questions
+You pick one of 8 ready-made questions. Each runs a real database query, with no AI.
+
+If I add an AI key, the page is called **Ask HargaPulse** and you can type your own question. An AI model turns it into a database query. My code checks the query, runs it and shows the answer.
 
 - **Why not let the AI answer directly?** It could make up a number. Here it only writes the query and a sentence with blanks. The database fills the blanks.
 - **How is it kept safe?** The code has a list of what is allowed: 13 small tables and a set of harmless functions. Anything else is refused, even if the AI is tricked into writing it.

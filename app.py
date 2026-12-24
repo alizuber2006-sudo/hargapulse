@@ -127,7 +127,7 @@ def overview() -> None:
     st.caption(f"Typical cost of the basket in each state, {told['basket_period']}, all shops. Darker means "
                f"more expensive. Grey means not enough data.")  # fmt: skip
     with st.container(horizontal=True):
-        for page, words, icon in [("ask", "Ask a question", ":material/forum:"),
+        for page, words, icon in [("ask", "Ask a question" if secret("ANTHROPIC_API_KEY") else "Quick Questions", ":material/forum:"),
                                   ("price_map", "Watch prices over time", ":material/play_circle:"),
                                   ("my_basket_page", "Price my own basket", ":material/shopping_basket:")]:  # fmt: skip
             st.page_link(LINKS[page], label=words, icon=icon)
@@ -213,8 +213,8 @@ def show_reply(question: str, reply: ask.Reply) -> None:
 
 
 def ask_page() -> None:
-    st.title("Ask HargaPulse")
     key = secret("ANTHROPIC_API_KEY")
+    st.title("Ask HargaPulse" if key else "Quick Questions")
     if key:
         st.markdown("Ask about grocery prices in English or Malay. An AI writes a database query, and the "
                     "**numbers come only from the query's result**.")  # fmt: skip
@@ -240,9 +240,8 @@ def ask_page() -> None:
                    f"the company behind the AI, so please leave out personal details.")  # fmt: skip
     else:
         st.markdown("Pick a question. Each one runs a real database query on our results.")
-        st.info("Typing your own question is switched off, because this site has no AI key yet.")
-
-    st.markdown("**Saved questions** (no AI needed)" if key else "**Saved questions**")
+    if key:
+        st.markdown("**Saved questions** (no AI needed)")
     examples = ask.load_examples()
     for start in range(0, len(examples), 2):
         for column, example in zip(st.columns(2), examples[start:start + 2]):
@@ -636,9 +635,11 @@ def forecasts() -> None:
 
 
 st.set_page_config(page_title="HargaPulse", page_icon=str(ROOT / "static" / "favicon.png"), layout="centered")
+# Without an AI key nobody can type a question, so the page is not called "Ask"
+ASK_PAGE = ("Ask", "ask") if secret("ANTHROPIC_API_KEY") else ("Quick Questions", "quick-questions")
 PAGES = [
     st.Page(overview, title="Overview", default=True),
-    st.Page(ask_page, title="Ask", url_path="ask"),
+    st.Page(ask_page, title=ASK_PAGE[0], url_path=ASK_PAGE[1]),
     st.Page(price_map, title="Price Map", url_path="price-map"),
     st.Page(compare_areas, title="Compare Areas", url_path="compare-areas"),
     st.Page(my_basket_page, title="My Basket", url_path="my-basket"),
@@ -651,7 +652,7 @@ page = st.navigation(PAGES, position="hidden")
 st.html(STYLE)
 st.html('<div class="hp-brand"><img src="app/static/logo.svg" width="46" height="46" alt=""><div><b>HargaPulse</b><br><span>Everyday grocery prices across Malaysia</span></div></div>')
 # Our own links, because Streamlit hides its menu behind a small arrow on phones
-with st.container(horizontal=True, gap="small"):
+with st.container(horizontal=True, gap="xxsmall"):
     for link in PAGES:
         st.page_link(link)
 page.run()

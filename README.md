@@ -1,7 +1,6 @@
 # HargaPulse 🛒
 
-<!-- LIVE LINK: after deploying, replace "coming soon" on the next line with the website address. -->
-> ### 🔗 Live dashboard: coming soon
+> ### 🔗 Live dashboard: [hargapulse.streamlit.app](https://hargapulse.streamlit.app/)
 
 <!-- auto:intro -->
 What do everyday groceries cost across Malaysia? HargaPulse answers this with **129,232,660 price records** from the government's [PriceCatcher](https://open.dosm.gov.my/data-catalogue/pricecatcher) data, covering January 2022 to November 2026.
@@ -12,9 +11,9 @@ What do everyday groceries cost across Malaysia? HargaPulse answers this with **
 <details>
 <summary><b>See the other seven pages</b> (full screenshots, using data up to November 2026)</summary>
 
-| Ask | Price Map | Compare Areas | My Basket |
+| Quick Questions | Price Map | Compare Areas | My Basket |
 |---|---|---|---|
-| [![Ask page](docs/ask.png)](docs/ask.png) | [![Price Map page](docs/price_map.png)](docs/price_map.png) | [![Compare Areas page](docs/compare_areas.png)](docs/compare_areas.png) | [![My Basket page](docs/my_basket.png)](docs/my_basket.png) |
+| [![Quick Questions page](docs/quick_questions.png)](docs/quick_questions.png) | [![Price Map page](docs/price_map.png)](docs/price_map.png) | [![Compare Areas page](docs/compare_areas.png)](docs/compare_areas.png) | [![My Basket page](docs/my_basket.png)](docs/my_basket.png) |
 
 | Item Trends | Insights | Forecasts |
 |---|---|---|
@@ -82,9 +81,11 @@ flowchart LR
 - **Forecasts.** The method was chosen in a rolling backtest (January 2024 to May 2026), then tested once on June to November 2026. That test is now frozen. Tests check that changing the future never changes a forecast.
 - **Rain.** The time lags and rules were [written down](docs/rain_plan.md) and committed before I looked at any result. The study is a one-off and is never used in the forecast.
 
-## Ask HargaPulse
+## Quick Questions
 
-Ask in English or Malay. Claude, an AI model by Anthropic, writes one database query. The app checks it, runs it on small result tables, and shows a short answer, a chart if useful, and the SQL.
+Pick one of 8 ready-made questions, in English or Malay. Each one runs a real database query and shows a short answer, a chart and the SQL. No AI is used.
+
+**With an AI key, this page becomes "Ask HargaPulse"** and visitors can type their own questions. Claude, an AI model by Anthropic, writes one database query. The app checks it, runs it on small result tables, and shows the answer in the same way.
 
 - **The AI never supplies a number.** It writes a sentence with blanks, and the app fills them from the query result.
 - **Only safe queries run.** The code allows one `SELECT` on 13 approved tables and refuses everything it does not know. The database cannot open files or websites. A query stops after 3 seconds or 200 rows.
@@ -96,7 +97,7 @@ Ask in English or Malay. Claude, an AI model by Anthropic, writes one database q
 
 The [50 test questions](data/reference/ask_test_questions.json) include 8 that the data cannot answer and 6 attempts to break the rules.
 
-**Without a key**, the page offers 8 saved questions. **To switch on typing**, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add an [Anthropic API key](https://platform.claude.com/), or paste the same lines into the Secrets box on Streamlit Community Cloud. Each question then costs a little money and is sent to Anthropic, so the page allows 10 per visit and 100 a day. Set a spending limit in the Anthropic Console too. The model used, Claude Opus 5.6, needs an account that keeps data for 30 days.
+**To add a key**, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add an [Anthropic API key](https://platform.claude.com/), or paste the same lines into the Secrets box on Streamlit Community Cloud. Each question then costs a little money and is sent to Anthropic, so the page allows 10 per visit and 100 a day. Set a spending limit in the Anthropic Console too. The model used, Claude Opus 5.6, needs an account that keeps data for 30 days.
 
 ## Forecast results
 

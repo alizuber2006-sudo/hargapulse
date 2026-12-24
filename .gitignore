@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Big files: rebuilt by the pipeline
+data/raw/
+*.duckdb
+*.duckdb.wal
+*.parquet
+!data/app/*.parquet
+
+# Secrets
+.env
+.streamlit/secrets.toml

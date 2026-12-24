@@ -1,0 +1,18 @@
+{
+  "months": 59,
+  "raw_rows": 130941645,
+  "rows_kept": 129232660,
+  "items": 602,
+  "shops": 2980,
+  "first_day": "2022-01-01",
+  "last_day": "2026-11-30",
+  "extreme_flagged": 90898,
+  "extreme_percent": 0.0703,
+  "rows_left_out": {
+    "item code not in official list": 1445872,
+    "not a grocery: cooked meals": 211960,
+    "not a retail shop: eating places and wholesalers": 30424,
+    "exact duplicate": 20303,
+    "shop code not in official list": 426
+  }
+}

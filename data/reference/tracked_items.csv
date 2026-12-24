@@ -1,0 +1,33 @@
+item_code,name,pack,kind,in_basket,in_forecast
+1,Chicken (standard),1 kg,Fresh,1,1
+1110,"Eggs, grade B",30 eggs,Fresh,1,1
+47,Cencaru fish,1 kg,Fresh,1,1
+1131,Potatoes (China),1 kg,Fresh,1,1
+129,Large yellow onions,1 kg,Fresh,1,1
+1564,Garlic (China),1 kg,Fresh,1,1
+109,Carrots,1 kg,Fresh,1,0
+114,Tomatoes,1 kg,Fresh,1,1
+113,Cucumber,1 kg,Fresh,1,1
+98,Long beans,1 kg,Fresh,1,0
+1558,Sawi (mustard greens),1 kg,Fresh,1,1
+1458,Beijing cabbage (imported),1 kg,Fresh,1,0
+1589,White sugar,1 kg,Packaged,1,0
+917,Wheat flour (Cap Sauh),1 kg,Packaged,1,0
+1601,Palm cooking oil (Cap Buruh),2 kg,Packaged,1,0
+1976,Maggi curry noodles,5 x 79 g,Packaged,1,0
+1611,Coconut milk (Kara),200 ml,Packaged,1,0
+214,Sweet soy sauce (Kipas Udang),345 ml,Packaged,1,0
+191,Canned sardines (Cap Ayam),425 g,Packaged,1,0
+350,Fish curry powder (Babas),250 g,Packaged,1,0
+94,Red chillies (Minyak),1 kg,Fresh,0,1
+1559,Kangkung,1 kg,Fresh,0,0
+1476,Kembung fish (medium),1 kg,Fresh,0,0
+1555,"White prawns, farmed",1 kg,Fresh,0,0
+1440,Large red onions (India),1 kg,Fresh,0,0
+131,Rose shallots (India),1 kg,Fresh,0,0
+95,Old ginger,1 kg,Fresh,0,0
+102,Grated coconut,1 kg,Fresh,0,0
+14,Buffalo meat topside (India),1 kg,Fresh,0,0
+9,Mutton with bone (Australia),1 kg,Fresh,0,0
+1899,Dried curly chillies,1 kg,Fresh,0,0
+1804,Chicken wings,1 kg,Fresh,0,0

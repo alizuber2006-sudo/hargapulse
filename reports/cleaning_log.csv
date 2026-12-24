@@ -1,0 +1,165 @@
+month,label,rows
+2022-01,keep,2398523
+2022-01,not a grocery: cooked meals,55197
+2022-01,not a retail shop: eating places and wholesalers,381
+2022-02,keep,1806651
+2022-02,not a grocery: cooked meals,55606
+2022-02,not a retail shop: eating places and wholesalers,238
+2022-03,keep,2175799
+2022-03,not a grocery: cooked meals,53370
+2022-03,not a retail shop: eating places and wholesalers,551
+2022-04,keep,2220658
+2022-04,not a retail shop: eating places and wholesalers,466
+2022-05,keep,1777578
+2022-05,not a grocery: cooked meals,47787
+2022-05,not a retail shop: eating places and wholesalers,242
+2022-06,exact duplicate,2313
+2022-06,item code not in official list,1
+2022-06,keep,2180685
+2022-06,not a retail shop: eating places and wholesalers,922
+2022-07,exact duplicate,2282
+2022-07,keep,2124501
+2022-07,not a retail shop: eating places and wholesalers,688
+2022-08,exact duplicate,3273
+2022-08,keep,2660291
+2022-08,not a retail shop: eating places and wholesalers,792
+2022-09,exact duplicate,3188
+2022-09,keep,2487478
+2022-09,not a retail shop: eating places and wholesalers,732
+2022-10,exact duplicate,3185
+2022-10,keep,2566522
+2022-10,not a retail shop: eating places and wholesalers,654
+2022-10,shop code not in official list,3
+2022-11,exact duplicate,2907
+2022-11,keep,2301493
+2022-11,not a retail shop: eating places and wholesalers,975
+2022-11,shop code not in official list,131
+2022-12,exact duplicate,3155
+2022-12,keep,2464184
+2022-12,not a retail shop: eating places and wholesalers,569
+2022-12,shop code not in official list,12
+2023-01,keep,2489463
+2023-01,not a retail shop: eating places and wholesalers,760
+2023-01,shop code not in official list,4
+2023-02,keep,2247627
+2023-02,not a retail shop: eating places and wholesalers,909
+2023-02,shop code not in official list,1
+2023-03,keep,2615069
+2023-03,not a retail shop: eating places and wholesalers,971
+2023-04,keep,2335433
+2023-04,not a retail shop: eating places and wholesalers,787
+2023-05,keep,2146802
+2023-05,not a retail shop: eating places and wholesalers,702
+2023-06,keep,2414034
+2023-06,not a retail shop: eating places and wholesalers,694
+2023-07,keep,2678317
+2023-07,not a retail shop: eating places and wholesalers,504
+2023-07,shop code not in official list,4
+2023-08,keep,2484549
+2023-08,not a retail shop: eating places and wholesalers,521
+2023-08,shop code not in official list,1
+2023-09,keep,2380456
+2023-09,not a retail shop: eating places and wholesalers,684
+2023-10,keep,2741900
+2023-10,not a retail shop: eating places and wholesalers,735
+2023-11,keep,2388053
+2023-11,not a retail shop: eating places and wholesalers,714
+2023-12,item code not in official list,6
+2023-12,keep,2170141
+2023-12,not a retail shop: eating places and wholesalers,511
+2024-01,item code not in official list,25743
+2024-01,keep,2637483
+2024-01,not a retail shop: eating places and wholesalers,1208
+2024-02,item code not in official list,22681
+2024-02,keep,2059349
+2024-02,not a retail shop: eating places and wholesalers,855
+2024-02,shop code not in official list,270
+2024-03,item code not in official list,23573
+2024-03,keep,2131332
+2024-03,not a retail shop: eating places and wholesalers,865
+2024-04,item code not in official list,58621
+2024-04,keep,2373791
+2024-04,not a retail shop: eating places and wholesalers,569
+2024-05,item code not in official list,64358
+2024-05,keep,2528098
+2024-05,not a retail shop: eating places and wholesalers,696
+2024-06,item code not in official list,53463
+2024-06,keep,2168866
+2024-06,not a retail shop: eating places and wholesalers,815
+2024-07,item code not in official list,64426
+2024-07,keep,2540915
+2024-07,not a retail shop: eating places and wholesalers,1124
+2024-08,item code not in official list,45580
+2024-08,keep,2064087
+2024-08,not a retail shop: eating places and wholesalers,650
+2024-09,item code not in official list,64737
+2024-09,keep,2636515
+2024-09,not a retail shop: eating places and wholesalers,765
+2024-10,item code not in official list,60850
+2024-10,keep,2578690
+2024-10,not a retail shop: eating places and wholesalers,1084
+2024-11,item code not in official list,58495
+2024-11,keep,2407743
+2024-11,not a retail shop: eating places and wholesalers,720
+2024-12,item code not in official list,60260
+2024-12,keep,2506736
+2024-12,not a retail shop: eating places and wholesalers,520
+2025-01,item code not in official list,68175
+2025-01,keep,2594040
+2025-01,not a retail shop: eating places and wholesalers,634
+2025-02,item code not in official list,55712
+2025-02,keep,2173172
+2025-02,not a retail shop: eating places and wholesalers,774
+2025-03,item code not in official list,66357
+2025-03,keep,2548272
+2025-03,not a retail shop: eating places and wholesalers,647
+2025-04,item code not in official list,59196
+2025-04,keep,2307225
+2025-04,not a retail shop: eating places and wholesalers,606
+2025-05,item code not in official list,66610
+2025-05,keep,2659742
+2025-05,not a retail shop: eating places and wholesalers,660
+2025-06,item code not in official list,57190
+2025-06,keep,2276076
+2025-06,not a retail shop: eating places and wholesalers,582
+2025-07,item code not in official list,50088
+2025-07,keep,2272886
+2025-07,not a retail shop: eating places and wholesalers,525
+2025-08,item code not in official list,29477
+2025-08,keep,1946703
+2025-08,not a retail shop: eating places and wholesalers,21
+2025-09,item code not in official list,23885
+2025-09,keep,1619705
+2025-09,not a retail shop: eating places and wholesalers,33
+2025-10,item code not in official list,24805
+2025-10,keep,1797483
+2025-11,item code not in official list,25120
+2025-11,keep,1757954
+2025-11,not a retail shop: eating places and wholesalers,33
+2025-12,item code not in official list,25455
+2025-12,keep,1756690
+2025-12,not a retail shop: eating places and wholesalers,129
+2026-01,item code not in official list,31242
+2026-01,keep,1945235
+2026-01,not a retail shop: eating places and wholesalers,6
+2026-02,item code not in official list,18669
+2026-02,keep,1350682
+2026-02,not a retail shop: eating places and wholesalers,201
+2026-03,item code not in official list,24205
+2026-03,keep,1523490
+2026-04,item code not in official list,24001
+2026-04,keep,1761220
+2026-05,item code not in official list,26315
+2026-05,keep,1691398
+2026-06,item code not in official list,30009
+2026-06,keep,1733551
+2026-07,item code not in official list,25423
+2026-07,keep,1790426
+2026-08,item code not in official list,32163
+2026-08,keep,1901122
+2026-09,item code not in official list,26191
+2026-09,keep,1716129
+2026-10,item code not in official list,19798
+2026-10,keep,1339908
+2026-11,item code not in official list,32992
+2026-11,keep,1879739
